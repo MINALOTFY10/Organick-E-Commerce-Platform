@@ -1,9 +1,23 @@
 import type { MetadataRoute } from "next";
-import { prisma } from "@/lib/prisma";
+import { connection } from "next/server";
+import { getProducts } from "@/lib/api/catalog";
+import { getBlogPosts } from "@/lib/api/blog";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
 
+/** The API returns at most 100 products per page. */
+async function getAllProducts() {
+  const first = await getProducts({ page: 1, pageSize: 100 });
+  const rest = await Promise.all(
+    Array.from({ length: Math.max(0, first.totalPages - 1) }, (_, i) =>
+      getProducts({ page: i + 2, pageSize: 100 }),
+    ),
+  );
+  return [first, ...rest].flatMap((page) => page.products);
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  await connection();
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: BASE_URL,
@@ -43,24 +57,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const products = await prisma.product.findMany({
-    select: { id: true, updatedAt: true },
-  });
+  // An unreachable API must not break the sitemap: the static pages are still listed.
+  const [products, posts] = await Promise.all([
+    getAllProducts().catch(() => []),
+    getBlogPosts().catch(() => []),
+  ]);
 
   const productRoutes: MetadataRoute.Sitemap = products.map((p) => ({
-    url: `${BASE_URL}/products/${p.id}`,
-    lastModified: p.updatedAt,
+    url: `${BASE_URL}/products/${p.slug}`,
+    lastModified: p.createdAt,
     changeFrequency: "weekly",
     priority: 0.8,
   }));
 
-  const blogs = await prisma.blog.findMany({
-    select: { id: true, publishDate: true },
-    where: { status: "PUBLISHED" },
-  });
-
-  const blogRoutes: MetadataRoute.Sitemap = blogs.map((b) => ({
-    url: `${BASE_URL}/blog/${b.id}`,
+  const blogRoutes: MetadataRoute.Sitemap = posts.map((b) => ({
+    url: `${BASE_URL}/blog/${b.slug}`,
     lastModified: b.publishDate,
     changeFrequency: "monthly",
     priority: 0.7,

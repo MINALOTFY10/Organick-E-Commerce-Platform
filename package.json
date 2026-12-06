@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest",
-    "test:run": "vitest run"
+    "test:run": "vitest run",
+    "api:types": "openapi-typescript http://localhost:5000/openapi/v1.json -o src/lib/api/schema.d.ts"
   },
   "dependencies": {
     "@fortawesome/free-brands-svg-icons": "^7.1.0",
@@ -46,6 +47,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.1.1",
     "jsdom": "^28.1.0",
+    "openapi-typescript": "^7.13.0",
     "postcss": "^8.5.6",
     "tailwindcss": "^4.1.18",
     "typescript": "^5",

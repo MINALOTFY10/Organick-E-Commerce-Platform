@@ -7,10 +7,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { LOW_STOCK_THRESHOLD } from "@/lib/constants/inventory";
-import { mapRowProductToProduct } from "@/mappers/product-mapper";
 import { toCents } from "@/lib/constants/currency";
-import type { Product as UiProduct } from "@/types/product";
-import type { Prisma } from "@/generated/prisma/client";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -24,18 +21,6 @@ export interface ProductWriteInput {
   imageUrl?: string | null;
   categoryId: string;
   additionalInfo?: string | null;
-}
-
-export type ProductSortBy = "featured" | "price_asc" | "price_desc" | "best_rated";
-
-export interface ProductFilterParams {
-  search?: string;
-  category?: string;
-  minPrice?: number;
-  maxPrice?: number;
-  sortBy?: ProductSortBy;
-  page?: number;
-  pageSize?: number;
 }
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -97,129 +82,6 @@ export async function findProductsWithCategories() {
     prisma.category.findMany({ select: { id: true, name: true } }),
   ]);
   return { products, categories };
-}
-
-/** All products mapped to the UI type — used by public product listing. */
-export async function findProducts(): Promise<UiProduct[]> {
-  const rows = await prisma.product.findMany({ include: { category: true } });
-  return rows.map(mapRowProductToProduct);
-}
-
-/** Most recent N products — used by the home page hero section. */
-export async function findFeaturedProducts(take = 8): Promise<UiProduct[]> {
-  const rows = await prisma.product.findMany({
-    include: { category: true },
-    orderBy: { createdAt: "desc" },
-    take,
-  });
-  return rows.map(mapRowProductToProduct);
-}
-
-/** Products from specific categories, up to `takePerCategory` each.
- *  Used by the home page offer section (e.g. 2 Dairy + 2 Meat).
- */
-export async function findProductsByCategoryNames(
-  categoryNames: string[],
-  takePerCategory = 2,
-): Promise<UiProduct[]> {
-  const rows = await prisma.product.findMany({
-    where: { category: { name: { in: categoryNames } } },
-    include: { category: true },
-    orderBy: { createdAt: "desc" },
-  });
-
-  // Group by category and take N from each to guarantee balanced representation
-  const grouped = new Map<string, typeof rows>();
-  for (const row of rows) {
-    const catName = row.category.name;
-    const group = grouped.get(catName) ?? [];
-    if (group.length < takePerCategory) {
-      group.push(row);
-      grouped.set(catName, group);
-    }
-  }
-
-  return [...grouped.values()].flat().map(mapRowProductToProduct);
-}
-
-/** Filtered and paginated product list — used by the public /products page. */
-export async function findFilteredProducts(params: ProductFilterParams = {}) {
-  const {
-    search,
-    category,
-    minPrice = 0,
-    maxPrice = 1000,
-    sortBy = "featured",
-    page = 1,
-    pageSize = 12,
-  } = params;
-
-  const where: Prisma.ProductWhereInput = {
-    ...(search ? { name: { contains: search, mode: "insensitive" } } : {}),
-    ...(category && category !== "all" ? { category: { name: category } } : {}),
-    price: { gte: minPrice * 100, lte: maxPrice * 100 },
-  };
-
-  const orderBy: Prisma.ProductOrderByWithRelationInput =
-    sortBy === "price_asc"
-      ? { price: "asc" }
-      : sortBy === "price_desc"
-        ? { price: "desc" }
-        : sortBy === "best_rated"
-          ? { reviews: { _count: "desc" } }
-          : { createdAt: "desc" }; // "featured" — newest first
-
-  const [products, totalCount, categories] = await Promise.all([
-    prisma.product.findMany({
-      where,
-      include: { category: true },
-      orderBy,
-      skip: (page - 1) * pageSize,
-      take: pageSize,
-    }),
-    prisma.product.count({ where }),
-    prisma.category.findMany({ select: { id: true, name: true } }),
-  ]);
-
-  return {
-    products: products.map(mapRowProductToProduct),
-    totalPages: Math.ceil(totalCount / pageSize),
-    totalCount,
-    categories,
-  };
-}
-
-/** Single product by id, including category (raw Prisma row). */
-export async function findProductById(id: string) {
-  return prisma.product.findUnique({
-    where: { id },
-    include: { category: true },
-  });
-}
-
-/** Products in the same category, excluding the given product.
- *  Pass `categoryId` when already available at the call site to avoid a
- *  redundant first-trip lookup.
- */
-export async function findRelatedProducts(
-  productId: string,
-  categoryId?: string,
-  take = 4,
-) {
-  const catId =
-    categoryId ??
-    (await prisma.product.findUnique({
-      where:  { id: productId },
-      select: { categoryId: true },
-    }))?.categoryId;
-
-  if (!catId) return [];
-
-  return prisma.product.findMany({
-    where: { categoryId: catId, id: { not: productId } },
-    include: { category: true },
-    take,
-  });
 }
 
 /** Inventory stats for admin dashboard — single conditional-aggregation query. */

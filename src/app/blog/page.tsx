@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { connection } from "next/server";
 
 import SectionHeader from "@/components/section-header";
 
@@ -18,11 +19,11 @@ import LoadingPage from "@/components/ui/loading-page";
 import BlogView from "./_components/blog-view";
 
 import NewsPageCover from "@/../public/img/news--page-cover.png";
-import { mapRowBlogToBlog } from "@/mappers/blog-mapper";
-import { getBlogs } from "@/actions/blog-actions";
+import { getBlogPosts } from "@/lib/api/blog";
 
 async function BlogListSection() {
-  const blogs = await getBlogs().then((data) => data.blogs.map(mapRowBlogToBlog));
+  await connection();
+  const blogs = await getBlogPosts();
   return <BlogView blogs={blogs} />;
 }
 
