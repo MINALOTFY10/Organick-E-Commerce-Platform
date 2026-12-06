@@ -3,23 +3,23 @@ import { formatCents, toCents, toDollars } from "./currency";
 
 describe("formatCents", () => {
   it("formats zero", () => {
-    expect(formatCents(0)).toBe("$0.00");
+    expect(formatCents(0)).toBe("EGP 0.00");
   });
 
-  it("formats whole dollar amounts", () => {
-    expect(formatCents(100)).toBe("$1.00");
-    expect(formatCents(1000)).toBe("$10.00");
-    expect(formatCents(10000)).toBe("$100.00");
+  it("formats whole pound amounts", () => {
+    expect(formatCents(100)).toBe("EGP 1.00");
+    expect(formatCents(1000)).toBe("EGP 10.00");
+    expect(formatCents(10000)).toBe("EGP 100.00");
   });
 
-  it("formats amounts with cents", () => {
-    expect(formatCents(1299)).toBe("$12.99");
-    expect(formatCents(1)).toBe("$0.01");
-    expect(formatCents(50)).toBe("$0.50");
+  it("formats amounts with piastres", () => {
+    expect(formatCents(1299)).toBe("EGP 12.99");
+    expect(formatCents(1)).toBe("EGP 0.01");
+    expect(formatCents(50)).toBe("EGP 0.50");
   });
 
   it("formats negative amounts", () => {
-    expect(formatCents(-500)).toBe("$-5.00");
+    expect(formatCents(-500)).toBe("EGP -5.00");
   });
 });
 
