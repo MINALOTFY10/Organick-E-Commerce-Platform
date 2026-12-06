@@ -11,23 +11,10 @@ import type { BlogWriteInput } from "@/lib/data/blog";
 
 // ── Public queries ────────────────────────────────────────────────────────────
 
-export async function getBlogs() {
-  const blogs = await db.findBlogs();
-  return { blogs };
-}
-
-export async function getRecentBlogs(count = 2) {
-  return db.findRecentBlogs(count);
-}
-
 export async function getBlogById(id: string) {
   const blog = await db.findBlogById(id);
   if (!blog) notFound();
   return blog;
-}
-
-export async function searchBlogs(query: string) {
-  return db.searchBlogs(query);
 }
 
 export async function getBlogStats() {

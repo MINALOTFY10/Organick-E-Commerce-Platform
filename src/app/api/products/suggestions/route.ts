@@ -1,27 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { getProducts } from "@/lib/api/catalog";
 
 /**
  * GET /api/products/suggestions?q=banana
- * Returns up to 8 product name suggestions matching the query prefix.
- * Public — no auth required.
+ * Returns up to 8 product names that contain the query. Public.
  */
 export async function GET(request: NextRequest) {
   const q = request.nextUrl.searchParams.get("q")?.trim() ?? "";
 
-  if (!q || q.length < 1 || q.length > 50) {
+  if (!q || q.length > 50) {
     return NextResponse.json({ suggestions: [] });
   }
 
-  const products = await prisma.product.findMany({
-    where: { name: { contains: q, mode: "insensitive" } },
-    select: { name: true },
-    take: 8,
-    orderBy: { name: "asc" },
-  });
+  // Suggestions are optional: an unreachable API just means none.
+  const products = await getProducts({ search: q, sortBy: "name_asc", pageSize: 8 })
+    .then((page) => page.products)
+    .catch(() => []);
 
-  // Deduplicate names in case of seeding quirks
-  const suggestions = [...new Set(products.map((p) => p.name))];
-
-  return NextResponse.json({ suggestions });
+  return NextResponse.json({ suggestions: [...new Set(products.map((p) => p.name))] });
 }

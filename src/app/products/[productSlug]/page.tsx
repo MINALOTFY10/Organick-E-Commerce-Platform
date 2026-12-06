@@ -1,29 +1,27 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getProductById, getRelatedProducts } from "@/actions/product-actions";
 import {
-  getApprovedProductReviews,
-  getCurrentUserProductReview,
-  getProductReviewSummary,
-} from "@/actions/review-actions";
-import { checkIsFavourited } from "@/actions/favourite-actions";
-import { mapRowProductToProduct } from "@/mappers/product-mapper";
+  getProductBySlug,
+  getProductReviews,
+  getRelatedProducts,
+  getReviewSummary,
+} from "@/lib/api/catalog";
 import LoadingPage from "@/components/ui/loading-page";
 import ProductDetailsView from "@/app/products/_components/product-details-view";
-import { getServerSession } from "@/lib/auth-utils";
 
-export async function generateMetadata(
-  { params }: { params: Promise<{ productSlug: string }> }
-): Promise<Metadata> {
+interface PageProps {
+  params: Promise<{ productSlug: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { productSlug } = await params;
-  const rawProduct = await getProductById(productSlug);
+  const product = await getProductBySlug(productSlug);
 
-  if (!rawProduct) {
+  if (!product) {
     return { title: "Product Not Found" };
   }
 
-  const product = mapRowProductToProduct(rawProduct);
   const images = product.imageUrl
     ? [{ url: product.imageUrl, alt: product.name }]
     : [];
@@ -46,24 +44,15 @@ export async function generateMetadata(
   };
 }
 
-export async function ProjectDetailsSection({ productSlug }: { productSlug: string }) {
-  // Fetch product first so we can pass its categoryId to the related-products
-  // query, eliminating a redundant second DB lookup inside findRelatedProducts.
-  const rawProduct = await getProductById(productSlug);
-  if (!rawProduct) notFound();
+async function ProductDetailsSection({ productSlug }: { productSlug: string }) {
+  const product = await getProductBySlug(productSlug);
+  if (!product) notFound();
 
-  const session = await getServerSession();
-
-  const [rawRelated, reviews, reviewSummary, currentUserReview, isFavourited] = await Promise.all([
-    getRelatedProducts(productSlug, rawProduct.categoryId),
-    getApprovedProductReviews(productSlug),
-    getProductReviewSummary(productSlug),
-    session?.user?.id ? getCurrentUserProductReview(productSlug, session.user.id) : Promise.resolve(null),
-    session?.user?.id ? checkIsFavourited(session.user.id, productSlug) : Promise.resolve(false),
+  const [relatedProducts, reviews, reviewSummary] = await Promise.all([
+    getRelatedProducts(product),
+    getProductReviews(product.id),
+    getReviewSummary(product.id),
   ]);
-
-  const product = mapRowProductToProduct(rawProduct);
-  const relatedProducts = rawRelated.map(mapRowProductToProduct);
 
   return (
     <ProductDetailsView
@@ -71,20 +60,21 @@ export async function ProjectDetailsSection({ productSlug }: { productSlug: stri
       relatedProducts={relatedProducts}
       reviews={reviews}
       reviewSummary={reviewSummary}
-      currentUserReview={currentUserReview}
-      isAuthenticated={Boolean(session?.user?.id)}
-      isFavourited={isFavourited}
+      // Writing reviews and favourites need the signed-in customer; they come
+      // back with API sign-in.
+      currentUserReview={null}
+      isAuthenticated={false}
+      isFavourited={false}
     />
   );
 }
 
-export default async function ProjectDetailsPage({ params }: { params: Promise<{ productSlug: string }> }) {
-  const resolvedParams = await params;
-  const productSlug = resolvedParams.productSlug;
+export default async function ProductDetailsPage({ params }: PageProps) {
+  const { productSlug } = await params;
 
   return (
     <Suspense fallback={<LoadingPage />}>
-      <ProjectDetailsSection productSlug={productSlug} />
+      <ProductDetailsSection productSlug={productSlug} />
     </Suspense>
   );
 }

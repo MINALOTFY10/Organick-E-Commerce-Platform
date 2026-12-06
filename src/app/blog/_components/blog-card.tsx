@@ -91,7 +91,7 @@ export function SocialBlogCard({ post }: { post: Blog }) {
       {/* Actions Footer */}
       <div className="px-5 py-3 border-t border-gray-50">
         <Link
-          href={`/blog/${post.id}`}
+          href={`/blog/${post.slug}`}
           className="inline-flex items-center gap-2 text-(--secondary-color) font-semibold text-sm hover:text-(--primary-color) transition-colors group"
         >
           <BookOpen size={16} />

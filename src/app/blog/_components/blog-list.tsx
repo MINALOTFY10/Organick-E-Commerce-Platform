@@ -9,7 +9,7 @@ interface BlogListProps {
 
 export function BlogCard({ post }: { post: Blog }) {
   return (
-    <Link href={`/blog/${post.id}`} className="block group">
+    <Link href={`/blog/${post.slug}`} className="block group">
       <article className="relative cursor-pointer rounded-[30px]">
         <div className="relative h-75 md:h-100 w-full overflow-hidden rounded-[30px]">
           <img src={post.heroImage} alt={post.title} className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 50vw" />
