@@ -1,23 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { authClient } from "@/lib/auth-client";
-import { useRouter, useSearchParams } from "next/navigation";
+import { signUpAction } from "@/actions/auth-actions";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { User, Mail, Lock, ArrowRight, Loader2, Sprout, Github } from "lucide-react";
-
-const SOCIAL_PROVIDERS = [
-  {
-    id: "google",
-    label: "Continue with Google",
-    enabled: process.env.NEXT_PUBLIC_AUTH_GOOGLE_ENABLED === "true",
-  },
-  {
-    id: "github",
-    label: "Continue with GitHub",
-    enabled: process.env.NEXT_PUBLIC_AUTH_GITHUB_ENABLED === "true",
-  },
-] as const;
+import { User, Mail, Lock, ArrowRight, Loader2, Sprout } from "lucide-react";
 
 export default function RegisterPage() {
   const [name, setName] = useState("");
@@ -25,13 +12,7 @@ export default function RegisterPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [socialLoading, setSocialLoading] = useState<"google" | "github" | null>(null);
   const router = useRouter();
-
-  const searchParams = useSearchParams();
-
-  const callbackUrl = searchParams.get("callbackUrl") || "/";
-  const enabledSocialProviders = SOCIAL_PROVIDERS.filter((provider) => provider.enabled);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,40 +20,18 @@ export default function RegisterPage() {
     setLoading(true);
 
     try {
-      const { data, error } = await authClient.signUp.email({
-        email,
-        password,
-        name,
-      });
+      const result = await signUpAction(name, email, password);
 
-      if (error) {
-        setError(error.message || "Failed to create account");
+      if (!result.success) {
+        setError(result.message);
         setLoading(false);
         return;
       }
 
-      // Redirect to the email verification page so the user can enter their code.
-      // The email param lets the verify page pre-fill the address field.
       router.push(`/verify-email?email=${encodeURIComponent(email)}`);
-      router.refresh();
-    } catch (err) {
+    } catch {
       setError("An unexpected error occurred");
       setLoading(false);
-    }
-  };
-
-  const handleSocialLogin = async (provider: "google" | "github") => {
-    setError("");
-    setSocialLoading(provider);
-
-    const { error } = await authClient.signIn.social({
-      provider,
-      callbackURL: callbackUrl,
-    });
-
-    if (error) {
-      setError(error.message || `Failed to continue with ${provider}`);
-      setSocialLoading(null);
     }
   };
 
@@ -117,36 +76,6 @@ export default function RegisterPage() {
             <h2 className="text-3xl font-bold text-(--primary-color) font-serif">Create Account</h2>
             <p className="mt-2 text-sm text-gray-500">Enter your details to get started with Organick.</p>
           </div>
-
-          {enabledSocialProviders.length > 0 && (
-            <div className="space-y-3">
-              {enabledSocialProviders.map((provider) => (
-                <motion.button
-                  key={provider.id}
-                  type="button"
-                  disabled={loading || socialLoading !== null}
-                  whileHover={{ scale: 1.01 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => handleSocialLogin(provider.id)}
-                  className="w-full flex items-center justify-center gap-2 py-3 border border-gray-200 rounded-xl text-sm font-semibold text-(--primary-color) bg-white hover:bg-gray-50 disabled:opacity-70 disabled:cursor-not-allowed transition-all duration-200"
-                >
-                  {socialLoading === provider.id ? (
-                    <Loader2 className="animate-spin h-4 w-4" />
-                  ) : provider.id === "github" ? (
-                    <Github className="h-4 w-4" />
-                  ) : (
-                    <span className="h-4 w-4 rounded-full bg-(--secondary-color)" />
-                  )}
-                  {provider.label}
-                </motion.button>
-              ))}
-              <div className="flex items-center gap-3">
-                <div className="h-px flex-1 bg-gray-200" />
-                <span className="text-xs text-gray-400">OR</span>
-                <div className="h-px flex-1 bg-gray-200" />
-              </div>
-            </div>
-          )}
 
           <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
             <AnimatePresence>
@@ -212,7 +141,7 @@ export default function RegisterPage() {
                   required
                   minLength={8}
                   className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-(--secondary-color)/20 focus:border-(--secondary-color) transition-all duration-200 bg-gray-50/50 focus:bg-white"
-                  placeholder="Password (min. 8 chars)"
+                  placeholder="Password (8+ chars, upper, lower, number)"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                 />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, Suspense } from "react";
-import { authClient } from "@/lib/auth-client";
+import { resetPasswordAction } from "@/actions/auth-actions";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -11,6 +11,7 @@ function ResetPasswordForm() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const token = searchParams.get("token") ?? "";
+  const email = searchParams.get("email") ?? "";
 
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -24,10 +25,11 @@ function ResetPasswordForm() {
   const meetsMinLength = password.length >= 8;
   const meetsUppercase = /[A-Z]/.test(password);
   const meetsNumber = /\d/.test(password);
+  const meetsLowercase = /[a-z]/.test(password);
   const passwordsMatch = password === confirmPassword && confirmPassword.length > 0;
 
   const isFormValid =
-    token && meetsMinLength && meetsUppercase && meetsNumber && passwordsMatch;
+    token && email && meetsMinLength && meetsUppercase && meetsLowercase && meetsNumber && passwordsMatch;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,16 +39,10 @@ function ResetPasswordForm() {
     setLoading(true);
 
     try {
-      const { error } = await authClient.resetPassword({
-        newPassword: password,
-        token,
-      });
+      const result = await resetPasswordAction(email, token, password);
 
-      if (error) {
-        setError(
-          error.message ||
-            "Failed to reset password. The link may have expired — please request a new one."
-        );
+      if (!result.success) {
+        setError(result.message);
         setLoading(false);
         return;
       }
@@ -62,7 +58,7 @@ function ResetPasswordForm() {
   };
 
   // Guard: no token in URL
-  if (!token) {
+  if (!token || !email) {
     return (
       <div className="text-center space-y-4">
         <AlertTriangle className="w-14 h-14 text-amber-400 mx-auto" />
@@ -165,6 +161,7 @@ function ResetPasswordForm() {
               {[
                 { ok: meetsMinLength, label: "At least 8 characters" },
                 { ok: meetsUppercase, label: "At least one uppercase letter" },
+                { ok: meetsLowercase, label: "At least one lowercase letter" },
                 { ok: meetsNumber, label: "At least one number" },
               ].map(({ ok, label }) => (
                 <li key={label} className={`flex items-center gap-2 text-xs ${ok ? "text-green-600" : "text-gray-400"}`}>

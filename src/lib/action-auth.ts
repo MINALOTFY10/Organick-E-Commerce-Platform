@@ -1,5 +1,5 @@
-import { requireAuth, requireAdmin, requireSuperAdmin } from "./auth-utils";
-import type { Session } from "./auth";
+import { requireAuth, requireAdmin } from "./auth-utils";
+import type { Session } from "./session/types";
 import type { ActionResult } from "@/types/action-result";
 
 /**
@@ -31,25 +31,13 @@ export function withAuth<TArgs extends unknown[], TReturn>(
 }
 
 /**
- * Require ADMIN or SUPER_ADMIN role. Redirects to /unauthorized if insufficient.
+ * Require the ADMIN role. Redirects to /unauthorized if insufficient.
  */
 export function withAdmin<TArgs extends unknown[], TReturn>(
   fn: (session: Session, ...args: TArgs) => Promise<TReturn>,
 ) {
   return async (...args: TArgs): Promise<TReturn | ActionResult> => {
     const session = await requireAdmin();
-    return fn(session, ...args);
-  };
-}
-
-/**
- * Require SUPER_ADMIN role. Redirects to /unauthorized if insufficient.
- */
-export function withSuperAdmin<TArgs extends unknown[], TReturn>(
-  fn: (session: Session, ...args: TArgs) => Promise<TReturn>,
-) {
-  return async (...args: TArgs): Promise<TReturn | ActionResult> => {
-    const session = await requireSuperAdmin();
     return fn(session, ...args);
   };
 }

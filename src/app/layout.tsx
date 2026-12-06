@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { MainNavigation } from "@/components/main-navigation/main-navigation";
 import FooterSection from "@/components/home/footer-section";
-import { UserRole } from "@/lib/auth";
 import { getServerSession } from "@/lib/auth-utils";
 import { getCartCount } from "@/actions/cart-actions";
 
@@ -84,15 +83,14 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const session = await getServerSession();
-  const role = (session?.user?.role as UserRole) ?? "CUSTOMER";
-  const isAdminUser = role === "ADMIN" || role === "SUPER_ADMIN";
+  const isAdminUser = session?.user.role === "ADMIN";
 
   const cartCount = isAdminUser ? 0 : await getCartCount();
 
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        {isAdminUser ? null : <MainNavigation cartCount={cartCount} />}
+        {isAdminUser ? null : <MainNavigation cartCount={cartCount} session={session} />}
         <main id="main-content">{children}</main>
         {isAdminUser ? null : (
           <>

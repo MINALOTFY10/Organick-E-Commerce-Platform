@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { LayoutDashboard, ShoppingBag, Users, Layers, Settings, LogOut, Package, Newspaper, MessageSquare, Star, X } from "lucide-react";
-import { authClient } from "@/lib/auth-client";
+import { signOutAction } from "@/actions/auth-actions";
 import { useRouter } from "next/navigation";
 
 interface AdminSidebarProps {
@@ -16,7 +16,7 @@ export function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
   const router = useRouter();
 
   const handleSignOut = async () => {
-    await authClient.signOut();
+    await signOutAction();
     router.push("/login");
   };
 
