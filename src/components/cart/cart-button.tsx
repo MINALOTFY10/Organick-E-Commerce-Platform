@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import CartIcon from "./cart-icon";
 import { getFullCart, updateCartItemQuantity, removeCartItem } from "@/actions/cart-actions";
@@ -11,6 +11,13 @@ import Link from "next/link";
 type CartData = NonNullable<Awaited<ReturnType<typeof getFullCart>>>;
 type CartLine = CartData["items"][number];
 
+const noSubscribe = () => () => {};
+
+// False on the server and while hydrating, true afterwards.
+function useHydrated() {
+  return useSyncExternalStore(noSubscribe, () => true, () => false);
+}
+
 export default function CartButton({
   cartCount,
 }: {
@@ -20,6 +27,7 @@ export default function CartButton({
   const [cartData, setCartData] = useState<CartData | null>(null);
   const [loading, setLoading] = useState(false);
   const cartItems = cartData?.items ?? [];
+  const hydrated = useHydrated();
 
   const handleMouseEnter = () => {
     if (!cartData && !loading) {
@@ -88,7 +96,7 @@ export default function CartButton({
       </button>
 
       {/* Slide-over Drawer - Rendered via Portal at the end of <body> */}
-      {typeof document !== "undefined" && createPortal(
+      {hydrated && createPortal(
         <div 
           className={`fixed inset-0 z-[999] transition-opacity duration-300 ${
             isOpen ? "visible opacity-100" : "invisible opacity-0"
