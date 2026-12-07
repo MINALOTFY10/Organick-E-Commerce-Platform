@@ -2,81 +2,40 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { deleteBlog, toggleBlogStatus } from "@/actions/blog-actions";
-import { FileText, Eye, MessageSquare, TrendingUp, Plus } from "lucide-react";
+import { deleteBlog, setBlogPublished } from "@/actions/blog-actions";
+import type { AdminBlogSummary } from "@/lib/admin/blog";
+import { FileText, PenLine, TrendingUp, Plus } from "lucide-react";
 import { StatsCard } from "@/app/admin/_components/stats-card";
 import AdminPageHeader from "@/app/admin/_components/admin-page-header";
 import BlogTableView from "./blog-table-view";
 import BlogFiltersView from "./blog-filters-view";
 import BlogDeleteModal from "./blog-delete-modal";
 
-export interface Blog {
-  id: string;
-  title: string;
-  slug: string;
-  excerpt: string | null;
-  status: "DRAFT" | "PUBLISHED";
-  views: number;
-  createdAt: Date;
-  updatedAt: Date;
-  author: {
-    name: string | null;
-  };
-  _count: {
-    comments: number;
-  };
-}
-
 interface Props {
-  blogs: Blog[];
+  blogs: AdminBlogSummary[];
 }
 
 export default function BlogsView({ blogs }: Props) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [deleting, setDeleting] = useState<Blog | null>(null);
+  const [deleting, setDeleting] = useState<AdminBlogSummary | null>(null);
   const [error, setError] = useState("");
+  const [statusError, setStatusError] = useState("");
 
-  const publishedCount = blogs.filter((b) => b.status === "PUBLISHED").length;
-  const totalViews = blogs.reduce((sum, b) => sum + b.views, 0);
-  const totalComments = blogs.reduce((sum, b) => sum + b._count.comments, 0);
+  const publishedCount = blogs.filter((b) => b.status === "Published").length;
 
   const cards = [
-    {
-      label: "Total Blogs",
-      value: blogs.length,
-      icon: FileText,
-      color: "from-green-500 to-emerald-500",
-    },
-    {
-      label: "Published",
-      value: publishedCount,
-      icon: TrendingUp,
-      color: "from-blue-500 to-cyan-500",
-    },
-    {
-      label: "Total Views",
-      value: totalViews.toLocaleString(),
-      icon: Eye,
-      color: "from-purple-500 to-pink-500",
-    },
-    {
-      label: "Total Comments",
-      value: totalComments,
-      icon: MessageSquare,
-      color: "from-orange-500 to-amber-500",
-    },
+    { label: "Total Blogs", value: blogs.length, icon: FileText, color: "from-green-500 to-emerald-500" },
+    { label: "Published", value: publishedCount, icon: TrendingUp, color: "from-blue-500 to-cyan-500" },
+    { label: "Drafts", value: blogs.length - publishedCount, icon: PenLine, color: "from-orange-500 to-amber-500" },
   ];
 
-  const handleStatusToggle = async (blogId: string) => {
+  const handleStatusToggle = async (blog: AdminBlogSummary) => {
     setIsSubmitting(true);
-    const result = await toggleBlogStatus(blogId);
-    if (!result.success) {
-      setError(result.message);
-    } else {
-      startTransition(() => router.refresh());
-    }
+    const result = await setBlogPublished(blog.id, blog.status !== "Published");
+    setStatusError(result.success ? "" : result.message);
+    if (result.success) startTransition(() => router.refresh());
     setIsSubmitting(false);
   };
 
@@ -104,11 +63,12 @@ export default function BlogsView({ blogs }: Props) {
         actionLink="/admin/blogs/new"
       />
 
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-6">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 mb-6">
         <StatsCard cards={cards} />
       </div>
 
       <BlogFiltersView />
+      {statusError && <p className="text-sm text-red-400">{statusError}</p>}
       <BlogTableView
         blogs={blogs}
         onStatusToggle={handleStatusToggle}

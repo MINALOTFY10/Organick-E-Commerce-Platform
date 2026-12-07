@@ -1,93 +1,59 @@
 "use server";
 
-import { requireAdmin } from "@/lib/auth-utils";
-import { withAdmin } from "@/lib/action-auth";
-import { tryCatch } from "@/lib/action-utils";
-import * as db from "@/lib/data/blog";
 import { revalidatePath } from "next/cache";
-import { notFound } from "next/navigation";
+import { withAdmin } from "@/lib/action-auth";
+import { toSections, type BlogForm } from "@/lib/admin/blog-input";
+import { actionFailure } from "@/lib/api/action-failure";
+import { authedSend } from "@/lib/session/authed-send";
 import type { ActionResult } from "@/types/action-result";
-import type { BlogWriteInput } from "@/lib/data/blog";
 
-// ── Public queries ────────────────────────────────────────────────────────────
-
-export async function getBlogById(id: string) {
-  const blog = await db.findBlogById(id);
-  if (!blog) notFound();
-  return blog;
+async function mutate(change: () => Promise<unknown>, message: string): Promise<ActionResult> {
+  try {
+    await change();
+    // Posts also appear on the home page, so everything cached is thrown away.
+    revalidatePath("/", "layout");
+    return { success: true, message };
+  } catch (error) {
+    return actionFailure(error);
+  }
 }
-
-export async function getBlogStats() {
-  const total = await db.countBlogs();
-  return {
-    total,
-    published: total, // All blogs are treated as published until a status field is added
-    draft: 0,
-    views: 0,         // Not tracked in schema yet
-  };
-}
-
-// ── Admin queries ─────────────────────────────────────────────────────────────
-
-export async function getAdminBlogs() {
-  await requireAdmin();
-  const blogs = await db.findBlogs();
-
-  // Adapt DB rows to the shape the admin UI expects.
-  // Fields marked TODO should be added to the schema (see architecture review).
-  const transformedBlogs = blogs.map((blog) => ({
-    id: blog.id,
-    title: blog.title,
-    // TODO: store slug in schema — computed slugs break on title edit
-    slug: blog.title.toLowerCase().replace(/\s+/g, "-"),
-    excerpt: blog.subtitle,
-    // TODO: add status field to Blog model
-    status: "PUBLISHED" as const,
-    // TODO: add views field to Blog model
-    views: 0,
-    createdAt: blog.publishDate,
-    updatedAt: blog.publishDate,
-    author: { name: blog.author },
-    // TODO: add comments relation
-    _count: { comments: 0 },
-  }));
-
-  return { blogs: transformedBlogs };
-}
-
-// ── Admin mutations (decorated) ───────────────────────────────────────────────
 
 export const createBlog = withAdmin(
-  async (_session, data: BlogWriteInput): Promise<ActionResult> =>
-    tryCatch(async () => {
-      await db.createBlog(data);
-      revalidatePath("/admin/blogs");
-      return "Blog created successfully.";
-    }, "Failed to create blog."),
+  async (_session, form: BlogForm, publish: boolean): Promise<ActionResult> =>
+    mutate(
+      () =>
+        authedSend("POST", "/api/v{version}/admin/blog", {
+          // No slug: the API builds one from the title.
+          body: { ...form, slug: null, sections: toSections(form.sections), publish },
+        }),
+      publish ? "Post published." : "Draft saved.",
+    ),
 );
 
 export const updateBlog = withAdmin(
-  async (_session, id: string, data: BlogWriteInput): Promise<ActionResult> =>
-    tryCatch(async () => {
-      await db.updateBlog(id, data);
-      revalidatePath("/admin/blogs");
-      revalidatePath(`/admin/blogs/${id}/edit`);
-      return "Blog updated successfully.";
-    }, "Failed to update blog."),
+  async (_session, id: string, form: BlogForm): Promise<ActionResult> =>
+    mutate(
+      () =>
+        authedSend("PUT", "/api/v{version}/admin/blog/{id}", {
+          params: { id },
+          body: { ...form, sections: toSections(form.sections) },
+        }),
+      "Post updated.",
+    ),
 );
 
 export const deleteBlog = withAdmin(
   async (_session, id: string): Promise<ActionResult> =>
-    tryCatch(async () => {
-      await db.deleteBlog(id);
-      revalidatePath("/admin/blogs");
-      return "Blog deleted successfully.";
-    }, "Failed to delete blog."),
+    mutate(() => authedSend("DELETE", "/api/v{version}/admin/blog/{id}", { params: { id } }), "Post deleted."),
 );
 
-export const toggleBlogStatus = withAdmin(
-  async (_session, _id: string): Promise<ActionResult> => {
-    // TODO: implement once Blog.status is added to the schema.
-    return { success: false, message: "Blog status toggling is not yet implemented." };
-  },
+export const setBlogPublished = withAdmin(
+  async (_session, id: string, publish: boolean): Promise<ActionResult> =>
+    mutate(
+      () =>
+        authedSend("POST", publish ? "/api/v{version}/admin/blog/{id}/publish" : "/api/v{version}/admin/blog/{id}/unpublish", {
+          params: { id },
+        }),
+      publish ? "Post published." : "Post is a draft again.",
+    ),
 );

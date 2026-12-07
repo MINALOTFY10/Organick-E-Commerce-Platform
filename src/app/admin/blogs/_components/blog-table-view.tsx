@@ -3,12 +3,12 @@
 import { useMemo } from "react";
 import BlogTable from "./blog-table";
 import { useBlogFilters } from "./blog-filters-provider";
-import { Blog } from "./blogs-view";
+import type { AdminBlogSummary } from "@/lib/admin/blog";
 
 interface Props {
-  blogs: Blog[];
-  onStatusToggle: (id: string) => void;
-  onDelete: (blog: Blog) => void;
+  blogs: AdminBlogSummary[];
+  onStatusToggle: (blog: AdminBlogSummary) => void;
+  onDelete: (blog: AdminBlogSummary) => void;
   isLoading: boolean;
 }
 
@@ -18,8 +18,7 @@ export default function BlogTableView({ blogs, onStatusToggle, onDelete, isLoadi
   const filteredBlogs = useMemo(() => {
     return blogs.filter((b) =>
       b.title.toLowerCase().includes(search.toLowerCase()) ||
-      b.author.name?.toLowerCase().includes(search.toLowerCase()) ||
-      b.excerpt?.toLowerCase().includes(search.toLowerCase())
+      b.author.toLowerCase().includes(search.toLowerCase())
     );
   }, [blogs, search]);
 
