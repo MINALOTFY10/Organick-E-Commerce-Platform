@@ -129,6 +129,9 @@ export async function apiGetOrNull<P extends GetPath>(
 const SEND_TIMEOUT_MS = 60_000;
 
 export interface ApiSendOptions {
+  /** Values for `{name}` segments in the path. */
+  params?: Record<string, string>;
+  query?: Record<string, string | number | undefined>;
   body?: unknown;
   accessToken?: string;
   /** Extra headers, such as the ones that identify the visitor. */
@@ -152,11 +155,11 @@ async function toApiError(response: Response): Promise<ApiError> {
 export async function apiSend<T = void>(
   method: "GET" | "POST" | "PUT" | "DELETE",
   path: keyof paths,
-  { body, accessToken, headers }: ApiSendOptions = {},
+  { params = {}, query = {}, body, accessToken, headers }: ApiSendOptions = {},
 ): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(buildUrl(path as string, {}, {}), {
+    response = await fetch(buildUrl(path as string, params, query), {
       method,
       cache: "no-store",
       signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
