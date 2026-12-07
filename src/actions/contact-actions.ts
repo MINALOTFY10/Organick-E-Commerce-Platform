@@ -2,6 +2,7 @@
 
 import { withAdmin } from "@/lib/action-auth";
 import { actionFailure } from "@/lib/api/action-failure";
+import { body } from "@/lib/api/body";
 import { apiSend } from "@/lib/api/client";
 import { authedSend } from "@/lib/session/authed-send";
 import { clientHeaders } from "@/lib/session/client-headers";
@@ -89,7 +90,7 @@ async function mutate(change: () => Promise<unknown>, message: string): Promise<
 export const setMessageRead = withAdmin(
   async (_session, id: string, isRead: boolean): Promise<ActionResult> =>
     mutate(
-      () => authedSend("PUT", "/api/v{version}/admin/messages/{id}/read", { params: { id }, body: { isRead } }),
+      () => authedSend("PUT", "/api/v{version}/admin/messages/{id}/read", { params: { id }, body: body("SetReadRequest", { isRead }) }),
       isRead ? "Marked as read." : "Marked as unread.",
     ),
 );

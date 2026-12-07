@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { withAdmin } from "@/lib/action-auth";
 import { getCurrentCategories } from "@/lib/admin/catalog";
 import { actionFailure } from "@/lib/api/action-failure";
+import { body } from "@/lib/api/body";
 import { authedSend } from "@/lib/session/authed-send";
 import { slugify } from "@/lib/slug";
 import type { ActionResult } from "@/types/action-result";
@@ -29,7 +30,7 @@ async function createCategory(name: string, description: string | null) {
   const lastPosition = Math.max(0, ...categories.map((c) => Number(c.displayOrder)));
 
   await authedSend("POST", "/api/v{version}/Categories", {
-    body: { name, slug: slugify(name), description, displayOrder: lastPosition + 1 },
+    body: body("CreateCategoryCommand", { name, slug: slugify(name), description, displayOrder: lastPosition + 1 }),
   });
 }
 
@@ -39,7 +40,7 @@ async function updateCategory(id: string, name: string, description: string | nu
 
   await authedSend("PUT", "/api/v{version}/Categories/{id}", {
     params: { id },
-    body: { id, name, description, displayOrder: Number(current?.displayOrder ?? 0) },
+    body: body("UpdateCategoryCommand", { id, name, description, displayOrder: Number(current?.displayOrder ?? 0) }),
   });
 }
 

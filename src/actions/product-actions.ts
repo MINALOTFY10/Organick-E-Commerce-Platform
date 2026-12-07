@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { withAdmin } from "@/lib/action-auth";
 import { actionFailure } from "@/lib/api/action-failure";
+import { body } from "@/lib/api/body";
 import { priceChanged, readProductInput, type Pricing, type ProductFormValues } from "@/lib/admin/product-input";
 import { authedSend } from "@/lib/session/authed-send";
 import { slugify } from "@/lib/slug";
@@ -29,11 +30,11 @@ async function mutate(change: () => Promise<unknown>, message: string): Promise<
 async function createFromForm({ details, pricing, stock }: ReturnType<typeof readProductInput>) {
   const slug = slugify(details.name);
   await authedSend("POST", "/api/v{version}/Products", {
-    body: {
+    body: body("CreateProductCommand", {
       ...details,
       slug,
       initialVariant: { sku: slug.toUpperCase().slice(0, 50), ...pricing, stockQuantity: stock, attributes: [] },
-    },
+    }),
   });
 }
 
@@ -47,15 +48,18 @@ async function updateFromForm(
   { details, pricing, stock }: ReturnType<typeof readProductInput>,
 ) {
   const params = { id: loaded.id };
-  await authedSend("PUT", "/api/v{version}/Products/{id}", { params, body: { id: loaded.id, ...details } });
+  await authedSend("PUT", "/api/v{version}/Products/{id}", {
+    params,
+    body: body("UpdateProductCommand", { id: loaded.id, ...details }),
+  });
 
   if (priceChanged(loaded.pricing, pricing)) {
-    await authedSend("PUT", "/api/v{version}/admin/products/{id}/price", { params, body: pricing });
+    await authedSend("PUT", "/api/v{version}/admin/products/{id}/price", { params, body: body("SetPriceRequest", pricing) });
   }
   if (stock !== loaded.stock) {
     await authedSend("POST", "/api/v{version}/admin/products/{id}/stock/adjust", {
       params,
-      body: { delta: stock - loaded.stock },
+      body: body("AdjustStockRequest", { delta: stock - loaded.stock }),
     });
   }
 }

@@ -4,11 +4,12 @@ import { revalidatePath } from "next/cache";
 import { withAdmin } from "@/lib/action-auth";
 import type { OrderStatus } from "@/lib/admin/order-status";
 import { actionFailure } from "@/lib/api/action-failure";
+import { body } from "@/lib/api/body";
 import { authedSend } from "@/lib/session/authed-send";
 import type { ActionResult } from "@/types/action-result";
 
 const setStatus = (id: string, status: OrderStatus) =>
-  authedSend("PUT", "/api/v{version}/admin/orders/{id}/status", { params: { id }, body: { status } });
+  authedSend("PUT", "/api/v{version}/admin/orders/{id}/status", { params: { id }, body: body("UpdateStatusRequest", { status }) });
 
 export const updateOrderStatus = withAdmin(
   async (_session, id: string, status: OrderStatus): Promise<ActionResult> => {

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { withAdmin } from "@/lib/action-auth";
 import { toSections, type BlogForm } from "@/lib/admin/blog-input";
 import { actionFailure } from "@/lib/api/action-failure";
+import { body } from "@/lib/api/body";
 import { authedSend } from "@/lib/session/authed-send";
 import type { ActionResult } from "@/types/action-result";
 
@@ -24,7 +25,7 @@ export const createBlog = withAdmin(
       () =>
         authedSend("POST", "/api/v{version}/admin/blog", {
           // No slug: the API builds one from the title.
-          body: { ...form, slug: null, sections: toSections(form.sections), publish },
+          body: body("CreateBlogCommand", { ...form, slug: null, sections: toSections(form.sections), publish }),
         }),
       publish ? "Post published." : "Draft saved.",
     ),
@@ -36,7 +37,7 @@ export const updateBlog = withAdmin(
       () =>
         authedSend("PUT", "/api/v{version}/admin/blog/{id}", {
           params: { id },
-          body: { ...form, sections: toSections(form.sections) },
+          body: body("UpdateBlogRequest", { ...form, sections: toSections(form.sections) }),
         }),
       "Post updated.",
     ),
