@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Save, Loader2, ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { upsertProduct } from "@/actions/product-actions";
+import { saveProduct } from "@/actions/product-actions";
+import type { AdminProductDetail } from "@/types/admin";
 
 interface Category {
   id: string;
@@ -12,18 +13,7 @@ interface Category {
 }
 
 interface ProductFormProps {
-  product?: {
-    id: string;
-    name: string;
-    description: string;
-    summary: string;
-    price: number;
-    salePrice?: number | null;
-    stock: number;
-    imageUrl?: string | null;
-    categoryId: string;
-    additionalInfo?: string | null;
-  };
+  product?: AdminProductDetail;
   categories: Category[];
 }
 
@@ -37,13 +27,15 @@ export default function ProductForm({ product, categories }: ProductFormProps) {
     name: product?.name || "",
     description: product?.description || "",
     summary: product?.summary || "",
-    price: product?.price ? product.price / 100 : 0,
-    salePrice: product?.salePrice ? product.salePrice / 100 : 0,
-    stock: product?.stock || 0,
+    price: String(product ? product.price / 100 : 0),
+    salePrice: String(product?.salePrice ? product.salePrice / 100 : 0),
+    stock: String(product?.stock ?? 0),
     imageUrl: product?.imageUrl || "",
+    imageAltText: product?.imageAltText || "",
     categoryId: product?.categoryId || "",
-    additionalInfo: product?.additionalInfo || "",
   });
+  const price = Number(formData.price);
+  const salePrice = Number(formData.salePrice);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -62,7 +54,16 @@ export default function ProductForm({ product, categories }: ProductFormProps) {
     setLoading(true);
     setError("");
 
-    const result = await upsertProduct(formData, product?.id);
+    const result = await saveProduct(
+      formData,
+      product && {
+        id: product.id,
+        pricing: product.salePrice
+          ? { price: product.salePrice / 100, compareAtPrice: product.price / 100 }
+          : { price: product.price / 100, compareAtPrice: null },
+        stock: product.stock,
+      },
+    );
     if (!result.success) {
       setError(result.message);
     } else {
@@ -137,18 +138,6 @@ export default function ProductForm({ product, categories }: ProductFormProps) {
                 placeholder="Detailed product specifications..."
               />
             </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-gray-300 mb-2">Additional Info</label>
-              <textarea
-                name="additionalInfo"
-                value={formData.additionalInfo}
-                onChange={handleChange}
-                rows={3}
-                className="w-full px-4 py-3 bg-[#0d2820] border border-[#2a4d42] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#00ff7f] transition-colors resize-none"
-                placeholder="Storage, origin, or care instructions..."
-              />
-            </div>
           </div>
 
           <div className="space-y-6">
@@ -170,7 +159,7 @@ export default function ProductForm({ product, categories }: ProductFormProps) {
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-semibold text-gray-300 mb-2">Price ($) *</label>
+                <label className="block text-sm font-semibold text-gray-300 mb-2">Price (EGP) *</label>
                 <input
                   type="number"
                   name="price"
@@ -187,6 +176,7 @@ export default function ProductForm({ product, categories }: ProductFormProps) {
                 <input
                   type="number"
                   name="stock"
+                  min="0"
                   required
                   value={formData.stock}
                   onChange={handleChange}
@@ -197,7 +187,7 @@ export default function ProductForm({ product, categories }: ProductFormProps) {
 
             <div>
               <label className="block text-sm font-semibold text-gray-300 mb-1">
-                Sale Price ($) <span className="text-gray-500 font-normal">(optional — leave&nbsp;0 to disable)</span>
+                Sale Price (EGP) <span className="text-gray-500 font-normal">(optional — leave&nbsp;0 to disable)</span>
               </label>
               <input
                 type="number"
@@ -209,18 +199,19 @@ export default function ProductForm({ product, categories }: ProductFormProps) {
                 className="w-full px-4 py-3 bg-[#0d2820] border border-[#2a4d42] rounded-lg text-white focus:outline-none focus:border-[#00ff7f] transition-colors"
                 placeholder="e.g. 3.99"
               />
-              {formData.salePrice > 0 && formData.price > 0 && formData.salePrice < formData.price && (
+              {salePrice > 0 && salePrice < price && (
                 <p className="mt-1 text-xs text-[#00ff7f]">
-                  Discount: {Math.round((1 - formData.salePrice / formData.price) * 100)}% off
+                  Discount: {Math.round((1 - salePrice / price) * 100)}% off
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-gray-300 mb-2">Image URL</label>
+              <label className="block text-sm font-semibold text-gray-300 mb-2">Image URL *</label>
               <input
                 type="url"
                 name="imageUrl"
+                required
                 value={formData.imageUrl}
                 onChange={handleChange}
                 className="w-full px-4 py-3 bg-[#0d2820] border border-[#2a4d42] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#00ff7f] transition-colors"

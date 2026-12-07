@@ -1,12 +1,11 @@
 import { Suspense } from "react";
 import { SpecificSkeletonPageLayout } from "@/components/ui/skeleton-components";
-import { getCategories } from "@/actions/category-actions";
+import { getAdminCategories } from "@/lib/admin/catalog";
 import CategoriesView from "./_components/categories-view";
 import CategoryFiltersProvider from "./_components/category-filters-provider";
 
 async function CategoriesSection() {
-  const data = await getCategories();
-  return <CategoriesView {...data} />;
+  return <CategoriesView categories={await getAdminCategories()} />;
 }
 
 export default function CategoriesPage() {

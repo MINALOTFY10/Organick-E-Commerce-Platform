@@ -1,6 +1,7 @@
 "use client";
 
 import { Search, RotateCcw } from "lucide-react";
+import { MAX_PRICE_FILTER } from "./product-filters-provider";
 
 interface Props {
   search: string;
@@ -24,7 +25,7 @@ export function ProductFilters({
           onClick={() => {
             onSearch("");
             onCategory("all");
-            onPrice([0, 1000]);
+            onPrice([0, MAX_PRICE_FILTER]);
           }}
           className="text-[#00ff7f] text-xs flex items-center gap-1 hover:underline"
         >
@@ -77,13 +78,13 @@ export function ProductFilters({
         <label className="text-xs text-gray-400 uppercase font-bold">Price Range</label>
         <div className="flex flex-col gap-4">
           <div className="flex justify-between text-xs text-white">
-            <span>${price[0]}</span>
-            <span>${price[1]}</span>
+            <span>EGP {price[0]}</span>
+            <span>EGP {price[1]}{price[1] >= MAX_PRICE_FILTER ? "+" : ""}</span>
           </div>
           <input
             type="range"
             min={0}
-            max={1000}
+            max={MAX_PRICE_FILTER}
             value={price[1]}
             onChange={(e) => onPrice([price[0], +e.target.value])}
             className="w-full accent-[#00ff7f] bg-[#0d2820] h-1.5 rounded-lg appearance-none cursor-pointer"

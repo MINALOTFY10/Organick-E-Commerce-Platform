@@ -2,7 +2,8 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { upsertCategory, deleteCategory } from "@/actions/category-actions";
+import { saveCategory, deleteCategory } from "@/actions/category-actions";
+import type { AdminCategory } from "@/types/admin";
 import CategoryStats from "./category-stats";
 import CategoryTableView from "./category-table-view";
 import CategoryFiltersView from "./category-filters-view";
@@ -11,16 +12,8 @@ import CategoryDeleteModal from "./category-delete-modal";
 import AdminPageHeader from "@/app/admin/_components/admin-page-header";
 import { Plus } from "lucide-react";
 
-export interface Category {
-  id: string;
-  name: string;
-  description: string | null;
-  createdAt: Date;
-  _count: { products: number };
-}
-
 interface Props {
-  categories: Category[];
+  categories: AdminCategory[];
 }
 
 export default function CategoriesView({ categories }: Props) {
@@ -31,8 +24,8 @@ export default function CategoriesView({ categories }: Props) {
   // --- State for Modals ---
   // We add a specific boolean for visibility to avoid relying on data check tricks
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const [editing, setEditing] = useState<Category | null>(null);
-  const [deleting, setDeleting] = useState<Category | null>(null);
+  const [editing, setEditing] = useState<AdminCategory | null>(null);
+  const [deleting, setDeleting] = useState<AdminCategory | null>(null);
 
   const [error, setError] = useState("");
   const [formData, setFormData] = useState({ name: "", description: "" });
@@ -45,7 +38,7 @@ export default function CategoriesView({ categories }: Props) {
     setIsFormOpen(true); // Explicitly open the modal
   };
 
-  const openEdit = (cat: Category) => {
+  const openEdit = (cat: AdminCategory) => {
     setFormData({ name: cat.name, description: cat.description || "" });
     setEditing(cat);
     setError("");
@@ -63,9 +56,7 @@ export default function CategoriesView({ categories }: Props) {
     setIsSubmitting(true);
     setError("");
 
-    const result = editing
-      ? await upsertCategory(formData, editing.id)
-      : await upsertCategory(formData);
+    const result = await saveCategory(formData, editing?.id);
 
     if (!result.success) {
       setError(result.message);

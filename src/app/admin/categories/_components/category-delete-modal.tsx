@@ -1,7 +1,7 @@
-import type { Category } from "./categories-view";
+import type { AdminCategory } from "@/types/admin";
 
 interface CategoryDeleteModalProps {
-  category: Category;
+  category: AdminCategory;
   loading: boolean;
   error: string;
   onClose: () => void;

@@ -1,59 +1,63 @@
 "use server";
 
-import { requireAdmin } from "@/lib/auth-utils";
-import { withAdmin } from "@/lib/action-auth";
-import { tryCatch } from "@/lib/action-utils";
-import * as db from "@/lib/data/category";
 import { revalidatePath } from "next/cache";
+import { withAdmin } from "@/lib/action-auth";
+import { getCurrentCategories } from "@/lib/admin/catalog";
+import { actionFailure } from "@/lib/api/action-failure";
+import { authedSend } from "@/lib/session/authed-send";
+import { slugify } from "@/lib/slug";
 import type { ActionResult } from "@/types/action-result";
 
-// ── Public queries ────────────────────────────────────────────────────────────
-
-export async function getCategories() {
-  return db.findCategories();
+interface CategoryForm {
+  name: string;
+  description: string;
 }
 
-export async function getCategoryNames() {
-  return db.findCategoryNames();
+async function mutate(change: () => Promise<unknown>, message: string): Promise<ActionResult> {
+  try {
+    await change();
+    // Categories are in the shop's menus, so everything cached is thrown away.
+    revalidatePath("/", "layout");
+    return { success: true, message };
+  } catch (error) {
+    return actionFailure(error);
+  }
 }
 
-// ── Admin mutations ───────────────────────────────────────────────────────────
+async function createCategory(name: string, description: string | null) {
+  const categories = await getCurrentCategories();
+  const lastPosition = Math.max(0, ...categories.map((c) => Number(c.displayOrder)));
 
-export const upsertCategory = withAdmin(
-  async (
-    _session,
-    formData: { name: string; description?: string | null },
-    categoryId?: string,
-  ): Promise<ActionResult> =>
-    tryCatch(async () => {
-      if (categoryId) {
-        await db.updateCategory(categoryId, formData);
-      } else {
-        await db.createCategory(formData);
-      }
-      revalidatePath("/admin/categories");
-      return categoryId ? "Category updated." : "Category created.";
-    }, "Failed to save category."),
+  await authedSend("POST", "/api/v{version}/Categories", {
+    body: { name, slug: slugify(name), description, displayOrder: lastPosition + 1 },
+  });
+}
+
+/** Renaming keeps the slug, so existing links to the category still work. */
+async function updateCategory(id: string, name: string, description: string | null) {
+  const current = (await getCurrentCategories()).find((c) => c.id === id);
+
+  await authedSend("PUT", "/api/v{version}/Categories/{id}", {
+    params: { id },
+    body: { id, name, description, displayOrder: Number(current?.displayOrder ?? 0) },
+  });
+}
+
+/** Create a category, or update one when `id` is given. */
+export const saveCategory = withAdmin(async (_session, form: CategoryForm, id?: string): Promise<ActionResult> => {
+  const name = form.name.trim();
+  const description = form.description.trim() || null;
+
+  if (!name || (!id && !slugify(name))) {
+    return { success: false, message: "The name needs at least one letter or number (a-z, 0-9)." };
+  }
+
+  return id
+    ? mutate(() => updateCategory(id, name, description), "Category updated.")
+    : mutate(() => createCategory(name, description), "Category created.");
+});
+
+/** The API refuses to delete a category that still has products. */
+export const deleteCategory = withAdmin(async (_session, id: string): Promise<ActionResult> =>
+  mutate(() => authedSend("DELETE", "/api/v{version}/Categories/{id}", { params: { id } }), "Category deleted."),
 );
-
-export const deleteCategory = withAdmin(
-  async (_session, categoryId: string): Promise<ActionResult> => {
-    const productsCount = await db.countProductsInCategory(categoryId);
-    if (productsCount > 0) {
-      return { success: false, message: "This category has products and cannot be deleted." };
-    }
-    return tryCatch(async () => {
-      await db.deleteCategory(categoryId);
-      revalidatePath("/admin/categories");
-      return "Category deleted.";
-    }, "Failed to delete category.");
-  },
-);
-
-// ── Admin queries ─────────────────────────────────────────────────────────────
-
-/** Admin-only alias that gates the same data behind a role check. */
-export async function getAdminCategories() {
-  await requireAdmin();
-  return db.findCategories();
-}

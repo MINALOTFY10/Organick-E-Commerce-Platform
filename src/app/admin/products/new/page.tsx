@@ -1,24 +1,13 @@
 import ProductForm from "@/app/admin/products/_components/product-form";
-import { prisma } from "@/lib/prisma";
+import { getCurrentCategories } from "@/lib/admin/catalog";
 import { requireAdmin } from "@/lib/auth-utils";
 
 export default async function NewProductPage() {
   await requireAdmin();
 
-  const categories = await prisma.category.findMany({
-    include: {
-      _count: {
-        select: {
-          products: true,
-        },
-      },
-    },
-    orderBy: { name: "asc" },
-  });
-
   return (
     <div>
-      <ProductForm categories={categories} />
+      <ProductForm categories={await getCurrentCategories()} />
     </div>
   );
 }
