@@ -4,6 +4,10 @@ import { requireAdmin } from "@/lib/auth-utils";
 import { withAdmin } from "@/lib/action-auth";
 import { tryCatch } from "@/lib/action-utils";
 import * as db from "@/lib/data/contact";
+import { actionFailure } from "@/lib/api/action-failure";
+import { apiSend } from "@/lib/api/client";
+import { clientHeaders } from "@/lib/session/client-headers";
+import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { notFound } from "next/navigation";
 import type { ActionResult } from "@/types/action-result";
@@ -55,17 +59,22 @@ export async function submitContactForm(formData: FormData): Promise<ActionResul
     };
   }
 
-  return tryCatch(async () => {
-    await db.createContactMessage({
-      fullName: fullName!.trim(),
-      email: email!.trim(),
-      company: company?.trim() || undefined,
-      phone: phone?.trim() || undefined,
-      message: message!.trim(),
+  try {
+    await apiSend("POST", "/api/v{version}/contact", {
+      body: {
+        fullName: fullName!.trim(),
+        email: email!.trim(),
+        company: company?.trim() || null,
+        phone: phone?.trim() || null,
+        message: message!.trim(),
+      },
+      // The API limits how many messages one visitor can send.
+      headers: clientHeaders(await headers()),
     });
-    revalidatePath("/admin/messages");
-    return "Your message has been sent successfully! We'll get back to you soon.";
-  }, "Failed to send message. Please try again later.");
+    return { success: true, message: "Your message has been sent successfully! We'll get back to you soon." };
+  } catch (error) {
+    return actionFailure(error);
+  }
 }
 
 // ── Admin queries ─────────────────────────────────────────────────────────────
