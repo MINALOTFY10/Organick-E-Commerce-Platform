@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { authClient } from "@/lib/auth-client";
+import { forgotPasswordAction } from "@/actions/auth-actions";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, ArrowLeft, Loader2, Leaf, CheckCircle2 } from "lucide-react";
@@ -18,14 +18,10 @@ export default function ForgotPasswordPage() {
     setLoading(true);
 
     try {
-      const { error } = await authClient.requestPasswordReset({
-        email,
-        // better-auth will append ?token=xxx to this URL
-        redirectTo: `${window.location.origin}/reset-password`,
-      });
+      const result = await forgotPasswordAction(email);
 
-      if (error) {
-        setError(error.message || "Failed to send reset email. Please try again.");
+      if (!result.success) {
+        setError(result.message);
         setLoading(false);
         return;
       }

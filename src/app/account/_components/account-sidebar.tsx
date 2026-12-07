@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { User, MapPin, ShoppingBag, Heart, LogOut } from "lucide-react";
-import { signOut } from "@/lib/auth-client";
+import { signOutAction } from "@/actions/auth-actions";
 import ConfirmDialog from "@/components/main-navigation/confirm-dialog";
 
 const ACCOUNT_LINKS = [
@@ -20,7 +20,7 @@ export default function AccountSidebar() {
   const [confirmOpen, setConfirmOpen] = useState(false);
 
   const handleSignOut = async () => {
-    await signOut();
+    await signOutAction();
     setConfirmOpen(false);
     router.push("/");
     router.refresh();

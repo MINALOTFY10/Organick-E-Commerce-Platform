@@ -1,139 +1,53 @@
-import { auth, Session, UserRole } from "@/lib/auth";
-import { headers } from "next/headers";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
+import { apiSend } from "@/lib/api/client";
+import type { components } from "@/lib/api/schema";
+import { ACCESS_COOKIE } from "@/lib/session/cookies";
+import type { Session } from "@/lib/session/types";
 
 /**
- * Runtime type guard for admin roles.
- * Avoids silent `as UserRole` casts on values that come from the DB as plain
- * strings — if the value is unexpected, this returns false and access is denied.
- */
-function isAdminRole(role: unknown): role is Extract<UserRole, "ADMIN" | "SUPER_ADMIN"> {
-  return role === "ADMIN" || role === "SUPER_ADMIN";
-}
-
-function isSuperAdminRole(role: unknown): role is Extract<UserRole, "SUPER_ADMIN"> {
-  return role === "SUPER_ADMIN";
-}
-
-/**
- * Get the current session on the server side.
- * Wrapped with React cache() to deduplicate within a single render pass.
+ * Who is signed in, or null.
+ *
+ * The API is asked every time (once per request) instead of reading the token
+ * here: only the API can check the signature, so a made-up cookie gets nothing.
  */
 export const getServerSession = cache(async (): Promise<Session | null> => {
+  const accessToken = (await cookies()).get(ACCESS_COOKIE)?.value;
+  if (!accessToken) return null;
+
   try {
-    const session = await auth.api.getSession({
-      headers: await headers(),
+    const user = await apiSend<components["schemas"]["UserDto"]>("GET", "/api/v{version}/auth/me", {
+      accessToken,
     });
-    return session as Session | null;
+    return {
+      user: {
+        id: user.id,
+        email: user.email,
+        name: user.fullName,
+        role: user.roles.includes("Admin") ? "ADMIN" : "CUSTOMER",
+      },
+    };
   } catch (error) {
-    console.error("Error getting session:", error);
+    console.error("Error getting session:", (error as Error).message);
     return null;
   }
 });
 
-/**
- * Require authentication - throws redirect if not authenticated
- */
-export async function requireAuth() {
+/** Require a signed-in visitor, or send them to the sign-in page. */
+export async function requireAuth(): Promise<Session> {
   const session = await getServerSession();
-  
-  if (!session || !session.user) {
-    redirect("/login");
-  }
-  
+  if (!session) redirect("/login");
   return session;
 }
 
-/**
- * Require admin role - throws redirect if not admin
- */
-export async function requireAdmin() {
+/** Require an administrator. */
+export async function requireAdmin(): Promise<Session> {
   const session = await requireAuth();
-
-  if (!isAdminRole(session.user.role)) {
-    redirect("/unauthorized");
-  }
-
+  if (session.user.role !== "ADMIN") redirect("/unauthorized");
   return session;
 }
 
-/**
- * Require super admin role - throws redirect if not super admin
- */
-export async function requireSuperAdmin() {
-  const session = await requireAuth();
-
-  if (!isSuperAdminRole(session.user.role)) {
-    redirect("/unauthorized");
-  }
-
-  return session;
-}
-
-/**
- * Check if current user has a specific role
- */
-export async function hasRole(role: UserRole): Promise<boolean> {
-  const session = await getServerSession();
-
-  if (!session || !session.user) {
-    return false;
-  }
-
-  return session.user.role === role;
-}
-
-/**
- * Check if current user is admin or super admin
- */
-export async function isAdmin(): Promise<boolean> {
-  const session = await getServerSession();
-
-  if (!session || !session.user) {
-    return false;
-  }
-
-  return isAdminRole(session.user.role);
-}
-
-/**
- * Check if current user is super admin
- */
-export async function isSuperAdmin(): Promise<boolean> {
-  const session = await getServerSession();
-
-  if (!session || !session.user) {
-    return false;
-  }
-
-  return isSuperAdminRole(session.user.role);
-}
-
-/**
- * Get current user's role.
- * Returns null rather than casting if the DB value is not a known role.
- */
-export async function getUserRole(): Promise<UserRole | null> {
-  const session = await getServerSession();
-
-  if (!session || !session.user) {
-    return null;
-  }
-
-  const { role } = session.user;
-  if (isAdminRole(role) || role === "CUSTOMER") return role as UserRole;
-  return null;
-}
-
-/**
- * Get current user's id
- */
 export async function getUserId(): Promise<string | null> {
-  const session = await getServerSession();
-
-  if (!session || !session.user) {
-    return null;
-  }
-  return session.user.id;
+  return (await getServerSession())?.user.id ?? null;
 }

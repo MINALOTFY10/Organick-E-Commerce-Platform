@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { useSession } from "@/lib/auth-client";
+import type { Session } from "@/lib/session/types";
 import { motion } from "framer-motion";
 import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
 import BrandLogo from "./brand-logo";
@@ -8,10 +8,9 @@ import HamburgerMenu from "./hamburger-menu";
 import NavLinks from "./nav-links";
 import NavSearch from "./nav-search";
 
-export const MainNavigation = ({ cartCount }: { cartCount: number }) => {
+export const MainNavigation = ({ cartCount, session }: { cartCount: number; session: Session | null }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const { data: session, isPending } = useSession();
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {

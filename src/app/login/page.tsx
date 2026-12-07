@@ -1,37 +1,21 @@
 "use client";
 
 import { Suspense, useState } from "react";
-import { authClient } from "@/lib/auth-client";
+import { signInAction } from "@/actions/auth-actions";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Mail, Lock, ArrowRight, Loader2, Leaf, CheckCircle2, Github } from "lucide-react";
-
-const SOCIAL_PROVIDERS = [
-  {
-    id: "google",
-    label: "Continue with Google",
-    enabled: process.env.NEXT_PUBLIC_AUTH_GOOGLE_ENABLED === "true",
-  },
-  {
-    id: "github",
-    label: "Continue with GitHub",
-    enabled: process.env.NEXT_PUBLIC_AUTH_GITHUB_ENABLED === "true",
-  },
-] as const;
+import { Mail, Lock, ArrowRight, Loader2, Leaf, CheckCircle2 } from "lucide-react";
 
 function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [socialLoading, setSocialLoading] = useState<"google" | "github" | null>(null);
   const router = useRouter();
 
   const searchParams = useSearchParams();
 
-  const callbackUrl = searchParams.get("callbackUrl") || "/";
   const justVerified = searchParams.get("verified") === "1";
-  const enabledSocialProviders = SOCIAL_PROVIDERS.filter((provider) => provider.enabled);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,55 +23,20 @@ function LoginForm() {
     setLoading(true);
 
     try {
-      // 1. Sign in
-      const { data, error } = await authClient.signIn.email({
-        email,
-        password,
-      });
+      const result = await signInAction(email, password, searchParams.get("callbackUrl") ?? undefined);
 
-      if (error) {
-        setError(error.message || "Failed to sign in");
-        setLoading(false);
+      if (result.redirectTo) {
+        // The action already revalidated the layout. Calling router.refresh() here
+        // as well cancels this navigation and leaves the spinner turning.
+        router.push(result.redirectTo);
         return;
       }
 
-      // 2. Custom Redirect Logic
-      // If a specific callbackUrl exists (e.g., user tried to visit /admin), respect it.
-      const hasCallback = searchParams.get("callbackUrl");
-
-      if (hasCallback) {
-        router.push(hasCallback);
-      } else {
-        // No callback? Check role to decide destination.
-        // We cast data.user to 'any' to access role safely if TS complains
-        const userRole = (data?.user as Record<string, unknown>)?.role;
-
-        if (userRole === "ADMIN" || userRole === "SUPER_ADMIN") {
-          router.push("/admin");
-        } else {
-          router.push("/");
-        }
-      }
-
-      router.refresh();
-    } catch (err) {
+      setError(result.message);
+      setLoading(false);
+    } catch {
       setError("An unexpected error occurred");
       setLoading(false);
-    }
-  };
-
-  const handleSocialLogin = async (provider: "google" | "github") => {
-    setError("");
-    setSocialLoading(provider);
-
-    const { error } = await authClient.signIn.social({
-      provider,
-      callbackURL: callbackUrl,
-    });
-
-    if (error) {
-      setError(error.message || `Failed to sign in with ${provider}`);
-      setSocialLoading(null);
     }
   };
 
@@ -132,36 +81,6 @@ function LoginForm() {
             <h2 className="text-3xl font-bold text-(--primary-color) font-serif">Welcome Back!</h2>
             <p className="mt-2 text-sm text-gray-500">Please enter your details to sign in.</p>
           </div>
-
-          {enabledSocialProviders.length > 0 && (
-            <div className="space-y-3">
-              {enabledSocialProviders.map((provider) => (
-                <motion.button
-                  key={provider.id}
-                  type="button"
-                  disabled={loading || socialLoading !== null}
-                  whileHover={{ scale: 1.01 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => handleSocialLogin(provider.id)}
-                  className="w-full flex items-center justify-center gap-2 py-3 border border-gray-200 rounded-xl text-sm font-semibold text-(--primary-color) bg-white hover:bg-gray-50 disabled:opacity-70 disabled:cursor-not-allowed transition-all duration-200"
-                >
-                  {socialLoading === provider.id ? (
-                    <Loader2 className="animate-spin h-4 w-4" />
-                  ) : provider.id === "github" ? (
-                    <Github className="h-4 w-4" />
-                  ) : (
-                    <span className="h-4 w-4 rounded-full bg-(--secondary-color)" />
-                  )}
-                  {provider.label}
-                </motion.button>
-              ))}
-              <div className="flex items-center gap-3">
-                <div className="h-px flex-1 bg-gray-200" />
-                <span className="text-xs text-gray-400">OR</span>
-                <div className="h-px flex-1 bg-gray-200" />
-              </div>
-            </div>
-          )}
 
           <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
             <AnimatePresence>

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import type { Session } from "@/lib/auth";
+import type { Session } from "@/lib/session/types";
 
 // ── Mocks ────────────────────────────────────────────────────────────
 const mockRequireAuth = vi.fn();
@@ -45,27 +45,8 @@ const mockCart = vi.mocked(prisma.cart);
 type CartItemFindUniqueResult = (CartItem & { cart: { userId: string } }) | null;
 
 const fakeSession: Session = {
-  session: {
-    id: "sess-1",
-    userId: "user-1",
-    expiresAt: new Date(),
-    createdAt: new Date(),
-    updatedAt: new Date(),
-    token: "tok",
-    ipAddress: null,
-    userAgent: null,
-  },
-  user: {
-    id: "user-1",
-    email: "test@example.com",
-    name: "Test User",
-    emailVerified: true,
-    createdAt: new Date(),
-    updatedAt: new Date(),
-    role: "CUSTOMER",
-    image: null,
-  },
-} as Session;
+  user: { id: "user-1", email: "test@example.com", name: "Test User", role: "CUSTOMER" },
+};
 
 beforeEach(() => {
   vi.clearAllMocks();

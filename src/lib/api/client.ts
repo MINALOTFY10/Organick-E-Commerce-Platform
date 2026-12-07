@@ -33,6 +33,8 @@ export class ApiError extends Error {
   constructor(
     readonly status: number,
     message: string,
+    /** Machine-readable reason from the API, such as "email_not_confirmed". */
+    readonly code?: string,
   ) {
     super(message);
     this.name = "ApiError";
@@ -119,4 +121,59 @@ export async function apiGetOrNull<P extends GetPath>(
     if (error instanceof ApiError && error.status === 404) return null;
     throw error;
   }
+}
+
+// ── Writes and per-user reads (never cached, never retried) ──────────────────
+
+// Long enough to sit out a cold start, because a write is not safe to repeat.
+const SEND_TIMEOUT_MS = 60_000;
+
+export interface ApiSendOptions {
+  body?: unknown;
+  accessToken?: string;
+  /** Extra headers, such as the ones that identify the visitor. */
+  headers?: Record<string, string>;
+}
+
+interface ProblemDetails {
+  title?: string;
+  detail?: string;
+  code?: string;
+  errors?: Record<string, string[]>;
+}
+
+async function toApiError(response: Response): Promise<ApiError> {
+  const problem = (await response.json().catch(() => ({}))) as ProblemDetails;
+  const validation = Object.values(problem.errors ?? {}).flat().join(" ");
+  const message = validation || problem.detail || problem.title || `The API answered ${response.status}.`;
+  return new ApiError(response.status, message, problem.code);
+}
+
+export async function apiSend<T = void>(
+  method: "GET" | "POST" | "PUT" | "DELETE",
+  path: keyof paths,
+  { body, accessToken, headers }: ApiSendOptions = {},
+): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(buildUrl(path as string, {}, {}), {
+      method,
+      cache: "no-store",
+      signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
+      headers: {
+        Accept: "application/json",
+        ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+        ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+        ...headers,
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  } catch (error) {
+    throw new ApiError(0, `The API could not be reached: ${(error as Error).message}`);
+  }
+
+  if (!response.ok) throw await toApiError(response);
+
+  const text = await response.text();
+  return (text ? JSON.parse(text) : undefined) as T;
 }

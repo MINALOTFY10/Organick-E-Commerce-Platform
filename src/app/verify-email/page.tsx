@@ -1,273 +1,130 @@
 "use client";
 
-import { useState, useRef, useEffect, Suspense } from "react";
-import { authClient } from "@/lib/auth-client";
-import { useSearchParams, useRouter } from "next/navigation";
+import { Suspense, useState, useTransition } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Loader2, Leaf, CheckCircle2, MailOpen, RefreshCw } from "lucide-react";
+import { confirmEmailAction, resendConfirmationAction } from "@/actions/auth-actions";
+import type { ActionResult } from "@/types/action-result";
 
-function OtpInput({
-  value,
-  onChange,
-  disabled,
-}: {
-  value: string[];
-  onChange: (digits: string[]) => void;
-  disabled: boolean;
-}) {
-  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+const BUTTON_CLASS =
+  "w-full flex justify-center py-3.5 px-4 text-sm font-bold rounded-xl text-white bg-linear-to-r from-(--primary-color) to-[#387086] disabled:opacity-50 disabled:cursor-not-allowed shadow-lg cursor-pointer";
 
-  const handleChange = (index: number, char: string) => {
-    // Accept only digits
-    const digit = char.replace(/\D/g, "").slice(-1);
-    const next = [...value];
-    next[index] = digit;
-    onChange(next);
-    // Auto-advance focus
-    if (digit && index < 5) {
-      inputRefs.current[index + 1]?.focus();
-    }
-  };
-
-  const handleKeyDown = (index: number, e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Backspace") {
-      if (value[index]) {
-        const next = [...value];
-        next[index] = "";
-        onChange(next);
-      } else if (index > 0) {
-        inputRefs.current[index - 1]?.focus();
-      }
-    } else if (e.key === "ArrowLeft" && index > 0) {
-      inputRefs.current[index - 1]?.focus();
-    } else if (e.key === "ArrowRight" && index < 5) {
-      inputRefs.current[index + 1]?.focus();
-    }
-  };
-
-  const handlePaste = (e: React.ClipboardEvent) => {
-    e.preventDefault();
-    const pasted = e.clipboardData.getData("text").replace(/\D/g, "").slice(0, 6);
-    if (!pasted) return;
-    const next = [...value];
-    for (let i = 0; i < pasted.length; i++) {
-      next[i] = pasted[i];
-    }
-    onChange(next);
-    const focusIdx = Math.min(pasted.length, 5);
-    inputRefs.current[focusIdx]?.focus();
-  };
-
+function Feedback({ result }: { result: ActionResult | null }) {
+  if (!result) return null;
   return (
-    <div className="flex gap-3 justify-center">
-      {value.map((digit, i) => (
-        <input
-          key={i}
-          ref={(el) => { inputRefs.current[i] = el; }}
-          type="text"
-          inputMode="numeric"
-          maxLength={1}
-          disabled={disabled}
-          value={digit}
-          onChange={(e) => handleChange(i, e.target.value)}
-          onKeyDown={(e) => handleKeyDown(i, e)}
-          onPaste={handlePaste}
-          className={`w-12 h-14 text-center text-2xl font-bold border-2 rounded-xl transition-all duration-200 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed
-            ${digit
-              ? "border-(--secondary-color) bg-[#F4F9F4] text-(--primary-color)"
-              : "border-gray-200 bg-gray-50/50 text-gray-900"
-            }
-            focus:border-(--secondary-color) focus:bg-white focus:ring-2 focus:ring-(--secondary-color)/20`}
-          aria-label={`Digit ${i + 1}`}
-        />
-      ))}
-    </div>
+    <p
+      role="status"
+      className={`rounded-lg border p-4 text-sm font-medium ${
+        result.success ? "border-green-100 bg-green-50 text-green-700" : "border-red-100 bg-red-50 text-red-700"
+      }`}
+    >
+      {result.message}
+    </p>
   );
 }
 
-function VerifyEmailForm() {
-  const searchParams = useSearchParams();
-  const router = useRouter();
+/** Opened from the link in the email. Confirming takes a click, so that mail
+ *  scanners which only open links cannot use up the token. */
+function ConfirmLink({ userId, token }: { userId: string; token: string }) {
+  const [result, setResult] = useState<ActionResult | null>(null);
+  const [isPending, startTransition] = useTransition();
 
-  const emailParam = searchParams.get("email") ?? "";
-
-  const [email, setEmail] = useState(emailParam);
-  const [digits, setDigits] = useState<string[]>(Array(6).fill(""));
-  const [loading, setLoading] = useState(false);
-  const [resending, setResending] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState(false);
-  const [resendCooldown, setResendCooldown] = useState(0);
-
-  // Cooldown timer for "Resend code"
-  useEffect(() => {
-    if (resendCooldown <= 0) return;
-    const t = setTimeout(() => setResendCooldown((c) => c - 1), 1000);
-    return () => clearTimeout(t);
-  }, [resendCooldown]);
-
-  const otp = digits.join("");
-  const otpComplete = otp.length === 6 && digits.every(Boolean);
-
-  const handleVerify = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!otpComplete) return;
-    setError("");
-    setLoading(true);
-
-    try {
-      const { error } = await authClient.emailOtp.verifyEmail({ email, otp });
-
-      if (error) {
-        setError(error.message || "Invalid or expired code. Please try again.");
-        setDigits(Array(6).fill(""));
-        setLoading(false);
-        return;
-      }
-
-      setSuccess(true);
-      setTimeout(() => router.push("/login?verified=1"), 2500);
-    } catch {
-      setError("An unexpected error occurred. Please try again.");
-      setLoading(false);
-    }
-  };
-
-  const handleResend = async () => {
-    if (resendCooldown > 0 || !email) return;
-    setError("");
-    setResending(true);
-
-    try {
-      const { error } = await authClient.emailOtp.sendVerificationOtp({
-        email,
-        type: "email-verification",
-      });
-
-      if (error) {
-        setError(error.message || "Failed to resend code. Please try again.");
-      } else {
-        setResendCooldown(60); // 60 s cooldown
-        setDigits(Array(6).fill(""));
-      }
-    } catch {
-      setError("Failed to resend code.");
-    } finally {
-      setResending(false);
-    }
-  };
-
-  if (success) {
+  if (result?.success) {
     return (
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center space-y-4"
-      >
+      <div className="text-center space-y-4">
         <CheckCircle2 className="w-16 h-16 text-(--secondary-color) mx-auto" />
         <h2 className="text-2xl font-bold text-(--primary-color) font-serif">Email Verified!</h2>
-        <p className="text-gray-500 text-sm leading-relaxed">
-          Your account is now active. Redirecting you to sign in&hellip;
-        </p>
-        <Link
-          href="/login"
-          className="inline-block text-sm font-bold text-(--primary-color) hover:text-(--primary-color)/80 transition-colors"
-        >
+        <p className="text-gray-500 text-sm">Your account is now active.</p>
+        <Link href="/login?verified=1" className="inline-block text-sm font-bold text-(--primary-color)">
           Go to Sign In
         </Link>
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="space-y-6"
-    >
-      {/* Header */}
+    <div className="space-y-6 text-center">
+      <MailOpen className="w-12 h-12 text-(--secondary-color) mx-auto" />
+      <h2 className="text-3xl font-bold text-(--primary-color) font-serif">Confirm your email</h2>
+      <Feedback result={result} />
+      <button
+        type="button"
+        disabled={isPending}
+        onClick={() => startTransition(async () => setResult(await confirmEmailAction(userId, token)))}
+        className={BUTTON_CLASS}
+      >
+        {isPending ? <Loader2 className="animate-spin h-5 w-5" /> : "Confirm my email"}
+      </button>
+      {result && (
+        <Link href="/verify-email" className="inline-block text-sm font-semibold text-(--secondary-color)">
+          Send me a new link
+        </Link>
+      )}
+    </div>
+  );
+}
+
+function CheckInbox({ initialEmail }: { initialEmail: string }) {
+  const [email, setEmail] = useState(initialEmail);
+  const [result, setResult] = useState<ActionResult | null>(null);
+  const [isPending, startTransition] = useTransition();
+
+  const resend = (e: React.FormEvent) => {
+    e.preventDefault();
+    startTransition(async () => setResult(await resendConfirmationAction(email)));
+  };
+
+  return (
+    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
       <div className="text-center space-y-2">
         <MailOpen className="w-12 h-12 text-(--secondary-color) mx-auto" />
         <h2 className="text-3xl font-bold text-(--primary-color) font-serif">Check your email</h2>
         <p className="text-sm text-gray-500 leading-relaxed">
-          We sent a 6-digit verification code to
-          <br />
-          <span className="font-semibold text-gray-700">{email || "your email address"}</span>
+          Open the link we sent you to activate your account. No email? Check your spam folder or send a new link.
         </p>
       </div>
 
-      <form className="space-y-6" onSubmit={handleVerify}>
-        <AnimatePresence>
-          {error && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              className="rounded-lg bg-red-50 p-4 border border-red-100 flex items-center gap-3 overflow-hidden"
-            >
-              <div className="h-2 w-2 rounded-full bg-red-500 shrink-0" />
-              <p className="text-sm text-red-700 font-medium">{error}</p>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* If the user arrived without the email param (e.g. direct navigation) */}
-        {!emailParam && (
-          <div className="relative group">
-            <input
-              type="email"
-              required
-              placeholder="Your email address"
-              className="block w-full px-4 py-3 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-(--secondary-color)/20 focus:border-(--secondary-color) transition-all duration-200 bg-gray-50/50 focus:bg-white"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </div>
-        )}
-
-        {/* 6-digit OTP input */}
-        <OtpInput value={digits} onChange={setDigits} disabled={loading} />
-
-        <motion.button
-          type="submit"
-          disabled={loading || !otpComplete}
-          whileHover={{ scale: 1.01 }}
-          whileTap={{ scale: 0.98 }}
-          className="group relative w-full flex justify-center py-3.5 px-4 border border-transparent text-sm font-bold rounded-xl text-white bg-linear-to-r from-(--primary-color) to-[#387086] hover:from-[#1f3a4a] hover:to-[#2c5a6f] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-(--secondary-color) disabled:opacity-50 disabled:cursor-not-allowed shadow-lg transition-all duration-200 cursor-pointer"
-        >
-          {loading ? <Loader2 className="animate-spin h-5 w-5" /> : "Verify Email"}
-        </motion.button>
+      <form className="space-y-4" onSubmit={resend}>
+        <Feedback result={result} />
+        <input
+          type="email"
+          required
+          aria-label="Email address"
+          placeholder="Your email address"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="block w-full px-4 py-3 border border-gray-200 rounded-xl text-gray-900 bg-gray-50/50 focus:outline-none focus:ring-2 focus:ring-(--secondary-color)/20"
+        />
+        <button type="submit" disabled={isPending} className={BUTTON_CLASS}>
+          {isPending ?
+            <Loader2 className="animate-spin h-5 w-5" />
+          : <span className="flex items-center gap-2">
+              <RefreshCw className="h-4 w-4" /> Send a new link
+            </span>
+          }
+        </button>
       </form>
 
-      {/* Resend */}
-      <div className="text-center space-y-1">
-        <p className="text-sm text-gray-400">Didn&apos;t receive a code?</p>
-        <button
-          type="button"
-          onClick={handleResend}
-          disabled={resending || resendCooldown > 0}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-(--secondary-color) hover:text-(--secondary-color)/80 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-        >
-          {resending ? (
-            <Loader2 className="animate-spin h-4 w-4" />
-          ) : (
-            <RefreshCw className="h-4 w-4" />
-          )}
-          {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : "Resend code"}
-        </button>
-      </div>
-
-      <div className="text-center text-xs text-gray-400 pt-2">
-        Wrong email?{" "}
-        <Link href="/register" className="text-(--primary-color) font-medium hover:underline">
-          Go back to sign up
+      <div className="text-center text-xs text-gray-400">
+        <Link href="/login" className="text-(--primary-color) font-medium hover:underline">
+          Back to sign in
         </Link>
       </div>
     </motion.div>
   );
 }
 
+function VerifyEmailForm() {
+  const searchParams = useSearchParams();
+  const userId = searchParams.get("userId");
+  const token = searchParams.get("token");
+
+  return userId && token ?
+      <ConfirmLink userId={userId} token={token} />
+    : <CheckInbox initialEmail={searchParams.get("email") ?? ""} />;
+}
 
 export default function VerifyEmailPage() {
   return (

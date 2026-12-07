@@ -1,43 +1,22 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import type { Session } from "@/lib/auth";
+import type { Session } from "@/lib/session/types";
 
-// Mock auth-utils — the decorators call requireAuth / requireAdmin / requireSuperAdmin
+// Mock auth-utils — the decorators call requireAuth / requireAdmin
 vi.mock("@/lib/auth-utils", () => ({
   getServerSession: vi.fn(),
   requireAuth: vi.fn(),
   requireAdmin: vi.fn(),
-  requireSuperAdmin: vi.fn(),
 }));
 
-import { requireAuth, requireAdmin, requireSuperAdmin } from "@/lib/auth-utils";
-import { withAuth, withAdmin, withSuperAdmin, withOwnership } from "@/lib/action-auth";
+import { requireAuth, requireAdmin } from "@/lib/auth-utils";
+import { withAuth, withAdmin, withOwnership } from "@/lib/action-auth";
 
 const mockRequireAuth = vi.mocked(requireAuth);
 const mockRequireAdmin = vi.mocked(requireAdmin);
-const mockRequireSuperAdmin = vi.mocked(requireSuperAdmin);
 
 const fakeSession: Session = {
-  session: {
-    id: "sess-1",
-    userId: "user-1",
-    expiresAt: new Date(),
-    createdAt: new Date(),
-    updatedAt: new Date(),
-    token: "tok",
-    ipAddress: null,
-    userAgent: null,
-  },
-  user: {
-    id: "user-1",
-    email: "test@example.com",
-    name: "Test User",
-    emailVerified: true,
-    createdAt: new Date(),
-    updatedAt: new Date(),
-    role: "USER",
-    image: null,
-  },
-} as Session;
+  user: { id: "user-1", email: "test@example.com", name: "Test User", role: "CUSTOMER" },
+};
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -91,24 +70,6 @@ describe("withAdmin", () => {
 
     await expect(action()).rejects.toThrow("NEXT_REDIRECT");
     expect(inner).not.toHaveBeenCalled();
-  });
-});
-
-// --- withSuperAdmin ---
-describe("withSuperAdmin", () => {
-  it("passes session to the wrapped function when user is super admin", async () => {
-    const superSession = {
-      ...fakeSession,
-      user: { ...fakeSession.user, role: "SUPER_ADMIN" },
-    } as Session;
-    mockRequireSuperAdmin.mockResolvedValue(superSession);
-
-    const inner = vi.fn().mockResolvedValue(42);
-    const action = withSuperAdmin(inner);
-
-    const result = await action("x");
-    expect(inner).toHaveBeenCalledWith(superSession, "x");
-    expect(result).toBe(42);
   });
 });
 
