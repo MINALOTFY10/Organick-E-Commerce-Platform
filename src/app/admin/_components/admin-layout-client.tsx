@@ -3,8 +3,6 @@
 import { useState } from "react";
 import { Menu } from "lucide-react";
 import { AdminSidebar } from "./admin-sidebar";
-import { AdminGlobalSearch } from "./admin-global-search";
-import { AdminNotifications } from "./admin-notifications";
 
 interface AdminLayoutClientProps {
   children: React.ReactNode;
@@ -40,14 +38,7 @@ export function AdminLayoutClient({ children, userName }: AdminLayoutClientProps
               <Menu className="w-5 h-5" />
             </button>
 
-            {/* Global search */}
-            <div className="flex-1 min-w-0">
-              <AdminGlobalSearch />
-            </div>
-
-            {/* Right-side controls */}
-            <div className="flex items-center gap-2 md:gap-4 shrink-0">
-              <AdminNotifications />
+            <div className="flex items-center gap-2 md:gap-4 shrink-0 ml-auto">
               <div className="flex items-center gap-3 pl-2 md:pl-4 border-l border-[#1a3d32]">
                 <div className="text-right hidden lg:block">
                   <p className="text-sm font-medium text-white">{userName ?? "Admin"}</p>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, ShoppingBag, Users, Layers, Settings, LogOut, Package, Newspaper, MessageSquare, Star, X } from "lucide-react";
+import { LayoutDashboard, ShoppingBag, Layers, LogOut, Package, Newspaper, MessageSquare, Star, X } from "lucide-react";
 import { signOutAction } from "@/actions/auth-actions";
 import { useRouter } from "next/navigation";
 
@@ -25,7 +25,6 @@ export function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
     { name: "Inventory", href: "/admin/products", icon: Package },
     { name: "Categories", href: "/admin/categories", icon: Layers  },
     { name: "Orders", href: "/admin/orders", icon: ShoppingBag },
-    { name: "Users", href: "/admin/users", icon: Users },
     { name: "Blogs", href: "/admin/blogs", icon: Newspaper },
     { name: "Reviews", href: "/admin/reviews", icon: Star },
     { name: "Messages", href: "/admin/messages", icon: MessageSquare },
@@ -78,18 +77,7 @@ export function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
           })}
         </div>
 
-        <div className="mt-8 mb-3 px-3 text-xs font-semibold text-emerald-400/60 uppercase tracking-wider">Settings</div>
-        <div className="space-y-1">
-          <Link
-            href="/admin/settings"
-            onClick={onClose}
-            className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all ${
-              pathname === "/admin/settings" ? "bg-[#00ff7f] text-black font-medium" : "text-gray-400 hover:bg-[#1a3d32] hover:text-white"
-            }`}
-          >
-            <Settings className="w-5 h-5" />
-            <span>Settings</span>
-          </Link>
+        <div className="mt-8 space-y-1">
           <button
             onClick={handleSignOut}
             className="flex items-center gap-3 px-3 py-2.5 text-gray-400 hover:bg-[#1a3d32] hover:text-white w-full rounded-lg transition-colors"

@@ -1,5 +1,9 @@
-import { CategoriesStatsType } from "@/app/admin/page";
 import { formatCents } from "@/lib/constants/currency";
+
+export interface CategoriesStatsType {
+  salesByCategory: { name: string; value: number; color: string }[];
+  revenue: number;
+}
 
 export function CategoriesDynamicLegend({ stats }: { stats: CategoriesStatsType }) {
   return (
