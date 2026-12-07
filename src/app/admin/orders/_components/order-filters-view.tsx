@@ -1,24 +1,15 @@
 "use client";
 
+import type { AdminOrderSummary } from "@/lib/admin/orders";
 import OrderFilters from "./order-filters";
 import { useOrderFilters } from "./order-filters-provider";
 
-interface Props {
-  stats: {
-    all: number;
-    pending: number;
-    shipped: number;
-    completed: number;
-    cancelled: number;
-  };
-}
-
-export default function OrderFiltersView({ stats }: Props) {
+export default function OrderFiltersView({ orders }: { orders: AdminOrderSummary[] }) {
   const { search, setSearch, status, setStatus } = useOrderFilters();
 
   return (
     <OrderFilters
-      stats={stats}
+      statuses={orders.map((order) => order.status)}
       search={search}
       onSearch={setSearch}
       status={status}

@@ -1,30 +1,25 @@
 "use client";
 
 import { Search } from "lucide-react";
-
-interface Stats {
-  all: number;
-  pending: number;
-  shipped: number;
-  completed: number;
-  cancelled: number;
-}
+import { ORDER_STATUSES } from "@/lib/admin/order-status";
 
 interface Props {
-  stats: Stats;
+  /** The status of every order, for the counts on the tabs. */
+  statuses: string[];
   search: string;
   onSearch: (v: string) => void;
   status: string;
   onStatus: (v: string) => void;
 }
 
-export default function OrderFilters({ stats, search, onSearch, status, onStatus }: Props) {
+export default function OrderFilters({ statuses, search, onSearch, status, onStatus }: Props) {
   const tabs = [
-    { label: "All Orders", value: "ALL",       count: stats.all },
-    { label: "Pending",    value: "PENDING",   count: stats.pending },
-    { label: "Shipped",    value: "SHIPPED",   count: stats.shipped },
-    { label: "Delivered",  value: "COMPLETED", count: stats.completed },
-    { label: "Cancelled",  value: "CANCELLED", count: stats.cancelled },
+    { label: "All Orders", value: "ALL", count: statuses.length },
+    ...ORDER_STATUSES.map((value) => ({
+      label: value,
+      value,
+      count: statuses.filter((s) => s === value).length,
+    })),
   ];
 
   return (

@@ -4,39 +4,19 @@ import { useState } from "react";
 import { CheckSquare, Loader2, ShoppingBag } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { DataTable, Column } from "@/components/admin/data-table";
-import { formatCents } from "@/lib/constants/currency";
+import { formatCents, toCents } from "@/lib/constants/currency";
+import { OrderStatusBadge, formatOrderDate } from "@/app/account/orders/_components/order-status";
+import { ORDER_STATUSES, type OrderStatus } from "@/lib/admin/order-status";
+import type { AdminOrderSummary } from "@/lib/admin/orders";
 import { bulkUpdateOrderStatus } from "@/actions/order-actions";
 
-const ORDER_STATUSES = ["PENDING", "COMPLETED", "CANCELLED"] as const;
-type OrderStatus = (typeof ORDER_STATUSES)[number];
+// "Pending" is where every order starts, so nothing can be moved to it.
+const TARGET_STATUSES = ORDER_STATUSES.filter((status) => status !== "Pending");
 
-interface OrderRow {
-  id: string;
-  total: number;
-  createdAt: string | Date;
-  status: string;
-  user: {
-    name: string | null;
-    email: string;
-  };
-}
-
-const StatusBadge = ({ status }: { status: string }) => {
-  const styles: Record<string, string> = {
-    COMPLETED: "bg-emerald-500/20 text-emerald-400",
-    PENDING: "bg-yellow-500/20 text-yellow-400",
-    CANCELLED: "bg-red-500/20 text-red-400",
-  };
-
-  return (
-    <span className={`px-3 py-1 rounded-full text-[11px] font-bold uppercase ${styles[status] || "bg-gray-500/20 text-gray-400"}`}>{status}</span>
-  );
-};
-
-export default function OrderTable({ orders }: { orders: OrderRow[] }) {
+export default function OrderTable({ orders }: { orders: AdminOrderSummary[] }) {
   const router = useRouter();
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
-  const [bulkStatus, setBulkStatus] = useState<OrderStatus>("COMPLETED");
+  const [bulkStatus, setBulkStatus] = useState<OrderStatus>("Confirmed");
   const [bulkLoading, setBulkLoading] = useState(false);
   const [bulkMessage, setBulkMessage] = useState<{ success: boolean; text: string } | null>(null);
 
@@ -51,31 +31,30 @@ export default function OrderTable({ orders }: { orders: OrderRow[] }) {
     if (result.success) router.refresh();
   };
 
-  const columns: Column<OrderRow>[] = [
+  const columns: Column<AdminOrderSummary>[] = [
     {
-      header: "ORDER ID",
-      cell: (order) => <span className="font-mono text-[#00ff7f]">#{order.id.slice(0, 8).toUpperCase()}</span>,
+      header: "ORDER",
+      cell: (order) => <span className="font-mono text-[#00ff7f]">{order.orderNumber}</span>,
     },
     {
       header: "CUSTOMER",
-      cell: (order) => (
-        <div className="flex flex-col">
-          <span className="text-sm font-semibold text-white">{order.user.name}</span>
-          <span className="text-xs text-gray-500">{order.user.email}</span>
-        </div>
-      ),
+      cell: (order) => <span className="text-sm font-semibold text-white">{order.customerName}</span>,
+    },
+    {
+      header: "ITEMS",
+      cell: (order) => <span className="text-white">{Number(order.itemCount)}</span>,
     },
     {
       header: "AMOUNT",
-      cell: (order) => <span className="text-white font-bold">{formatCents(order.total)}</span>,
+      cell: (order) => <span className="text-white font-bold">{formatCents(toCents(order.total))}</span>,
     },
     {
       header: "CREATED AT",
-      cell: (order) => <span className="text-white">{new Date(order.createdAt).toLocaleDateString()}</span>,
+      cell: (order) => <span className="text-white">{formatOrderDate(order.createdAt)}</span>,
     },
     {
       header: "STATUS",
-      cell: (order) => <StatusBadge status={order.status} />,
+      cell: (order) => <OrderStatusBadge status={order.status} />,
     },
   ];
 
@@ -99,7 +78,7 @@ export default function OrderTable({ orders }: { orders: OrderRow[] }) {
               onChange={(e) => setBulkStatus(e.target.value as OrderStatus)}
               className="bg-[#1a3d32] border border-[#2a4d42] text-gray-300 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[#00ff7f] cursor-pointer"
             >
-              {ORDER_STATUSES.map((s) => (
+              {TARGET_STATUSES.map((s) => (
                 <option key={s} value={s}>{s}</option>
               ))}
             </select>
