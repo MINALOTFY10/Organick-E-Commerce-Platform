@@ -105,7 +105,6 @@ export default function BlogForm({ blog }: BlogFormProps) {
       setError(result.message);
     } else {
       router.push("/admin/blogs");
-      router.refresh();
     }
     setLoading(false);
   };

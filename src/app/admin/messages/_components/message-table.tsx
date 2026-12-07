@@ -4,7 +4,6 @@ import { DataTable, Column } from "@/components/admin/data-table";
 import { Trash2, Mail, MailOpen, Building, Phone } from "lucide-react";
 import { deleteContactMessage, setMessageRead } from "@/actions/contact-actions";
 import type { ContactMessage } from "@/lib/admin/inbox";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 interface Props {
@@ -12,7 +11,6 @@ interface Props {
 }
 
 export default function MessageTable({ messages }: Props) {
-  const router = useRouter();
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   const [error, setError] = useState("");
@@ -20,7 +18,6 @@ export default function MessageTable({ messages }: Props) {
   const run = async (action: ReturnType<typeof deleteContactMessage>) => {
     const result = await action;
     setError(result.success ? "" : result.message);
-    router.refresh();
   };
 
   const handleDelete = (id: string) => {

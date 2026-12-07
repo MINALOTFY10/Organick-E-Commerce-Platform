@@ -68,7 +68,6 @@ export default function ProductForm({ product, categories }: ProductFormProps) {
       setError(result.message);
     } else {
       router.push("/admin/products");
-      router.refresh();
     }
     setLoading(false);
   };

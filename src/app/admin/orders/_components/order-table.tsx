@@ -28,7 +28,6 @@ export default function OrderTable({ orders }: { orders: AdminOrderSummary[] }) 
     setBulkLoading(false);
     setSelectedIds(new Set());
     setBulkMessage({ success: result.success, text: result.message });
-    if (result.success) router.refresh();
   };
 
   const columns: Column<AdminOrderSummary>[] = [

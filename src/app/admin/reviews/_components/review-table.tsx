@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { Check, Star, X } from "lucide-react";
 import { DataTable, Column } from "@/components/admin/data-table";
 import { moderateReview } from "@/actions/review-actions";
@@ -12,7 +11,6 @@ interface Props {
 }
 
 export default function ReviewTable({ reviews }: Props) {
-  const router = useRouter();
   const [pendingId, setPendingId] = useState<string | null>(null);
 
   const [error, setError] = useState("");
@@ -22,7 +20,6 @@ export default function ReviewTable({ reviews }: Props) {
     const result = await moderateReview(reviewId, decision);
     setError(result.success ? "" : result.message);
     setPendingId(null);
-    router.refresh();
   };
 
   const columns: Column<AdminReview>[] = [

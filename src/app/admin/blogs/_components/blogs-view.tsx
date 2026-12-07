@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { deleteBlog, setBlogPublished } from "@/actions/blog-actions";
 import type { AdminBlogSummary } from "@/lib/admin/blog";
 import { FileText, PenLine, TrendingUp, Plus } from "lucide-react";
@@ -16,8 +15,6 @@ interface Props {
 }
 
 export default function BlogsView({ blogs }: Props) {
-  const router = useRouter();
-  const [isPending, startTransition] = useTransition();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [deleting, setDeleting] = useState<AdminBlogSummary | null>(null);
   const [error, setError] = useState("");
@@ -35,7 +32,6 @@ export default function BlogsView({ blogs }: Props) {
     setIsSubmitting(true);
     const result = await setBlogPublished(blog.id, blog.status !== "Published");
     setStatusError(result.success ? "" : result.message);
-    if (result.success) startTransition(() => router.refresh());
     setIsSubmitting(false);
   };
 
@@ -47,7 +43,6 @@ export default function BlogsView({ blogs }: Props) {
       setError(result.message);
     } else {
       setDeleting(null);
-      startTransition(() => router.refresh());
     }
     setIsSubmitting(false);
   };
@@ -73,13 +68,13 @@ export default function BlogsView({ blogs }: Props) {
         blogs={blogs}
         onStatusToggle={handleStatusToggle}
         onDelete={setDeleting}
-        isLoading={isSubmitting || isPending}
+        isLoading={isSubmitting}
       />
 
       {deleting && (
         <BlogDeleteModal
           blog={deleting}
-          loading={isSubmitting || isPending}
+          loading={isSubmitting}
           error={error}
           onClose={() => setDeleting(null)}
           onConfirm={handleDelete}

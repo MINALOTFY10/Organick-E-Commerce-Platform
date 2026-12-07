@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { saveCategory, deleteCategory } from "@/actions/category-actions";
 import type { AdminCategory } from "@/types/admin";
 import CategoryStats from "./category-stats";
@@ -17,8 +16,6 @@ interface Props {
 }
 
 export default function CategoriesView({ categories }: Props) {
-  const router = useRouter();
-  const [isPending, startTransition] = useTransition(); // Tracks router refresh
   const [isSubmitting, setIsSubmitting] = useState(false); // Tracks API calls
 
   // --- State for Modals ---
@@ -62,7 +59,6 @@ export default function CategoriesView({ categories }: Props) {
       setError(result.message);
     } else {
       closeAll();
-      startTransition(() => router.refresh());
     }
     setIsSubmitting(false);
   };
@@ -76,7 +72,6 @@ export default function CategoriesView({ categories }: Props) {
       setError(result.message);
     } else {
       closeAll();
-      startTransition(() => router.refresh());
     }
     setIsSubmitting(false);
   };
@@ -100,7 +95,7 @@ export default function CategoriesView({ categories }: Props) {
       {isFormOpen && (
         <CategoryFormModal
           open={isFormOpen}
-          loading={isSubmitting || isPending}
+          loading={isSubmitting}
           error={error}
           formData={formData}
           isEdit={!!editing}
@@ -111,7 +106,7 @@ export default function CategoriesView({ categories }: Props) {
       )}
 
       {deleting && (
-        <CategoryDeleteModal category={deleting} loading={isSubmitting || isPending} error={error} onClose={closeAll} onConfirm={remove} />
+        <CategoryDeleteModal category={deleting} loading={isSubmitting} error={error} onClose={closeAll} onConfirm={remove} />
       )}
     </>
   );

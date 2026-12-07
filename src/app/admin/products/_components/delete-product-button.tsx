@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { Trash2, Loader2 } from "lucide-react";
 import { deleteProduct } from "@/actions/product-actions";
 
@@ -9,7 +8,6 @@ export function DeleteProductButton({ productId }: { productId: string }) {
   const [loading, setLoading] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [error, setError] = useState("");
-  const router = useRouter();
 
   const close = () => {
     setShowConfirm(false);
@@ -22,7 +20,6 @@ export function DeleteProductButton({ productId }: { productId: string }) {
     setLoading(false);
     if (!result.success) return setError(result.message);
     close();
-    router.refresh();
   };
 
   if (showConfirm) {
