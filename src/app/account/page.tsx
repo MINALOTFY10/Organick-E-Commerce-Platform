@@ -1,5 +1,6 @@
 import { requireAuth } from "@/lib/auth-utils";
 import ChangePasswordForm from "./_components/change-password-form";
+import NameForm from "./_components/name-form";
 
 export default async function AccountProfilePage() {
   const { user } = await requireAuth();
@@ -11,16 +12,13 @@ export default async function AccountProfilePage() {
         <p className="text-sm text-(--muted-foreground) mt-1">Your account details and password.</p>
       </div>
 
-      <dl className="rounded-2xl border border-gray-100 p-4 md:p-6 grid gap-4 md:grid-cols-2 bg-white">
+      <div className="rounded-2xl border border-gray-100 p-4 md:p-6 grid gap-4 md:grid-cols-2 bg-white">
+        <NameForm name={user.name} />
         <div>
-          <dt className="text-sm text-(--muted-foreground)">Full name</dt>
-          <dd className="font-semibold text-(--primary-color)">{user.name}</dd>
+          <p className="text-xs font-medium text-(--muted-foreground)">Email</p>
+          <p className="mt-1 font-semibold text-(--primary-color) break-all">{user.email}</p>
         </div>
-        <div>
-          <dt className="text-sm text-(--muted-foreground)">Email</dt>
-          <dd className="font-semibold text-(--primary-color) break-all">{user.email}</dd>
-        </div>
-      </dl>
+      </div>
 
       <ChangePasswordForm />
     </div>
