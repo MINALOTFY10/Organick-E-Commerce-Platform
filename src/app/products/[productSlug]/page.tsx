@@ -7,6 +7,9 @@ import {
   getRelatedProducts,
   getReviewSummary,
 } from "@/lib/api/catalog";
+import { getMyReview } from "@/lib/account/account";
+import { getServerSession } from "@/lib/auth-utils";
+import { toMyReview } from "@/mappers/api-product-mapper";
 import LoadingPage from "@/components/ui/loading-page";
 import ProductDetailsView from "@/app/products/_components/product-details-view";
 
@@ -48,10 +51,12 @@ async function ProductDetailsSection({ productSlug }: { productSlug: string }) {
   const product = await getProductBySlug(productSlug);
   if (!product) notFound();
 
-  const [relatedProducts, reviews, reviewSummary] = await Promise.all([
+  const session = await getServerSession();
+  const [relatedProducts, reviews, reviewSummary, myReview] = await Promise.all([
     getRelatedProducts(product),
     getProductReviews(product.id),
     getReviewSummary(product.id),
+    session ? getMyReview(product.id) : null,
   ]);
 
   return (
@@ -60,11 +65,8 @@ async function ProductDetailsSection({ productSlug }: { productSlug: string }) {
       relatedProducts={relatedProducts}
       reviews={reviews}
       reviewSummary={reviewSummary}
-      // Writing reviews and favourites need the signed-in customer; they come
-      // back with API sign-in.
-      currentUserReview={null}
-      isAuthenticated={false}
-      isFavourited={false}
+      currentUserReview={myReview ? toMyReview(myReview, session!.user.name) : null}
+      isAuthenticated={session !== null}
     />
   );
 }

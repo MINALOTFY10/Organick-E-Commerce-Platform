@@ -3,13 +3,13 @@
 import { useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import CartIcon from "./cart-icon";
+import type { CartView } from "@/mappers/api-cart-mapper";
+import type { ActionResult } from "@/types/action-result";
 import { getFullCart, updateCartItemQuantity, removeCartItem } from "@/actions/cart-actions";
 import { X, Plus, Minus, ShoppingBag, Trash2 } from "lucide-react";
 import { formatCents } from "@/lib/constants/currency";
 import Link from "next/link";
 
-type CartData = NonNullable<Awaited<ReturnType<typeof getFullCart>>>;
-type CartLine = CartData["items"][number];
 
 const noSubscribe = () => () => {};
 
@@ -24,68 +24,48 @@ export default function CartButton({
   cartCount: number;
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [cartData, setCartData] = useState<CartData | null>(null);
+  const [cartData, setCartData] = useState<CartView | null>(null);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const cartItems = cartData?.items ?? [];
   const hydrated = useHydrated();
 
-  const handleMouseEnter = () => {
-    if (!cartData && !loading) {
-      getFullCart().then((data) => setCartData(data));
-    }
+  const load = async () => {
+    const data = await getFullCart();
+    setCartData(data);
+    if (!data) setError("Your cart could not be loaded. Please try again.");
   };
 
-  const handleQuantityChange = async (itemId: string, currentQty: number, delta: number) => {
-    const newQty = currentQty + delta;
-    if (newQty < 1) return;
-
-    setCartData((prev) => {
-      if (!prev) return prev;
-      return {
-        ...prev,
-        items: prev.items.map((item) =>
-          item.id === itemId ? { ...item, quantity: newQty } : item,
-        ),
-      };
-    });
-
-    await updateCartItemQuantity(itemId, newQty);
+  /** Runs a change, then shows what the server actually holds. */
+  const change = async (action: Promise<ActionResult>) => {
+    const result = await action;
+    setError(result.success ? null : result.message);
+    await load();
   };
 
-  const handleRemove = async (itemId: string) => {
-    setCartData((prev) => {
-      if (!prev) return prev;
-      return {
-        ...prev,
-        items: prev.items.filter((item) => item.id !== itemId),
-      };
-    });
-
-    await removeCartItem(itemId);
+  const handleQuantityChange = (variantId: string, quantity: number) => {
+    if (quantity < 1) return;
+    void change(updateCartItemQuantity(variantId, quantity));
   };
+
+  const handleRemove = (variantId: string) => void change(removeCartItem(variantId));
 
   const toggleCart = async () => {
     const nextState = !isOpen;
     setIsOpen(nextState);
-    if (nextState) {
-      if (!cartData) setLoading(true);
-      // Always re-fetch on open to guarantee fresh data;
-      // preloaded cartData just skips the loading spinner.
-      const data = await getFullCart();
-      setCartData(data);
-      setLoading(false);
-    }
+    if (!nextState) return;
+    setError(null);
+    if (!cartData) setLoading(true);
+    // Always re-fetch on open: other pages change the cart.
+    await load();
+    setLoading(false);
   };
-
-  const totalPrice =
-    cartData?.items.reduce((acc: number, item: CartLine) => acc + item.product.price * item.quantity, 0) ?? 0;
 
   return (
     <>
       {/* Trigger Button - Remains in the Nav flow */}
       <button
         onClick={toggleCart}
-        onMouseEnter={handleMouseEnter}
         className="ml-4 flex items-center gap-1 rounded-full border text-[#274c5b] border-gray-300 bg-transparent px-3 py-1.5 text-sm transition hover:border-[#eff6f1] hover:bg-[#eff6f1] cursor-pointer"
       >
         <span className="h-6 w-4">
@@ -128,41 +108,49 @@ export default function CartButton({
 
             {/* Cart Items List */}
             <div className="flex-1 overflow-y-auto px-8 py-4 custom-scrollbar">
+              {error && (
+                <p role="alert" className="mb-4 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">
+                  {error}
+                </p>
+              )}
               {loading ? (
                 <div className="flex h-40 items-center justify-center">
                   <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#7EB693] border-t-transparent" />
                 </div>
               ) : cartItems.length > 0 ? (
                 <div className="space-y-6">
-                  {cartItems.map((item: CartLine) => (
-                    <div key={item.id} className="flex gap-4 items-start group">
+                  {cartItems.map((item) => (
+                    <div key={item.variantId} className="flex gap-4 items-start group">
                       <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-[#F9F8F8] border border-gray-100">
                         <img 
-                          src={item.product.imageUrl ?? "/img/product-example.png"} 
-                          alt={item.product.name} 
+                          src={item.imageUrl ?? "/img/product-example.png"} 
+                          alt={item.name} 
                           className="h-full w-full object-contain p-2" 
                         />
                       </div>
                       <div className="flex flex-1 flex-col">
                         <div className="flex justify-between">
                           <h3 className="font-bold text-[#274c5b] text-lg leading-tight">
-                            {item.product.name}
+                            {item.name}
                           </h3>
                           <button
-                            onClick={() => handleRemove(item.id)}
+                            onClick={() => handleRemove(item.variantId)}
                             className="text-gray-300 hover:text-red-500 transition-colors cursor-pointer p-1"
                           >
                             <Trash2 size={16} />
                           </button>
                         </div>
                         <p className="mt-1 text-sm font-medium text-[#7EB693]">
-                          {formatCents(item.product.price)}
+                          {formatCents(item.unitPrice)}
                         </p>
+                        {!item.isAvailable && (
+                          <p className="text-xs font-semibold text-red-600">Not available in this quantity</p>
+                        )}
 
                         <div className="mt-auto flex items-center justify-between pt-2">
                           <div className="flex items-center gap-3 bg-[#F9F8F8] rounded-lg px-2 py-1">
                             <button
-                              onClick={() => handleQuantityChange(item.id, item.quantity, -1)}
+                              onClick={() => handleQuantityChange(item.variantId, item.quantity - 1)}
                               disabled={item.quantity <= 1}
                               className="p-1 text-[#274c5b] hover:bg-white rounded-md shadow-sm transition-all disabled:opacity-30 cursor-pointer"
                             >
@@ -170,7 +158,7 @@ export default function CartButton({
                             </button>
                             <span className="text-sm font-bold w-6 text-center">{item.quantity}</span>
                             <button
-                              onClick={() => handleQuantityChange(item.id, item.quantity, 1)}
+                              onClick={() => handleQuantityChange(item.variantId, item.quantity + 1)}
                               className="p-1 text-[#274c5b] hover:bg-white rounded-md shadow-sm transition-all cursor-pointer"
                             >
                               <Plus size={14} />
@@ -195,16 +183,20 @@ export default function CartButton({
             </div>
 
             {/* Footer / Summary */}
-            {cartItems.length > 0 && (
+            {cartData && cartItems.length > 0 && (
               <div className="bg-white border-t border-gray-100 p-8 shadow-[0_-10px_40px_rgba(0,0,0,0.04)]">
                 <div className="space-y-3 mb-6">
                   <div className="flex justify-between text-gray-500">
                     <span>Subtotal</span>
-                    <span>{formatCents(totalPrice)}</span>
+                    <span>{formatCents(cartData.subtotal)}</span>
+                  </div>
+                  <div className="flex justify-between text-gray-500">
+                    <span>Shipping</span>
+                    <span>{formatCents(cartData.shipping)}</span>
                   </div>
                   <div className="flex justify-between text-[#274c5b] font-extrabold text-xl">
                     <span>Total Amount</span>
-                    <span>{formatCents(totalPrice)}</span>
+                    <span>{formatCents(cartData.total)}</span>
                   </div>
                 </div>
                 <Link

@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { Heart, ShoppingBag } from "lucide-react";
-import { getUserFavourites } from "@/actions/favourite-actions";
-import { getServerSession } from "@/lib/auth-utils";
-import { redirect } from "next/navigation";
-import { formatCents } from "@/lib/constants/currency";
+import { getFavourites } from "@/lib/account/account";
+import { formatCents, toCents } from "@/lib/constants/currency";
 import FavouriteButton from "@/app/products/_components/favourite-button";
 
 export const metadata = {
@@ -12,10 +10,7 @@ export const metadata = {
 };
 
 export default async function FavouritesPage() {
-  const session = await getServerSession();
-  if (!session?.user?.id) redirect("/login");
-
-  const favourites = await getUserFavourites(session.user.id);
+  const favourites = await getFavourites();
 
   return (
     <div className="space-y-6">
@@ -45,60 +40,34 @@ export default async function FavouritesPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-          {favourites.map(({ id, product }) => (
+          {favourites.map((product) => (
             <div
-              key={id}
+              key={product.productId}
               className="group relative flex flex-col bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300 hover:-translate-y-0.5"
             >
               {/* Remove button */}
               <div className="absolute top-3 right-3 z-10">
-                <FavouriteButton
-                  productId={product.id}
-                  isFavourited={true}
-                />
+                <FavouriteButton productId={product.productId} />
               </div>
 
-              {/* Image */}
-              <Link href={`/products/${product.id}`} className="block">
+              <Link href={`/products/${product.slug}`} className="block">
                 <div className="mx-3 mt-3 rounded-xl overflow-hidden bg-gray-50 aspect-square">
                   <img
-                    src={product.imageUrl ?? "/img/product-example.png"}
-                    alt={product.name}
+                    src={product.imageUrl || "/img/product-example.png"}
+                    alt={product.imageAltText || product.name}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
               </Link>
 
-              {/* Info */}
               <div className="flex flex-col flex-1 p-4 gap-1">
-                <span className="text-xs font-medium text-gray-400 uppercase tracking-wide">
-                  {product.category.name}
-                </span>
                 <Link
-                  href={`/products/${product.id}`}
+                  href={`/products/${product.slug}`}
                   className="font-semibold text-gray-900 text-sm leading-snug hover:text-(--primary-color) transition-colors line-clamp-2"
                 >
                   {product.name}
                 </Link>
-                <p className="text-xs text-gray-400 line-clamp-2 mt-0.5">{product.summary}</p>
-
-                <div className="flex items-center justify-between mt-auto pt-3">
-                  <span className="text-base font-bold text-gray-900">
-                    {formatCents(product.price)}
-                  </span>
-                  {product.stock === 0 ? (
-                    <span className="text-xs text-gray-400 border border-gray-200 rounded-full px-2.5 py-0.5">
-                      Sold out
-                    </span>
-                  ) : (
-                    <Link
-                      href={`/products/${product.id}`}
-                      className="text-xs font-semibold bg-(--primary-color) text-white px-3 py-1.5 rounded-lg hover:opacity-90 transition-opacity"
-                    >
-                      View
-                    </Link>
-                  )}
-                </div>
+                <p className="text-base font-bold text-gray-900 mt-auto pt-3">{formatCents(toCents(product.price))}</p>
               </div>
             </div>
           ))}

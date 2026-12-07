@@ -3,16 +3,13 @@ import ProductItem from "./product-item";
 
 export default function ProductGrid({
   products,
-  favouritedIds = [],
   mobileScroll = false,
   isOfferView = false,
 }: {
   products: Product[];
-  favouritedIds?: string[];
   mobileScroll?: boolean;
   isOfferView?: boolean;
 }) {
-  const favouriteSet = new Set(favouritedIds);
   if (!products.length) {
     return (
       <div className="text-center py-20">
@@ -55,7 +52,7 @@ export default function ProductGrid({
           }`}
           style={{ animationDelay: `${index * 0.1}s` }}
         >
-          <ProductItem product={product} isFavourited={favouriteSet.has(product.id)} />
+          <ProductItem product={product} />
         </div>
       ))}
     </div>

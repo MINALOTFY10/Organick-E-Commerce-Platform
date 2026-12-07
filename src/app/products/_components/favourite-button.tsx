@@ -5,11 +5,11 @@ import { useRouter } from "next/navigation";
 import { Heart } from "lucide-react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { toggleFavourite } from "@/actions/favourite-actions";
+import { setFavourite } from "@/actions/favourite-actions";
+import { useFavouriteIds } from "@/components/favourites/favourite-ids";
 
 interface FavouriteButtonProps {
   productId: string;
-  isFavourited: boolean;
   /** Extra classes applied to the outer button element. */
   className?: string;
 }
@@ -46,11 +46,12 @@ function FavouriteToast({ onClose }: { onClose: () => void }) {
 
 export default function FavouriteButton({
   productId,
-  isFavourited: initialFavourited,
   className,
 }: FavouriteButtonProps) {
   const router = useRouter();
-  const [favourited, setFavourited] = useState(initialFavourited);
+  const favouriteIds = useFavouriteIds();
+  const [chosen, setChosen] = useState<boolean | null>(null);
+  const favourited = chosen ?? favouriteIds.has(productId);
   const [isPending, startTransition] = useTransition();
   const [showToast, setShowToast] = useState(false);
   const toastTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -60,28 +61,24 @@ export default function FavouriteButton({
     e.stopPropagation();
 
     // Optimistic update — revert if the server reports failure.
-    const optimistic = !favourited;
-    setFavourited(optimistic);
+    const wanted = !favourited;
+    setChosen(wanted);
 
     startTransition(async () => {
-      const result = await toggleFavourite(productId);
+      const result = await setFavourite(productId, wanted);
 
       if (!result.success) {
-        // Revert optimistic update.
-        setFavourited(favourited);
-        if (result.message === "unauthenticated") {
-          router.push("/login");
-        }
+        setChosen(!wanted);
+        if (result.message === "unauthenticated") router.push("/login");
         return;
       }
 
-      if (result.data) {
-        setFavourited(result.data.favourited);
-        if (result.data.favourited) {
-          // Clear any existing dismiss timer and show the toast.
-          if (toastTimeoutRef.current) clearTimeout(toastTimeoutRef.current);
-          setShowToast(true);
-        }
+      if (wanted) {
+        setShowToast(true);
+        if (toastTimeoutRef.current) clearTimeout(toastTimeoutRef.current);
+        toastTimeoutRef.current = setTimeout(() => setShowToast(false), 4000);
+      } else {
+        setShowToast(false);
       }
     });
   };

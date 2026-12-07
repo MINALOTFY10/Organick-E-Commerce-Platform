@@ -96,7 +96,6 @@ const NavLinks = ({ menuOpen, setMenuOpen, session, cartCount }: NavLinksProps) 
           </div>
 
           {session ?
-            <>
               <Link
                 href="/account"
                 onClick={() => setMenuOpen(false)}
@@ -112,12 +111,11 @@ const NavLinks = ({ menuOpen, setMenuOpen, session, cartCount }: NavLinksProps) 
                   />
                 </svg>
               </Link>
-              <CartButton cartCount={cartCount} />
-            </>
           : <Link href="/login" onClick={() => setMenuOpen(false)}>
               <PrimaryButton variant="login">Sign In</PrimaryButton>
             </Link>
           }
+          <CartButton cartCount={cartCount} />
         </motion.li>
       </motion.ul>
     </nav>

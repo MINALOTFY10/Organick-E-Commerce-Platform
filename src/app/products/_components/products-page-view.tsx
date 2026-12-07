@@ -20,10 +20,9 @@ interface Props {
     maxPrice: number;
     sortBy: ProductSortBy;
   };
-  favouritedIds: string[];
 }
 
-export default function ProductPageView({ products, categories, totalPages, currentPage, filters, favouritedIds }: Props) {
+export default function ProductPageView({ products, categories, totalPages, currentPage, filters }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -98,7 +97,7 @@ export default function ProductPageView({ products, categories, totalPages, curr
 
   return (
     <div className="space-y-10">
-      <ProductGrid products={products} favouritedIds={favouritedIds} />
+      <ProductGrid products={products} />
       {totalPages > 1 && <ProductPagination page={currentPage} totalPages={totalPages} onChange={(p) => updateParams({ page: p })} />}
     </div>
   );

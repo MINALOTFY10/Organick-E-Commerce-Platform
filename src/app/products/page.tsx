@@ -61,7 +61,6 @@ async function ProductsSection({ params }: { params: SearchParams }) {
       currentPage={currentPage}
       filters={filters}
       // Favourites need the signed-in customer; they come back with API sign-in.
-      favouritedIds={[]}
     />
   );
 }

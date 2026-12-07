@@ -2,7 +2,9 @@
 
 import { cookies, headers } from "next/headers";
 import { revalidatePath } from "next/cache";
+import { actionFailure } from "@/lib/api/action-failure";
 import { ApiError, apiSend } from "@/lib/api/client";
+import { mergeGuestCart } from "@/lib/cart/cart";
 import { clientHeaders } from "@/lib/session/client-headers";
 import { ACCESS_COOKIE, REFRESH_COOKIE, sessionCookies, type AuthTokens } from "@/lib/session/cookies";
 import { safeRedirectPath } from "@/lib/session/redirect";
@@ -19,20 +21,12 @@ async function post<T = void>(path: AuthPath, body: unknown, accessToken?: strin
   return apiSend<T>("POST", path, { body, accessToken, headers: clientHeaders(await headers()) });
 }
 
-function failure(error: unknown): ActionResult {
-  if (error instanceof ApiError && error.status > 0 && error.status < 500) {
-    return { success: false, message: error.message };
-  }
-  console.error("Auth request failed:", (error as Error).message);
-  return { success: false, message: "The server could not be reached. Please try again in a moment." };
-}
-
 async function run(request: () => Promise<unknown>, message: string): Promise<ActionResult> {
   try {
     await request();
     return { success: true, message };
   } catch (error) {
-    return failure(error);
+    return actionFailure(error);
   }
 }
 
@@ -46,13 +40,17 @@ export async function signInAction(email: string, password: string, callbackUrl?
   try {
     const tokens = await post<AuthTokens>("/api/v{version}/auth/login", { email, password });
     await startSession(tokens);
+    // A cart that cannot be merged stays in the browser; it must not block the sign-in.
+    await mergeGuestCart(tokens.accessToken).catch((error: Error) =>
+      console.error("Cart merge failed:", error.message),
+    );
     const home = tokens.user.roles.includes("Admin") ? "/admin" : "/";
     return { success: true, message: "Signed in.", redirectTo: safeRedirectPath(callbackUrl) ?? home };
   } catch (error) {
     if (error instanceof ApiError && error.code === "email_not_confirmed") {
       return { success: false, message: error.message, redirectTo: `/verify-email?email=${encodeURIComponent(email)}` };
     }
-    return failure(error);
+    return actionFailure(error);
   }
 }
 
