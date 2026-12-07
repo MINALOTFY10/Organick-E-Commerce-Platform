@@ -3,16 +3,20 @@ import { CheckCircle2, Clock3, Star, XCircle } from "lucide-react";
 import { SpecificSkeletonPageLayout } from "@/components/ui/skeleton-components";
 import { StatsCard } from "@/app/admin/_components/stats-card";
 import AdminPageHeader from "@/app/admin/_components/admin-page-header";
-import { getReviewModerationQueue, getReviewModerationStats } from "@/actions/review-actions";
+import { getAdminReviews } from "@/lib/admin/inbox";
 import ReviewFiltersProvider from "./_components/use-review-filters-provider";
 import ReviewFiltersView from "./_components/review-filters-view";
 import ReviewTableView from "./_components/review-table-view";
 
-export async function ReviewsSection() {
-  const [reviews, stats] = await Promise.all([
-    getReviewModerationQueue(),
-    getReviewModerationStats(),
-  ]);
+async function ReviewsSection() {
+  const reviews = await getAdminReviews();
+  const count = (status: string) => reviews.filter((r) => r.status === status).length;
+  const stats = {
+    all: reviews.length,
+    pending: count("Pending"),
+    approved: count("Approved"),
+    rejected: count("Rejected"),
+  };
 
   const cards = [
     { label: "Total Reviews", value: stats.all, icon: Star, color: "bg-blue-500/20" },

@@ -3,16 +3,7 @@
 import { useMemo } from "react";
 import MessageTable from "./message-table";
 import { useMessageFilters } from "./message-filters-provider";
-
-interface ContactMessage {
-  id: string;
-  fullName: string;
-  email: string;
-  company: string | null;
-  phone: string | null;
-  message: string;
-  createdAt: Date;
-}
+import type { ContactMessage } from "@/lib/admin/inbox";
 
 interface Props {
   messages: ContactMessage[];

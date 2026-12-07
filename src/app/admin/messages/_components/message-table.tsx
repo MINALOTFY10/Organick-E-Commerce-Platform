@@ -1,20 +1,11 @@
 "use client";
 
 import { DataTable, Column } from "@/components/admin/data-table";
-import { Trash2, Mail, Building, Phone } from "lucide-react";
-import { deleteContactMessage } from "@/actions/contact-actions";
+import { Trash2, Mail, MailOpen, Building, Phone } from "lucide-react";
+import { deleteContactMessage, setMessageRead } from "@/actions/contact-actions";
+import type { ContactMessage } from "@/lib/admin/inbox";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-
-interface ContactMessage {
-  id: string;
-  fullName: string;
-  email: string;
-  company: string | null;
-  phone: string | null;
-  message: string;
-  createdAt: Date;
-}
 
 interface Props {
   messages: ContactMessage[];
@@ -24,10 +15,17 @@ export default function MessageTable({ messages }: Props) {
   const router = useRouter();
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
-  const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this message?")) return;
-    await deleteContactMessage(id);
+  const [error, setError] = useState("");
+
+  const run = async (action: ReturnType<typeof deleteContactMessage>) => {
+    const result = await action;
+    setError(result.success ? "" : result.message);
     router.refresh();
+  };
+
+  const handleDelete = (id: string) => {
+    if (!confirm("Are you sure you want to delete this message?")) return;
+    run(deleteContactMessage(id));
   };
 
   const columns: Column<ContactMessage>[] = [
@@ -35,7 +33,7 @@ export default function MessageTable({ messages }: Props) {
       header: "Name",
       cell: (msg) => (
         <div>
-          <p className="text-white font-medium">{msg.fullName}</p>
+          <p className={msg.isRead ? "text-gray-300" : "text-white font-bold"}>{msg.fullName}</p>
           <div className="flex items-center gap-1 mt-0.5">
             <Mail className="w-3 h-3 text-gray-400" />
             <span className="text-xs text-gray-400">{msg.email}</span>
@@ -115,22 +113,30 @@ export default function MessageTable({ messages }: Props) {
     {
       header: "Action",
       cell: (msg) => (
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            handleDelete(msg.id);
-          }}
-          className="p-2 text-gray-400 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors"
-          title="Delete message"
-        >
-          <Trash2 className="w-4 h-4" />
-        </button>
+        <div className="flex items-center gap-1">
+          <button
+            onClick={() => run(setMessageRead(msg.id, !msg.isRead))}
+            className="p-2 text-gray-400 hover:text-[#00ff7f] hover:bg-[#00ff7f]/10 rounded-lg transition-colors"
+            title={msg.isRead ? "Mark as unread" : "Mark as read"}
+          >
+            {msg.isRead ? <Mail className="w-4 h-4" /> : <MailOpen className="w-4 h-4" />}
+          </button>
+          <button
+            onClick={() => handleDelete(msg.id)}
+            className="p-2 text-gray-400 hover:text-red-400 hover:bg-red-400/10 rounded-lg transition-colors"
+            title="Delete message"
+          >
+            <Trash2 className="w-4 h-4" />
+          </button>
+        </div>
       ),
     },
   ];
 
   return (
-    <DataTable
+    <div className="space-y-3">
+      {error && <p className="text-sm text-red-400">{error}</p>}
+      <DataTable
       data={messages}
       columns={columns}
       emptyState={
@@ -140,6 +146,7 @@ export default function MessageTable({ messages }: Props) {
           <p className="text-sm mt-1">Contact form submissions will appear here.</p>
         </div>
       }
-    />
+      />
+    </div>
   );
 }

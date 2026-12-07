@@ -18,9 +18,9 @@ interface Props {
 export function ReviewFilters({ stats, search, onSearch, reviewStatus, setReviewStatus }: Props) {
   const tabs = [
     { label: "All Reviews", value: "ALL", count: stats.all },
-    { label: "Pending", value: "PENDING", count: stats.pending },
-    { label: "Approved", value: "APPROVED", count: stats.approved },
-    { label: "Rejected", value: "REJECTED", count: stats.rejected },
+    { label: "Pending", value: "Pending", count: stats.pending },
+    { label: "Approved", value: "Approved", count: stats.approved },
+    { label: "Rejected", value: "Rejected", count: stats.rejected },
   ];
 
   return (
