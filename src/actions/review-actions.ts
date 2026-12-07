@@ -1,81 +1,45 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { withAdmin, withAuth } from "@/lib/action-auth";
+import { withAdmin } from "@/lib/action-auth";
+import { actionFailure } from "@/lib/api/action-failure";
+import { authedSend } from "@/lib/session/authed-send";
 import { requireAdmin } from "@/lib/auth-utils";
 import { tryCatch } from "@/lib/action-utils";
 import * as db from "@/lib/data/review";
 import type { ActionResult } from "@/types/action-result";
 import type { ReviewStatus } from "@/types/review";
 
-function parseRating(value: unknown) {
-  const parsed = Number(value);
-  if (!Number.isFinite(parsed)) return NaN;
-  return Math.trunc(parsed);
+/** The API validates the rating and the comment, and holds the review for moderation. */
+export async function submitProductReview(payload: {
+  productId: string;
+  productSlug: string;
+  rating: number;
+  comment: string;
+}): Promise<ActionResult> {
+  try {
+    await authedSend("PUT", "/api/v{version}/products/{productId}/reviews/mine", {
+      params: { productId: payload.productId },
+      body: { rating: payload.rating, comment: payload.comment.trim() },
+    });
+    revalidatePath(`/products/${payload.productSlug}`);
+    return { success: true, message: "Review submitted and sent for moderation." };
+  } catch (error) {
+    return actionFailure(error);
+  }
 }
 
-export async function getApprovedProductReviews(productId: string) {
-  return db.findApprovedProductReviews(productId);
+export async function deleteProductReview(payload: { productId: string; productSlug: string }): Promise<ActionResult> {
+  try {
+    await authedSend("DELETE", "/api/v{version}/products/{productId}/reviews/mine", {
+      params: { productId: payload.productId },
+    });
+    revalidatePath(`/products/${payload.productSlug}`);
+    return { success: true, message: "Review deleted." };
+  } catch (error) {
+    return actionFailure(error);
+  }
 }
-
-export async function getProductReviewSummary(productId: string) {
-  return db.findProductReviewSummary(productId);
-}
-
-export const submitProductReview = withAuth(
-  async (
-    session,
-    payload: { productId: string; rating: number; comment: string },
-  ): Promise<ActionResult> =>
-    tryCatch(async () => {
-      const productId = payload.productId?.trim();
-      const rating = parseRating(payload.rating);
-      const comment = payload.comment?.trim();
-
-      if (!productId) throw new Error("Product is required.");
-      if (!Number.isFinite(rating) || rating < 1 || rating > 5) {
-        throw new Error("Rating must be between 1 and 5 stars.");
-      }
-      if (!comment || comment.length < 10) {
-        throw new Error("Review must be at least 10 characters.");
-      }
-      if (comment.length > 2000) {
-        throw new Error("Review is too long (max 2000 characters).");
-      }
-
-      await db.upsertProductReview({
-        productId,
-        userId: session.user.id,
-        rating,
-        comment,
-      });
-
-      revalidatePath(`/products/${productId}`);
-      revalidatePath("/admin/reviews");
-      return "Review submitted and sent for moderation.";
-    }, "Failed to submit review."),
-);
-
-export async function getCurrentUserProductReview(productId: string, userId: string) {
-  return db.findCurrentUserProductReview(productId, userId);
-}
-
-export const deleteProductReview = withAuth(
-  async (
-    session,
-    payload: { productId: string },
-  ): Promise<ActionResult> =>
-    tryCatch(async () => {
-      const productId = payload.productId?.trim();
-      if (!productId) throw new Error("Product is required.");
-
-      await db.deleteProductReview(productId, session.user.id);
-
-      revalidatePath(`/products/${productId}`);
-      revalidatePath("/admin/reviews");
-      return "Review deleted.";
-    }, "Failed to delete review."),
-);
 
 export async function getReviewModerationQueue() {
   await requireAdmin();

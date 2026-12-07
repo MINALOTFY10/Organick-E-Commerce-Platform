@@ -1,38 +1,34 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { withAuth } from "@/lib/action-auth";
-import { tryCatch } from "@/lib/action-utils";
-import { findUserOrders, findUserOrderById } from "@/lib/data/customer-order";
-import * as cartDb from "@/lib/data/cart";
-import type { FindUserOrdersParams } from "@/lib/data/customer-order";
+import { getMyOrder, type Order } from "@/lib/account/account";
+import { actionFailure } from "@/lib/api/action-failure";
+import { authedSend } from "@/lib/session/authed-send";
 import type { ActionResult } from "@/types/action-result";
 
-export type { FindUserOrdersParams } from "@/lib/data/customer-order";
+/** Adds the lines of a past order to the cart. Sold-out products are skipped by the API. */
+export async function reorderItems(orderId: string): Promise<ActionResult> {
+  try {
+    const order = await getMyOrder(orderId);
+    if (!order) return { success: false, message: "Order not found." };
 
-/** Paginated order list for the authenticated customer. */
-export const getMyOrders = withAuth(
-  async (session, params: Omit<FindUserOrdersParams, "userId"> = {}) => {
-    return findUserOrders({ userId: session.user.id, ...params });
-  },
-);
+    await authedSend("POST", "/api/v{version}/cart/merge", {
+      body: { items: order.items.map(({ variantId, quantity }) => ({ variantId, quantity })) },
+    });
+    revalidatePath("/", "layout");
+    return { success: true, message: "Added to your cart." };
+  } catch (error) {
+    return actionFailure(error);
+  }
+}
 
-/** Single order detail for the authenticated customer. */
-export const getMyOrder = withAuth(async (session, orderId: string) => {
-  return findUserOrderById(orderId, session.user.id);
-});
-
-/** Add all items from a past order back into the current user's cart. */
-export const reorderItems = withAuth(
-  async (session, orderId: string): Promise<ActionResult> =>
-    tryCatch(async () => {
-      const order = await findUserOrderById(orderId, session.user.id);
-      if (!order) throw new Error("Order not found.");
-      const cartId = await cartDb.getOrCreateCart(session.user.id);
-      await Promise.all(
-        order.items.map((item) => cartDb.upsertCartItem(cartId, item.productId, item.quantity)),
-      );
-      revalidatePath("/", "layout");
-      return `${order.items.length} item${order.items.length === 1 ? "" : "s"} added to your cart.`;
-    }, "Failed to reorder items."),
-);
+/** Allowed by the API only while the order is still pending. */
+export async function cancelOrder(orderId: string): Promise<ActionResult> {
+  try {
+    await authedSend<Order>("POST", "/api/v{version}/orders/{id}/cancel", { params: { id: orderId } });
+    revalidatePath("/account/orders", "layout");
+    return { success: true, message: "Order cancelled." };
+  } catch (error) {
+    return actionFailure(error);
+  }
+}

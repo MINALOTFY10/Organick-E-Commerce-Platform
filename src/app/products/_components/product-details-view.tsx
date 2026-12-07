@@ -19,7 +19,6 @@ interface ProductProps {
   reviewSummary: ProductReviewSummary;
   currentUserReview: ProductReviewItem | null;
   isAuthenticated: boolean;
-  isFavourited: boolean;
 }
 
 function StarRating({ rating, size = "md" }: { rating: number; size?: "sm" | "md" | "lg" }) {
@@ -39,9 +38,10 @@ const STATUS_BADGE: Record<string, string> = {
   REJECTED: "bg-red-50 text-red-600 border border-red-200",
 };
 
-export default function ProductDetailsView({ product, relatedProducts, reviews, reviewSummary, currentUserReview, isAuthenticated, isFavourited }: ProductProps) {
+export default function ProductDetailsView({ product, relatedProducts, reviews, reviewSummary, currentUserReview, isAuthenticated }: ProductProps) {
   const router = useRouter();
   const [quantity, setQuantity] = useState<number>(1);
+  const [cartMessage, setCartMessage] = useState<{ success: boolean; message: string } | null>(null);
   const [activeTab, setActiveTab] = useState<"description" | "none">("description");
   const [reviewRating, setReviewRating] = useState<number>(currentUserReview?.rating ?? 5);
   const [hoverRating, setHoverRating] = useState<number>(0);
@@ -57,7 +57,7 @@ export default function ProductDetailsView({ product, relatedProducts, reviews, 
     event.preventDefault();
     setSubmittingReview(true);
     setReviewMessage(null);
-    const result = await submitProductReview({ productId: product.id, rating: reviewRating, comment: reviewComment });
+    const result = await submitProductReview({ productId: product.id, productSlug: product.slug, rating: reviewRating, comment: reviewComment });
     setSubmittingReview(false);
     setReviewMessage({ success: result.success, message: result.message });
     if (result.success) router.refresh();
@@ -67,7 +67,7 @@ export default function ProductDetailsView({ product, relatedProducts, reviews, 
     if (!confirm("Delete your review? This cannot be undone.")) return;
     setDeletingReview(true);
     setReviewMessage(null);
-    const result = await deleteProductReview({ productId: product.id });
+    const result = await deleteProductReview({ productId: product.id, productSlug: product.slug });
     setDeletingReview(false);
     setReviewMessage({ success: result.success, message: result.message });
     if (result.success) {
@@ -102,10 +102,7 @@ export default function ProductDetailsView({ product, relatedProducts, reviews, 
                 >
                   {product.stock > 0 ? "In stock" : "Out of stock"}
                 </span>
-              <FavouriteButton
-                productId={product.id}
-                isFavourited={isFavourited}
-              />
+              <FavouriteButton productId={product.id} />
             </div>
 
             {/* Title */}
@@ -163,14 +160,20 @@ export default function ProductDetailsView({ product, relatedProducts, reviews, 
               <button
                 type="button"
                 onClick={async () => {
-                  await addItemToCart(product.id, quantity);
+                  if (product.defaultVariantId) setCartMessage(await addItemToCart(product.defaultVariantId, quantity));
                 }}
-                disabled={product.stock === 0}
+                disabled={product.stock === 0 || !product.defaultVariantId}
                 className="flex-1 min-w-[140px] bg-(--primary-color) text-white font-semibold py-3 px-6 rounded-lg hover:bg-(--primary-color)/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 Add to cart
               </button>
             </div>
+
+            {cartMessage && (
+              <p role="status" className={`text-sm font-medium ${cartMessage.success ? "text-emerald-700" : "text-red-600"}`}>
+                {cartMessage.message}
+              </p>
+            )}
 
             {/* Product details accordion */}
             <div className="border border-gray-200 rounded-xl overflow-hidden mt-2">

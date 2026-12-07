@@ -63,3 +63,14 @@ export function toReview(dto: Schemas["ReviewDto"]): ProductReviewItem {
     userName: dto.authorName,
   };
 }
+
+export function toMyReview(dto: Schemas["MyReviewDto"], userName: string): ProductReviewItem {
+  return {
+    id: dto.id,
+    rating: Number(dto.rating),
+    comment: dto.comment,
+    status: dto.status.toUpperCase() as ProductReviewItem["status"],
+    createdAt: new Date(dto.createdAt),
+    userName,
+  };
+}

@@ -14,25 +14,25 @@ const BUILD_TIME_NOW_MS = Date.now();
 interface ProductItemProps {
   product: Product;
   className?: string;
-  isFavourited?: boolean;
 }
 
-export default function ProductItem({ product, className, isFavourited = false }: ProductItemProps) {
+export default function ProductItem({ product, className }: ProductItemProps) {
   const [quantity, setQuantity] = useState(0);
   const [loading, setLoading] = useState(false);
 
-  const isSoldOut = product.stock === 0;
+  const variantId = product.defaultVariantId;
+  const isSoldOut = product.stock === 0 || !variantId;
   const isNew =
     product.createdAt !== undefined && BUILD_TIME_NOW_MS - product.createdAt.getTime() < NEW_PRODUCT_THRESHOLD_MS;
 
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (loading) return;
+    if (loading || !variantId) return;
     setLoading(true);
     setQuantity(1); // optimistic — show controls immediately
-    addItemToCart(product.id, 1).then((result) => {
-      if (result.success === false) setQuantity(0); // revert on failure
+    addItemToCart(variantId, 1).then((result) => {
+      if (!result.success) setQuantity(0); // revert on failure
       setLoading(false);
     });
   };
@@ -40,15 +40,19 @@ export default function ProductItem({ product, className, isFavourited = false }
   const handleIncrease = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (!variantId) return;
     setQuantity((q) => q + 1);
-    addItemToCart(product.id, 1); // increment by exactly 1
+    addItemToCart(variantId, 1).then((result) => {
+      if (!result.success) setQuantity((q) => q - 1); // no more in stock
+    });
   };
 
   const handleDecrease = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    if (!variantId) return;
     setQuantity((q) => Math.max(0, q - 1));
-    decrementCartItem(product.id); // decrement by 1 or remove when hitting 0
+    decrementCartItem(variantId); // decrement by 1 or remove when hitting 0
   };
 
   return (
@@ -59,7 +63,7 @@ export default function ProductItem({ product, className, isFavourited = false }
           {isSoldOut ?
             <span className="text-[12px] font-semibold text-gray-400 border border-gray-200 rounded-full px-2 py-0.5">Sold out</span>
           : <span />}
-          <FavouriteButton productId={product.id} isFavourited={isFavourited} />
+          <FavouriteButton productId={product.id} />
         </div>
 
         {/* Image area */}

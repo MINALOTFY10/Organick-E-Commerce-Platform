@@ -4,7 +4,9 @@ import "./globals.css";
 import { MainNavigation } from "@/components/main-navigation/main-navigation";
 import FooterSection from "@/components/home/footer-section";
 import { getServerSession } from "@/lib/auth-utils";
-import { getCartCount } from "@/actions/cart-actions";
+import { getCartCount } from "@/lib/cart/cart";
+import { getFavouriteIds } from "@/lib/account/account";
+import { FavouriteIdsProvider } from "@/components/favourites/favourite-ids";
 
 export const dynamic = "force-dynamic";
 
@@ -85,13 +87,15 @@ export default async function RootLayout({
   const session = await getServerSession();
   const isAdminUser = session?.user.role === "ADMIN";
 
-  const cartCount = isAdminUser ? 0 : await getCartCount();
+  const [cartCount, favouriteIds] = isAdminUser ? [0, []] : await Promise.all([getCartCount(), getFavouriteIds()]);
 
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {isAdminUser ? null : <MainNavigation cartCount={cartCount} session={session} />}
-        <main id="main-content">{children}</main>
+        <FavouriteIdsProvider ids={favouriteIds}>
+          <main id="main-content">{children}</main>
+        </FavouriteIdsProvider>
         {isAdminUser ? null : (
           <>
             <FooterSection />
