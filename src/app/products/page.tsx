@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { getCategories, getProducts, type ProductSortBy } from "@/lib/api/catalog";
+import { getProducts, type ProductSortBy } from "@/lib/api/catalog";
 
 import SectionHeader from "@/components/section-header";
 
@@ -40,27 +40,21 @@ async function ProductsSection({ params }: { params: SearchParams }) {
   };
   const currentPage = Math.max(1, Math.trunc(Number(params.page)) || 1);
 
-  const [result, categories] = await Promise.all([
-    getProducts({
-      search: filters.search,
-      category: filters.category,
-      // The slider limits mean "no limit", so they are not sent to the API.
-      minPrice: filters.minPrice > 0 ? filters.minPrice : undefined,
-      maxPrice: filters.maxPrice < MAX_PRICE_FILTER ? filters.maxPrice : undefined,
-      sortBy: filters.sortBy,
-      page: currentPage,
-    }),
-    getCategories(),
-  ]);
+  const result = await getProducts({
+    search: filters.search,
+    category: filters.category,
+    // The slider limits mean "no limit", so they are not sent to the API.
+    minPrice: filters.minPrice > 0 ? filters.minPrice : undefined,
+    maxPrice: filters.maxPrice < MAX_PRICE_FILTER ? filters.maxPrice : undefined,
+    sortBy: filters.sortBy,
+    page: currentPage,
+  });
 
   return (
     <ProductPageView
       products={result.products}
-      categories={categories}
       totalPages={result.totalPages}
       currentPage={currentPage}
-      filters={filters}
-      // Favourites need the signed-in customer; they come back with API sign-in.
     />
   );
 }
