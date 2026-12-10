@@ -1,104 +1,33 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import ProductGrid from "@/app/products/_components/product-grid";
 import ProductPagination from "@/app/products/_components/product-pagination";
 import { Product } from "@/types/product";
-import type { ProductSortBy } from "@/lib/api/catalog";
-
 
 interface Props {
   products: Product[];
-  categories: { id: string; name: string }[];
   totalPages: number;
   currentPage: number;
-  filters: {
-    search: string;
-    category: string;
-    minPrice: number;
-    maxPrice: number;
-    sortBy: ProductSortBy;
-  };
 }
 
-export default function ProductPageView({ products, categories, totalPages, currentPage, filters }: Props) {
+export default function ProductPageView({ products, totalPages, currentPage }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const [search, setSearch] = useState(filters.search);
-  const [price, setPrice] = useState<[number, number]>([filters.minPrice, filters.maxPrice]);
-
-  // Sync local state when URL-driven filter values change (e.g. reset)
-  useEffect(() => setSearch(filters.search), [filters.search]);
-  useEffect(() => setPrice([filters.minPrice, filters.maxPrice]), [filters.minPrice, filters.maxPrice]);
-
-  // Build a new query string and navigate
-  const updateParams = useCallback(
-    (updates: Record<string, string | number>) => {
-      const params = new URLSearchParams(searchParams.toString());
-
-      // Reset to page 1 when any filter (not page) changes
-      if (!("page" in updates)) {
-        params.delete("page");
-      }
-
-      Object.entries(updates).forEach(([key, value]) => {
-        const v = String(value);
-        const isDefault =
-          (key === "search" && v === "") ||
-          (key === "category" && (v === "all" || v === "")) ||
-          (key === "minPrice" && (v === "0" || v === "")) ||
-          (key === "maxPrice" && (v === "1000" || v === "")) ||
-          (key === "sortBy" && (v === "featured" || v === "")) ||
-          (key === "page" && (v === "1" || v === ""));
-
-        if (isDefault) {
-          params.delete(key);
-        } else {
-          params.set(key, v);
-        }
-      });
-
-      const qs = params.toString();
-      router.push(qs ? `${pathname}?${qs}` : pathname);
-    },
-    [searchParams, router, pathname],
-  );
-
-  // Debounce search → URL (400 ms)
-  useEffect(() => {
-    const id = setTimeout(() => {
-      if (search !== filters.search) {
-        updateParams({ search });
-      }
-    }, 400);
-    return () => clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search]);
-
-  // Debounce price → URL (400 ms)
-  useEffect(() => {
-    const id = setTimeout(() => {
-      if (price[0] !== filters.minPrice || price[1] !== filters.maxPrice) {
-        updateParams({ minPrice: price[0], maxPrice: price[1] });
-      }
-    }, 400);
-    return () => clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [price]);
-
-  const handleReset = useCallback(() => {
-    setSearch("");
-    setPrice([0, 1000]);
-    router.push(pathname);
-  }, [router, pathname]);
+  const goToPage = (page: number) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (page === 1) params.delete("page");
+    else params.set("page", String(page));
+    const query = params.toString();
+    router.push(query ? `${pathname}?${query}` : pathname);
+  };
 
   return (
     <div className="space-y-10">
       <ProductGrid products={products} />
-      {totalPages > 1 && <ProductPagination page={currentPage} totalPages={totalPages} onChange={(p) => updateParams({ page: p })} />}
+      {totalPages > 1 && <ProductPagination page={currentPage} totalPages={totalPages} onChange={goToPage} />}
     </div>
   );
 }
