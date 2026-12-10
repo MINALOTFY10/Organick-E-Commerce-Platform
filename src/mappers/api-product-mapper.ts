@@ -13,7 +13,7 @@ import type { ProductReviewItem } from "@/types/review";
 
 type Schemas = components["schemas"];
 
-function toPrices(selling: number | string, compareAt: number | string | null) {
+export function toPrices(selling: number | string, compareAt: number | string | null) {
   return compareAt === null
     ? { price: toCents(selling), salePrice: null }
     : { price: toCents(compareAt), salePrice: toCents(selling) };

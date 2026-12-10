@@ -1,15 +1,13 @@
 "use server";
 
-import { requireAdmin } from "@/lib/auth-utils";
 import { withAdmin } from "@/lib/action-auth";
-import { tryCatch } from "@/lib/action-utils";
-import * as db from "@/lib/data/contact";
 import { actionFailure } from "@/lib/api/action-failure";
+import { body } from "@/lib/api/body";
 import { apiSend } from "@/lib/api/client";
+import { authedSend } from "@/lib/session/authed-send";
 import { clientHeaders } from "@/lib/session/client-headers";
 import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
-import { notFound } from "next/navigation";
 import type { ActionResult } from "@/types/action-result";
 
 // ── Public mutations ──────────────────────────────────────────────────────────
@@ -77,46 +75,27 @@ export async function submitContactForm(formData: FormData): Promise<ActionResul
   }
 }
 
-// ── Admin queries ─────────────────────────────────────────────────────────────
-
-export async function getAllContactMessages() {
-  await requireAdmin();
-  return db.findContactMessages();
-}
-
-export async function getContactMessages(params?: {
-  page?: number;
-  pageSize?: number;
-  search?: string;
-}) {
-  await requireAdmin();
-  return db.findContactMessagesPaginated({
-    page: params?.page ?? 1,
-    pageSize: params?.pageSize ?? 20,
-    search: params?.search,
-  });
-}
-
-export async function getContactMessageById(id: string) {
-  await requireAdmin();
-  const msg = await db.findContactMessageById(id);
-  if (!msg) notFound();
-  return msg;
-}
-
-export async function getContactMessageStats() {
-  await requireAdmin();
-  const total = await db.countContactMessages();
-  return { total };
-}
-
 // ── Admin mutations ───────────────────────────────────────────────────────────
+
+async function mutate(change: () => Promise<unknown>, message: string): Promise<ActionResult> {
+  try {
+    await change();
+    revalidatePath("/admin", "layout");
+    return { success: true, message };
+  } catch (error) {
+    return actionFailure(error);
+  }
+}
+
+export const setMessageRead = withAdmin(
+  async (_session, id: string, isRead: boolean): Promise<ActionResult> =>
+    mutate(
+      () => authedSend("PUT", "/api/v{version}/admin/messages/{id}/read", { params: { id }, body: body("SetReadRequest", { isRead }) }),
+      isRead ? "Marked as read." : "Marked as unread.",
+    ),
+);
 
 export const deleteContactMessage = withAdmin(
   async (_session, id: string): Promise<ActionResult> =>
-    tryCatch(async () => {
-      await db.deleteContactMessage(id);
-      revalidatePath("/admin/messages");
-      return "Message deleted successfully.";
-    }, "Failed to delete message."),
+    mutate(() => authedSend("DELETE", "/api/v{version}/admin/messages/{id}", { params: { id } }), "Message deleted."),
 );

@@ -1,125 +1,60 @@
-# Organick — Full-Stack E-commerce Platform
+# Organick
 
-Organick is a production-style full-stack e-commerce application built with Next.js App Router, Prisma, PostgreSQL, Better Auth, and Stripe. It includes complete customer shopping flows, account management, admin operations, CMS/blog features, and role-based access control.
+An online organic grocery store. This repository is the website, built with Next.js.
+All data, sign-in and business rules live in a separate ASP.NET Core API:
+[OrganickAPI](https://github.com/MINALOTFY10/OrganickAPI).
 
----
+## How it fits together
 
-## Project Highlights
+    Browser -> Next.js (this repository) -> ASP.NET Core API -> PostgreSQL
 
-- End-to-end commerce flow: browse products → cart → Stripe checkout → thank-you page
-- Customer account center: profile, address book, favourites, order history, password change
-- Admin dashboard and operations: products, categories, orders, users, reviews, blogs, messages, settings
-- Content and engagement modules: blog posts, product reviews, contact messaging
-- Strong backend foundation: Prisma schema + **17 migration folders** and dedicated action layers
+The browser never calls the API directly. Next.js calls it from the server and keeps
+the sign-in tokens in httpOnly cookies, so page scripts cannot read them.
 
----
+## Features
 
-## Technology Stack
+- Store: products, categories, search, product reviews, favourites, blog, contact form
+- Shopping: cart (also before signing in), checkout with cash on delivery, order history, reorder
+- Account: sign up, email verification, password reset and change, profile, address book
+- Admin: products, categories, orders, blog, review moderation, contact messages
 
-### Frontend
+Prices are in Egyptian pounds (EGP).
 
-- Next.js 16 (App Router)
-- React 19 + TypeScript
-- Tailwind CSS 4
-- Framer Motion
-- Lucide + Font Awesome icons
+## Technology
 
-### Backend & Services
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Framer Motion, Vitest.
 
-- Prisma ORM + PostgreSQL
-- Better Auth (email/password + optional Google/GitHub OAuth)
-- Stripe Checkout integration
-- Nodemailer (email flows)
+## Running locally
 
-### Quality & Tooling
+1. Start the API (see its repository). It listens on `http://localhost:5000`.
+2. Copy `.env.example` to `.env`.
+3. Install and start:
 
-- ESLint
-- Vitest + Testing Library
+       npm install
+       npm run dev
 
----
+The site opens on `http://localhost:3000`.
 
-## Functionalities Implemented
+## Commands
 
-### 1) Customer-Facing Store
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run test:run` | Tests |
+| `npm run lint` | Lint |
+| `npm run api:types` | Regenerate the API types (the API must be running) |
 
-- Home page and marketing sections
-- Product listing page and dynamic single product route (`/products/[productSlug]`)
-- Category-based shopping experience
-- Cart management (add/update/remove)
-- Checkout workflow and payment handoff
-- Post-checkout success/thank-you page
+## Code layout
 
-### 2) Authentication & Access Control
+| Folder | Contents |
+|---|---|
+| `src/app` | Pages and their components |
+| `src/actions` | Server actions (everything that changes data) |
+| `src/lib/api` | Typed API client |
+| `src/lib/session` | Sign-in cookies and token refresh |
+| `src/mappers` | Turn API responses into what the pages show |
 
-- Register, login, forgot/reset password, verify email routes
-- Better Auth integration
-- Optional social login support (Google/GitHub)
-- Route protection middleware
-- Role model support (customer/admin/super-admin)
-
-### 3) Account Area
-
-- Account overview
-- Address management (`/account/addresses`)
-- Order tracking/history (`/account/orders`)
-- Favourites management (`/account/favourites`)
-- Change password
-
-### 4) Admin Panel
-
-Available admin sections under `/admin`:
-
-- Dashboard
-- Products management
-- Categories management
-- Orders management
-- Users management
-- Reviews moderation
-- Blog management
-- Contact messages management
-- Settings
-
-### 5) Content, Communication & Trust
-
-- Blog module and blog status support
-- Product reviews system
-- Contact form and message handling
-- Service and About pages
-
----
-
-## Work Scope Evidence (Implemented Modules)
-
-### Route Architecture (`src/app`)
-
-- Storefront, auth, account, checkout, blog, service, contact, and admin route groups are all present.
-
-### Business Logic Layer (`src/actions`)
-
-- Dedicated action files for: products, categories, cart, checkout, orders, users, profile, addresses, reviews, blog, contact, admin stats/search/notifications.
-
-### Database Evolution (`prisma/migrations`)
-
-- 17 migration directories tracked, covering:
-	- blog table + blog status
-	- contact messages
-	- user roles
-	- currency normalization to integer cents
-	- order address/session updates
-	- cart item uniqueness constraints
-	- reviews and pricing enhancements
-	- shipped status/tracking additions
-
-This reflects substantial incremental delivery and maintenance work over time.
-
----
-
-## Screenshot Showcase 
+## Screenshot
 
 ![Home Banner](https://res.cloudinary.com/db5l8tzgk/image/upload/v1772045721/Home_k3uebv.png)
-
----
-
-## Summary
-
-This project demonstrates significant full-stack delivery across customer UX, admin tooling, secure auth, payments, and database lifecycle management. The number of modules, route groups, server actions, and migrations reflects a high amount of hands-on implementation work.

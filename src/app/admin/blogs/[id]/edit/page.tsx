@@ -1,15 +1,10 @@
 import BlogForm from "@/app/admin/blogs/_components/blog-form";
-import { getBlogById } from "@/actions/blog-actions";
+import { getAdminBlog } from "@/lib/admin/blog";
 import { requireAdmin } from "@/lib/auth-utils";
 
-export default async function EditBlogPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+export default async function EditBlogPage({ params }: { params: Promise<{ id: string }> }) {
   await requireAdmin();
-  const { id } = await params;
-  const blog = await getBlogById(id);
+  const { blog } = await getAdminBlog((await params).id);
 
   return (
     <div>

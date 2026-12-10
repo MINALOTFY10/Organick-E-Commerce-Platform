@@ -3,10 +3,10 @@
 import { useMemo } from "react";
 import ReviewTable from "./review-table";
 import { useReviewFilters } from "./use-review-filters-provider";
-import type { AdminReviewItem } from "@/types/review";
+import type { AdminReview } from "@/lib/admin/inbox";
 
 interface Props {
-  reviews: AdminReviewItem[];
+  reviews: AdminReview[];
 }
 
 export default function ReviewTableView({ reviews }: Props) {
@@ -15,9 +15,8 @@ export default function ReviewTableView({ reviews }: Props) {
   const filteredReviews = useMemo(() => {
     return reviews.filter((r) => {
       const matchesSearch =
-        r.product.name?.toLowerCase().includes(search.toLowerCase()) ||
-        r.user.name?.toLowerCase().includes(search.toLowerCase()) ||
-        r.user.email?.toLowerCase().includes(search.toLowerCase());
+        r.productName.toLowerCase().includes(search.toLowerCase()) ||
+        r.authorName.toLowerCase().includes(search.toLowerCase());
 
       const matchesStatus = reviewStatus === "ALL" || r.status === reviewStatus;
 

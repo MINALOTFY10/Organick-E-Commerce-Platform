@@ -3,12 +3,12 @@
 import { useMemo } from "react";
 import CategoryTable from "./category-table";
 import { useCategoryFilters } from "./category-filters-provider";
-import { Category } from "./categories-view";
+import type { AdminCategory } from "@/types/admin";
 
 interface Props {
-  categories: Category[];
-  onEdit: (c: Category) => void;
-  onDelete: (c: Category) => void;
+  categories: AdminCategory[];
+  onEdit: (c: AdminCategory) => void;
+  onDelete: (c: AdminCategory) => void;
 }
 
 export default function CategoryTableView({ categories, onEdit, onDelete }: Props) {
@@ -22,8 +22,8 @@ export default function CategoryTableView({ categories, onEdit, onDelete }: Prop
 
       const matchesFilter =
         filter === "ALL" ||
-        (filter === "HAS_PRODUCTS" && c._count.products > 0) ||
-        (filter === "EMPTY" && c._count.products === 0);
+        (filter === "HAS_PRODUCTS" && c.productCount > 0) ||
+        (filter === "EMPTY" && c.productCount === 0);
 
       return matchesSearch && matchesFilter;
     });

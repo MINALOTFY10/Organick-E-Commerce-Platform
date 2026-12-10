@@ -29,7 +29,7 @@ export default function BlogDeleteModal({
           <span className="text-white font-medium">&ldquo;{blog.title}&rdquo;</span>?
         </p>
         <p className="text-gray-400 text-sm mb-6">
-          This action cannot be undone. All comments and views will be lost.
+          This action cannot be undone.
         </p>
 
         <div className="flex gap-3">

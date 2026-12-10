@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      # Pages are rendered on request, so the build never calls this address.
+      API_BASE_URL: http://localhost:5000
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm audit
+      - run: npm run lint
+      - name: Type check
+        run: npx next typegen && npx tsc --noEmit
+      - run: npm run test:run
+      - run: npm run build

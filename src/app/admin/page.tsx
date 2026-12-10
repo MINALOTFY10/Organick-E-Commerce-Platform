@@ -1,91 +1,43 @@
 import { Suspense } from "react";
-import CategoryPieChartSkeleton from "@/components/admin/skeletons/category-pie-chart-skeleton";
+import Link from "next/link";
+import { MessageSquare, Package, ShoppingBag, Star } from "lucide-react";
 import { SkeletonStatCards } from "@/components/ui/skeleton-components";
-import { SkeletonChart } from "@/components/ui/skeleton-components";
-import { SkeletonTable } from "@/components/ui/skeleton-components";
-import { getUserStats } from "@/actions/user-actions";
 import { StatsCard } from "@/app/admin/_components/stats-card";
-import { DollarSign, ShoppingBag, Users, TrendingUp } from "lucide-react";
-import { formatCents } from "@/lib/constants/currency";
-import { getCategoriesStats, getChartData, getTopProducts } from "@/actions/admin-stats-actions";
-import { SalesOverview } from "@/app/admin/_components/sales-overview";
-import { CategoryPieChart } from "@/app/admin/_components/charts";
-import { CategoriesDynamicLegend } from "@/app/admin/_components/categories-dynamic-legend";
-import TopSellingProducts from "@/app/admin/_components/top-selling-products";
+import { countItems } from "@/lib/admin/paged";
 
-export interface CategoriesStatsType {
-  salesByCategory: { name: string; value: number; color: string }[];
-  revenue: number;
-}
+/** What is waiting for the admin. Sales charts come with the dashboard phase. */
+async function WaitingSection() {
+  const [products, orders, reviews, messages] = await Promise.all([
+    countItems("/api/v{version}/admin/products"),
+    countItems("/api/v{version}/admin/orders", { status: "Pending" }),
+    countItems("/api/v{version}/admin/reviews", { status: "Pending" }),
+    countItems("/api/v{version}/admin/messages", { unreadOnly: "true" }),
+  ]);
 
-export async function StatsCardSection() {
-  const stats = await getUserStats();
   const cards = [
-    { label: "Total Sales", value: formatCents(stats.revenue), icon: DollarSign, color: "from-green-500 to-emerald-500", trend: "+15%" },
-    { label: "New Orders", value: stats.orders, icon: ShoppingBag, color: "from-blue-500 to-cyan-500", trend: "+3%" },
-    { label: "Active Users", value: stats.users, icon: Users, color: "from-orange-500 to-amber-500", trend: "+5%" },
-    { label: "Blogs", value: stats.blogs, icon: TrendingUp, color: "from-purple-500 to-pink-500", trend: "+12%" },
+    { href: "/admin/orders", label: "Orders to confirm", value: orders, icon: ShoppingBag, color: "from-blue-500 to-cyan-500" },
+    { href: "/admin/reviews", label: "Reviews to check", value: reviews, icon: Star, color: "from-orange-500 to-amber-500" },
+    { href: "/admin/messages", label: "Unread messages", value: messages, icon: MessageSquare, color: "from-purple-500 to-pink-500" },
+    { href: "/admin/products", label: "Products", value: products, icon: Package, color: "from-green-500 to-emerald-500" },
   ];
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      <StatsCard cards={cards} />
+      {cards.map(({ href, ...card }) => (
+        <Link key={href} href={href}>
+          <StatsCard cards={[card]} />
+        </Link>
+      ))}
     </div>
   );
 }
 
-export async function SalesOverviewSection() {
-  const chartData = await getChartData();
-  return <SalesOverview chartData={chartData} />;
-}
-
-export async function CategoryPieChartSection() {
-  const CategoriesStats: CategoriesStatsType = await getCategoriesStats();
-
-  return (
-    <div className="bg-[#1a3d32] rounded-2xl border border-[#2a4d42] p-6">
-      <h3 className="text-xl font-bold text-white mb-6">Sales by Category</h3>
-      <div className="flex justify-center mb-6">
-        <CategoryPieChart data={CategoriesStats.salesByCategory} />
-      </div>
-      <CategoriesDynamicLegend stats={CategoriesStats} />
-    </div>
-  );
-}
-
-export async function TopSellingProductsSection() {
-  const TopProducts = await getTopProducts();
-  return <TopSellingProducts TopProducts={TopProducts} />;
-}
-
-export default async function AdminDashboardPage() {
+export default function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       <h1 className="text-2xl md:text-3xl font-bold text-white mb-2">Overview</h1>
       <Suspense fallback={<SkeletonStatCards count={4} />}>
-        <StatsCardSection />
-      </Suspense>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 my-6">
-        <Suspense fallback={<SkeletonChart showControls title="Sales" />}>
-          <SalesOverviewSection />
-        </Suspense>
-
-        <Suspense fallback={<CategoryPieChartSkeleton />}>
-          <CategoryPieChartSection />
-        </Suspense>
-      </div>
-
-      <Suspense
-        fallback={
-          <SkeletonTable
-            headers={["PRODUCT", "CATEGORY", "PRICE", "SOLD", "STATUS"]}
-            rows={5}
-            columns={[{ width: "w-48" }, { width: "w-24" }, { width: "w-16" }, { width: "w-10" }, { width: "w-16" }]}
-          />
-        }
-      >
-        <TopSellingProductsSection />
+        <WaitingSection />
       </Suspense>
     </div>
   );

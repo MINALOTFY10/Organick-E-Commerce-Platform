@@ -1,58 +1,47 @@
 "use server";
 
-import { requireAdmin } from "@/lib/auth-utils";
-import { withAdmin } from "@/lib/action-auth";
-import { tryCatch } from "@/lib/action-utils";
-import * as db from "@/lib/data/order";
 import { revalidatePath } from "next/cache";
-import { OrderStatus } from "@/generated/prisma/enums";
+import { withAdmin } from "@/lib/action-auth";
+import type { OrderStatus } from "@/lib/admin/order-status";
+import { actionFailure } from "@/lib/api/action-failure";
+import { body } from "@/lib/api/body";
+import { authedSend } from "@/lib/session/authed-send";
 import type { ActionResult } from "@/types/action-result";
 
-// ── Admin mutations ───────────────────────────────────────────────────────────
+const setStatus = (id: string, status: OrderStatus) =>
+  authedSend("PUT", "/api/v{version}/admin/orders/{id}/status", { params: { id }, body: body("UpdateStatusRequest", { status }) });
 
 export const updateOrderStatus = withAdmin(
-  async (
-    _session,
-    orderId: string,
-    newStatus: string,
-    trackingNumber?: string,
-  ): Promise<ActionResult> => {
-    const validStatuses = Object.values(OrderStatus);
-    if (!validStatuses.includes(newStatus as OrderStatus)) {
-      return { success: false, message: `Invalid order status: "${newStatus}".` };
+  async (_session, id: string, status: OrderStatus): Promise<ActionResult> => {
+    try {
+      await setStatus(id, status);
+      revalidatePath("/admin/orders", "layout");
+      return { success: true, message: "Order status updated." };
+    } catch (error) {
+      return actionFailure(error);
     }
-    return tryCatch(async () => {
-      await db.updateOrderStatus(orderId, newStatus as OrderStatus, trackingNumber);
-      revalidatePath("/admin/orders");
-      revalidatePath(`/admin/orders/${orderId}`);
-      return "Order status updated.";
-    }, "Failed to update order status.");
   },
 );
 
+/** Moves each order on its own: one that cannot move does not stop the others. */
 export const bulkUpdateOrderStatus = withAdmin(
-  async (_session, ids: string[], newStatus: string): Promise<ActionResult> => {
-    const validStatuses = Object.values(OrderStatus);
-    if (!validStatuses.includes(newStatus as OrderStatus)) {
-      return { success: false, message: `Invalid order status: "${newStatus}".` };
+  async (_session, ids: string[], status: OrderStatus): Promise<ActionResult> => {
+    if (!ids.length) return { success: false, message: "No orders selected." };
+
+    const failures: string[] = [];
+    for (const id of ids) {
+      try {
+        await setStatus(id, status);
+      } catch (error) {
+        failures.push(actionFailure(error).message);
+      }
     }
-    return tryCatch(async () => {
-      if (!ids.length) throw new Error("No orders selected.");
-      await db.bulkUpdateOrderStatus(ids, newStatus as OrderStatus);
-      revalidatePath("/admin/orders");
-      return `${ids.length} order${ids.length === 1 ? "" : "s"} updated to ${newStatus}.`;
-    }, "Failed to bulk update orders.");
+    revalidatePath("/admin/orders", "layout");
+
+    const updated = ids.length - failures.length;
+    const summary = `${updated} of ${ids.length} updated to ${status}.`;
+    return failures.length
+      ? { success: false, message: `${summary} ${failures[0]}` }
+      : { success: true, message: summary };
   },
 );
-
-// ── Admin queries ─────────────────────────────────────────────────────────────
-
-export async function getOrders(params: db.FindOrdersParams = {}) {
-  await requireAdmin();
-  return db.findOrders(params);
-}
-
-export async function getOrderStats() {
-  await requireAdmin();
-  return db.findOrderStats();
-}

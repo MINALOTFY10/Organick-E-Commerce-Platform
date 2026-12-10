@@ -4,11 +4,7 @@ import { revalidatePath } from "next/cache";
 import { withAdmin } from "@/lib/action-auth";
 import { actionFailure } from "@/lib/api/action-failure";
 import { authedSend } from "@/lib/session/authed-send";
-import { requireAdmin } from "@/lib/auth-utils";
-import { tryCatch } from "@/lib/action-utils";
-import * as db from "@/lib/data/review";
 import type { ActionResult } from "@/types/action-result";
-import type { ReviewStatus } from "@/types/review";
 
 /** The API validates the rating and the comment, and holds the review for moderation. */
 export async function submitProductReview(payload: {
@@ -41,32 +37,19 @@ export async function deleteProductReview(payload: { productId: string; productS
   }
 }
 
-export async function getReviewModerationQueue() {
-  await requireAdmin();
-  return db.findReviewModerationQueue();
-}
-
-export async function getReviewModerationStats() {
-  await requireAdmin();
-  return db.countReviewStats();
-}
-
-export const moderateProductReview = withAdmin(
-  async (
-    _session,
-    payload: { reviewId: string; status: Exclude<ReviewStatus, "PENDING"> },
-  ): Promise<ActionResult> =>
-    tryCatch(async () => {
-      if (!payload.reviewId?.trim()) throw new Error("Review id is required.");
-      if (payload.status !== "APPROVED" && payload.status !== "REJECTED") {
-        throw new Error("Invalid moderation status.");
-      }
-
-      const updated = await db.updateReviewStatus(payload.reviewId, payload.status);
-
-      revalidatePath("/admin/reviews");
-      revalidatePath(`/products/${updated.productId}`);
-
-      return payload.status === "APPROVED" ? "Review approved." : "Review rejected.";
-    }, "Failed to moderate review."),
+export const moderateReview = withAdmin(
+  async (_session, reviewId: string, decision: "approve" | "reject"): Promise<ActionResult> => {
+    try {
+      await authedSend(
+        "POST",
+        decision === "approve" ? "/api/v{version}/admin/reviews/{id}/approve" : "/api/v{version}/admin/reviews/{id}/reject",
+        { params: { id: reviewId } },
+      );
+      // The review and the product's rating appear in the shop.
+      revalidatePath("/", "layout");
+      return { success: true, message: decision === "approve" ? "Review approved." : "Review rejected." };
+    } catch (error) {
+      return actionFailure(error);
+    }
+  },
 );

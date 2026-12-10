@@ -4,24 +4,28 @@ import { SkeletonStatCards, SkeletonTablePage } from "@/components/ui/skeleton-c
 import { InventoryStatsView } from "./_components/inventory-stats-view";
 import ProductTableView from "./_components/product-table-view";
 import AdminPageHeader from "@/app/admin/_components/admin-page-header";
-import { getInventoryStats, getProductsWithCategories } from "@/actions/product-actions";
+import { getAdminProducts, getCurrentCategories } from "@/lib/admin/catalog";
+import { LOW_STOCK_THRESHOLD } from "@/lib/constants/inventory";
 import ProductFiltersProvider from "./_components/product-filters-provider";
 import ProductFiltersView from "./_components/product-filters-view";
 
-export async function InventoryStatsSection() {
-  const stats = await getInventoryStats();
+async function InventoryStatsSection() {
+  const products = await getAdminProducts();
+  const stats = {
+    totalProductsCount: products.length,
+    inStock: products.filter((p) => p.stock > LOW_STOCK_THRESHOLD).length,
+    lowStock: products.filter((p) => p.stock > 0 && p.stock <= LOW_STOCK_THRESHOLD).length,
+    outOfStock: products.filter((p) => p.stock === 0).length,
+  };
   return <InventoryStatsView stats={stats} />;
 }
 
-export async function ProductTableSection() {
-  const data = await getProductsWithCategories();
-  return <ProductTableView products={data.products} />;
+async function ProductTableSection() {
+  return <ProductTableView products={await getAdminProducts()} />;
 }
 
-export async function ProductToolbarSection() {
-  const data = await getProductsWithCategories();
-
-  return <ProductFiltersView categories={data.categories} />;
+async function ProductToolbarSection() {
+  return <ProductFiltersView categories={await getCurrentCategories()} />;
 }
 
 export default async function ProductsPage() {

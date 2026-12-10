@@ -1,11 +1,11 @@
 import { Layers, Package, BarChart3, Crown } from "lucide-react";
-import { Category } from "./categories-view";
+import type { AdminCategory } from "@/types/admin";
 import { StatsCard } from "@/app/admin/_components/stats-card";
 
-export default function CategoryStats({ categories }: { categories: Category[] }) {
-  const totalProducts = categories.reduce((s, c) => s + c._count.products, 0);
+export default function CategoryStats({ categories }: { categories: AdminCategory[] }) {
+  const totalProducts = categories.reduce((s, c) => s + c.productCount, 0);
 
-  const largestCategory = categories.length ? categories.reduce((prev, curr) => (curr._count.products > prev._count.products ? curr : prev)) : null;
+  const largestCategory = categories.length ? categories.reduce((prev, curr) => (curr.productCount > prev.productCount ? curr : prev)) : null;
 
   const cards = [
     {

@@ -5,84 +5,61 @@ import { useRouter } from "next/navigation";
 import { Save, Loader2, ArrowLeft, Plus, Trash2, GripVertical } from "lucide-react";
 import Link from "next/link";
 import { createBlog, updateBlog } from "@/actions/blog-actions";
-import type { BlogWriteInput, BlogSectionInput } from "@/lib/data/blog";
-
-type SectionType = "PARAGRAPH" | "HEADING" | "LIST" | "ORDERED_LIST" | "QUOTE";
+import { isList, type SectionForm, type SectionType } from "@/lib/admin/blog-input";
+import type { components } from "@/lib/api/schema";
 
 interface BlogFormProps {
-  blog?: {
-    id: string;
-    title: string;
-    subtitle: string;
-    author: string;
-    heroImage: string;
-    sections: {
-      id: string;
-      type: SectionType;
-      content: string | null;
-      items: string[];
-      order: number;
-    }[];
-  };
+  blog?: components["schemas"]["BlogDto"];
 }
 
 const SECTION_TYPES: { value: SectionType; label: string }[] = [
-  { value: "HEADING", label: "Heading" },
-  { value: "PARAGRAPH", label: "Paragraph" },
-  { value: "QUOTE", label: "Quote" },
-  { value: "LIST", label: "Bullet List" },
-  { value: "ORDERED_LIST", label: "Numbered List" },
+  { value: "Heading", label: "Heading" },
+  { value: "Paragraph", label: "Paragraph" },
+  { value: "Quote", label: "Quote" },
+  { value: "List", label: "Bullet List" },
+  { value: "OrderedList", label: "Numbered List" },
 ];
 
-function emptySection(order: number): BlogSectionInput {
-  return { type: "PARAGRAPH", content: "", items: [], order };
-}
+const emptySection = (): SectionForm => ({ type: "Paragraph", content: "", items: [] });
 
 export default function BlogForm({ blog }: BlogFormProps) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [imagePreview, setImagePreview] = useState(blog?.heroImage || "");
+  const [imagePreview, setImagePreview] = useState(blog?.heroImageUrl || "");
 
   const [formData, setFormData] = useState({
     title: blog?.title || "",
     subtitle: blog?.subtitle || "",
     author: blog?.author || "",
-    heroImage: blog?.heroImage || "",
+    heroImageUrl: blog?.heroImageUrl || "",
   });
 
-  const [sections, setSections] = useState<BlogSectionInput[]>(
+  const [sections, setSections] = useState<SectionForm[]>(
     blog?.sections.length
-      ? blog.sections.map((s) => ({
-          type: s.type,
-          content: s.content ?? "",
-          items: s.items ?? [],
-          order: s.order,
-        }))
-      : [emptySection(0)],
+      ? blog.sections.map((s) => ({ type: s.type, content: s.content ?? "", items: [...s.items] }))
+      : [emptySection()],
   );
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    if (name === "heroImage") setImagePreview(value);
+    if (name === "heroImageUrl") setImagePreview(value);
   };
 
   // Section helpers
-  const updateSection = (idx: number, patch: Partial<BlogSectionInput>) => {
+  const updateSection = (idx: number, patch: Partial<SectionForm>) => {
     setSections((prev) =>
       prev.map((s, i) => (i === idx ? { ...s, ...patch } : s)),
     );
   };
 
   const addSection = () => {
-    setSections((prev) => [...prev, emptySection(prev.length)]);
+    setSections((prev) => [...prev, emptySection()]);
   };
 
   const removeSection = (idx: number) => {
-    setSections((prev) =>
-      prev.filter((_, i) => i !== idx).map((s, i) => ({ ...s, order: i })),
-    );
+    setSections((prev) => prev.filter((_, i) => i !== idx));
   };
 
   const moveSection = (idx: number, dir: -1 | 1) => {
@@ -91,25 +68,25 @@ export default function BlogForm({ blog }: BlogFormProps) {
     setSections((prev) => {
       const copy = [...prev];
       [copy[idx], copy[target]] = [copy[target], copy[idx]];
-      return copy.map((s, i) => ({ ...s, order: i }));
+      return copy;
     });
   };
 
   // List item helpers
   const addListItem = (sectionIdx: number) => {
     updateSection(sectionIdx, {
-      items: [...(sections[sectionIdx].items ?? []), ""],
+      items: [...sections[sectionIdx].items, ""],
     });
   };
 
   const updateListItem = (sectionIdx: number, itemIdx: number, value: string) => {
-    const items = [...(sections[sectionIdx].items ?? [])];
+    const items = [...sections[sectionIdx].items];
     items[itemIdx] = value;
     updateSection(sectionIdx, { items });
   };
 
   const removeListItem = (sectionIdx: number, itemIdx: number) => {
-    const items = (sections[sectionIdx].items ?? []).filter((_, i) => i !== itemIdx);
+    const items = sections[sectionIdx].items.filter((_, i) => i !== itemIdx);
     updateSection(sectionIdx, { items });
   };
 
@@ -118,25 +95,19 @@ export default function BlogForm({ blog }: BlogFormProps) {
     setLoading(true);
     setError("");
 
-    const payload: BlogWriteInput = {
-      ...formData,
-      sections: sections.map((s, i) => ({ ...s, order: i })),
-    };
+    // A new post has two submit buttons; the one used says whether to publish.
+    const publish = (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value") !== "draft";
+    const payload = { ...formData, sections };
 
-    const result = blog
-      ? await updateBlog(blog.id, payload)
-      : await createBlog(payload);
+    const result = blog ? await updateBlog(blog.id, payload) : await createBlog(payload, publish);
 
     if (!result.success) {
       setError(result.message);
     } else {
       router.push("/admin/blogs");
-      router.refresh();
     }
     setLoading(false);
   };
-
-  const isListType = (type: SectionType) => type === "LIST" || type === "ORDERED_LIST";
 
   return (
     <div className="space-y-6">
@@ -215,9 +186,9 @@ export default function BlogForm({ blog }: BlogFormProps) {
                 <label className="block text-sm font-semibold text-gray-300 mb-2">Hero Image URL *</label>
                 <input
                   type="url"
-                  name="heroImage"
+                  name="heroImageUrl"
                   required
-                  value={formData.heroImage}
+                  value={formData.heroImageUrl}
                   onChange={handleChange}
                   className="w-full px-4 py-3 bg-[#0d2820] border border-[#2a4d42] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#00ff7f] transition-colors"
                   placeholder="https://..."
@@ -288,7 +259,7 @@ export default function BlogForm({ blog }: BlogFormProps) {
                         updateSection(idx, {
                           type: e.target.value as SectionType,
                           // Reset content/items when switching between list and non-list
-                          ...(isListType(e.target.value as SectionType) !== isListType(section.type)
+                          ...(isList(e.target.value as SectionType) !== isList(section.type)
                             ? { content: "", items: [] }
                             : {}),
                         })
@@ -314,12 +285,12 @@ export default function BlogForm({ blog }: BlogFormProps) {
                   </button>
                 </div>
 
-                {isListType(section.type) ? (
+                {isList(section.type) ? (
                   <div className="space-y-2">
-                    {(section.items ?? []).map((item, itemIdx) => (
+                    {section.items.map((item, itemIdx) => (
                       <div key={itemIdx} className="flex items-center gap-2">
                         <span className="text-gray-500 text-sm w-6 text-right">
-                          {section.type === "ORDERED_LIST" ? `${itemIdx + 1}.` : "•"}
+                          {section.type === "OrderedList" ? `${itemIdx + 1}.` : "•"}
                         </span>
                         <input
                           type="text"
@@ -348,14 +319,14 @@ export default function BlogForm({ blog }: BlogFormProps) {
                   </div>
                 ) : (
                   <textarea
-                    value={section.content ?? ""}
+                    value={section.content}
                     onChange={(e) => updateSection(idx, { content: e.target.value })}
-                    rows={section.type === "HEADING" ? 1 : 4}
+                    rows={section.type === "Heading" ? 1 : 4}
                     className="w-full px-4 py-3 bg-[#1a3d32] border border-[#2a4d42] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#00ff7f] transition-colors resize-none"
                     placeholder={
-                      section.type === "HEADING"
+                      section.type === "Heading"
                         ? "Section heading..."
-                        : section.type === "QUOTE"
+                        : section.type === "Quote"
                           ? "Quote text..."
                           : "Paragraph content..."
                     }
@@ -374,6 +345,16 @@ export default function BlogForm({ blog }: BlogFormProps) {
           >
             Cancel
           </Link>
+          {!blog && (
+            <button
+              type="submit"
+              value="draft"
+              disabled={loading}
+              className="px-6 py-3 border border-[#2a4d42] text-gray-200 rounded-lg hover:bg-[#0d2820] font-medium disabled:opacity-50"
+            >
+              Save draft
+            </button>
+          )}
           <button
             type="submit"
             disabled={loading}

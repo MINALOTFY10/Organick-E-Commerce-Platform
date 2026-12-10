@@ -36,17 +36,25 @@ export default function NavSearch({ onNavigate }: { onNavigate?: () => void }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
-  // Focus + load recents when opened
+  const close = useCallback(() => {
+    setQuery("");
+    setSuggestions([]);
+    setOpen(false);
+  }, []);
+
+  const openSearch = () => {
+    setRecentSearches(getStored());
+    setOpen(true);
+  };
+
+  // Focus when opened
   useEffect(() => {
-    if (open) {
-      inputRef.current?.focus();
-      setRecentSearches(getStored());
-    }
+    if (open) inputRef.current?.focus();
   }, [open]);
 
   // Live suggestions (debounced 200 ms)
   useEffect(() => {
-    if (!query.trim()) { setSuggestions([]); return; }
+    if (!query.trim()) return;
     const id = setTimeout(async () => {
       try {
         const res = await fetch(
@@ -67,8 +75,7 @@ export default function NavSearch({ onNavigate }: { onNavigate?: () => void }) {
     };
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [close]);
 
   const commit = useCallback((q: string) => {
     const trimmed = q.trim();
@@ -80,12 +87,6 @@ export default function NavSearch({ onNavigate }: { onNavigate?: () => void }) {
     setOpen(false);
     onNavigate?.();
   }, [router, onNavigate]);
-
-  const close = useCallback(() => {
-    setQuery("");
-    setSuggestions([]);
-    setOpen(false);
-  }, []);
 
   const handleClear = () => {
     setQuery("");
@@ -115,7 +116,10 @@ export default function NavSearch({ onNavigate }: { onNavigate?: () => void }) {
           <input
             ref={inputRef}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              if (!e.target.value.trim()) setSuggestions([]);
+            }}
             onKeyDown={(e) => {
               if (e.key === "Enter") commit(query);
               if (e.key === "Escape") close();
@@ -145,7 +149,7 @@ export default function NavSearch({ onNavigate }: { onNavigate?: () => void }) {
       ) : (
         <button
           aria-label="Search products"
-          onClick={() => setOpen(true)}
+          onClick={openSearch}
           className="flex items-center justify-center w-9 h-9 rounded-full bg-(--primary-color)/10 text-(--primary-color) hover:bg-(--secondary-color)/15 hover:text-(--secondary-color) transition-all duration-200 cursor-pointer"
         >
           <Search size={18} />

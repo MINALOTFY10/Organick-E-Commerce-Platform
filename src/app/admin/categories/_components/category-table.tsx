@@ -1,42 +1,42 @@
 import { Edit3, Package, Trash2 } from "lucide-react";
-import { Category } from "./categories-view";
+import type { AdminCategory } from "@/types/admin";
 import { Column, DataTable } from "@/components/admin/data-table";
 
 interface Props {
-  categories: Category[];
-  onEdit: (c: Category) => void;
-  onDelete: (c: Category) => void;
+  categories: AdminCategory[];
+  onEdit: (c: AdminCategory) => void;
+  onDelete: (c: AdminCategory) => void;
 }
 
 export default function CategoryTable({ categories, onEdit, onDelete }: Props) {
-  const columns: Column<Category>[] = [
+  const columns: Column<AdminCategory>[] = [
     {
       header: "Category",
-      cell: (category) => <td className="py-4 px-6 text-white">{category.name}</td>,
+      cell: (category) => <span className="text-white">{category.name}</span>,
     },
     {
       header: "Description",
-      cell: (category) => <td className="py-4 px-6 text-gray-400">{category.description || "—"}</td>,
+      cell: (category) => <span className="text-gray-400">{category.description || "—"}</span>,
     },
     {
       header: "Products",
-      cell: (category) => <td className="py-4 px-6 text-[#00ff7f]">{category._count.products}</td>,
+      cell: (category) => <span className="text-[#00ff7f]">{category.productCount}</span>,
     },
     {
-      header: "Created",
-      cell: (category) => <td className="py-4 px-6 text-gray-400">{new Date(category.createdAt).toLocaleDateString()}</td>,
+      header: "Link name",
+      cell: (category) => <span className="font-mono text-sm text-gray-400">{category.slug}</span>,
     },
     {
       header: "Actions",
       cell: (category) => (
-        <td className="py-4 px-6 flex gap-4">
-          <button onClick={() => onEdit(category)}>
+        <div className="flex gap-4">
+          <button aria-label={`Edit ${category.name}`} onClick={() => onEdit(category)}>
             <Edit3 className="w-5 h-5 text-gray-400" />
           </button>
-          <button onClick={() => onDelete(category)}>
+          <button aria-label={`Delete ${category.name}`} onClick={() => onDelete(category)}>
             <Trash2 className="w-5 h-5 text-red-500" />
           </button>
-        </td>
+        </div>
       ),
     },
   ];
