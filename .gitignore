@@ -41,3 +41,22 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+
+# Keys and certificates
+*.key
+*.pem
+*.pfx
+*.p12
+*.pw
+
+# Database dumps and backups
+*.dump
+*.sql.gz
+*dump*.sql
+*backup*.sql
+*.bak
+*.backup
+backups/
+
+# Browser test tool
+.playwright-mcp/
