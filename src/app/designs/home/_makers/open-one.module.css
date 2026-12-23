@@ -20,7 +20,7 @@
 .ink { background: var(--ground); }
 .ink img { opacity: var(--fold); }
 .peek { position: absolute; inset-block: 0; inset-inline: 62% 0; }
-.name { position: absolute; inset-inline-start: var(--edge); inset-block: 0; display: grid; align-content: center; color: var(--name); font-family: var(--font-rakkas), serif; font-size: 1.9rem; line-height: 1; }
+.name { position: absolute; inset-inline-start: var(--edge); inset-block: 0; display: grid; align-content: center; color: var(--name); font-family: var(--font-rakkas), serif; font-size: min(1.9rem, 7.9vw); line-height: 1; }
 
 .words { --big: 17vw; position: absolute; inset-inline: var(--edge); inset-block-end: 1.75rem; }
 .words:lang(ar) { --big: 18vw; }
