@@ -1,125 +1,70 @@
-# Organick — Full-Stack E-commerce Platform
+# Organick
 
-Organick is a production-style full-stack e-commerce application built with Next.js App Router, Prisma, PostgreSQL, Better Auth, and Stripe. It includes complete customer shopping flows, account management, admin operations, CMS/blog features, and role-based access control.
+An online shop for organic groceries. The customer store and the admin dashboard live in one Next.js app.
 
----
+**[Live demo](https://organiick.vercel.app)**
 
-## Project Highlights
+![Organick home page](https://res.cloudinary.com/db5l8tzgk/image/upload/v1772045721/Home_k3uebv.png)
 
-- End-to-end commerce flow: browse products → cart → Stripe checkout → thank-you page
-- Customer account center: profile, address book, favourites, order history, password change
-- Admin dashboard and operations: products, categories, orders, users, reviews, blogs, messages, settings
-- Content and engagement modules: blog posts, product reviews, contact messaging
-- Strong backend foundation: Prisma schema + **17 migration folders** and dedicated action layers
+## For customers
 
----
+- Browse products and open a page for each one
+- Fill a cart and pay through Stripe Checkout
+- Sign up with email, with email verification and password reset
+- Sign in with Google or GitHub, when those are switched on
+- Keep addresses, favourites and order history in an account
+- Review products, read the blog and send a message from the contact page
 
-## Technology Stack
+## For admins
 
-### Frontend
+The dashboard at `/admin` manages products, categories, orders, users, reviews, blog posts, contact messages and settings. What someone can open depends on their role: customer, admin or super-admin.
 
-- Next.js 16 (App Router)
-- React 19 + TypeScript
-- Tailwind CSS 4
-- Framer Motion
-- Lucide + Font Awesome icons
+## Built with
 
-### Backend & Services
+| Part | Tools |
+|---|---|
+| App | Next.js 16 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS 4, Framer Motion |
+| Database | PostgreSQL with Prisma |
+| Sign-in | Better Auth |
+| Payments | Stripe Checkout |
+| Email | Nodemailer |
+| Tests | Vitest, Testing Library |
 
-- Prisma ORM + PostgreSQL
-- Better Auth (email/password + optional Google/GitHub OAuth)
-- Stripe Checkout integration
-- Nodemailer (email flows)
+## Where things are
 
-### Quality & Tooling
+- `src/app`: pages for the store, account, checkout, blog and admin
+- `src/actions`: server actions for the cart, checkout, orders, reviews and the rest
+- `prisma/migrations`: 17 migrations, including the move to storing prices as whole cents
 
-- ESLint
-- Vitest + Testing Library
+## Run it locally
 
----
+You need Node.js 22 and a PostgreSQL database.
 
-## Functionalities Implemented
+```bash
+git clone https://github.com/MINALOTFY10/Organick-E-Commerce-Platform.git
+cd Organick-E-Commerce-Platform
+npm install
+```
 
-### 1) Customer-Facing Store
+Create a `.env` file:
 
-- Home page and marketing sections
-- Product listing page and dynamic single product route (`/products/[productSlug]`)
-- Category-based shopping experience
-- Cart management (add/update/remove)
-- Checkout workflow and payment handoff
-- Post-checkout success/thank-you page
+| Variable | Needed for |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection |
+| `BETTER_AUTH_SECRET` | Signing sessions, 32 or more random characters |
+| `BETTER_AUTH_URL` | Address of the app, `http://localhost:3000` locally |
+| `STRIPE_SECRET_KEY` | Checkout |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | Sending email |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in (optional) |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub sign-in (optional) |
 
-### 2) Authentication & Access Control
+Then create the tables and start the app:
 
-- Register, login, forgot/reset password, verify email routes
-- Better Auth integration
-- Optional social login support (Google/GitHub)
-- Route protection middleware
-- Role model support (customer/admin/super-admin)
+```bash
+npx prisma migrate deploy
+npx prisma generate
+npm run dev
+```
 
-### 3) Account Area
-
-- Account overview
-- Address management (`/account/addresses`)
-- Order tracking/history (`/account/orders`)
-- Favourites management (`/account/favourites`)
-- Change password
-
-### 4) Admin Panel
-
-Available admin sections under `/admin`:
-
-- Dashboard
-- Products management
-- Categories management
-- Orders management
-- Users management
-- Reviews moderation
-- Blog management
-- Contact messages management
-- Settings
-
-### 5) Content, Communication & Trust
-
-- Blog module and blog status support
-- Product reviews system
-- Contact form and message handling
-- Service and About pages
-
----
-
-## Work Scope Evidence (Implemented Modules)
-
-### Route Architecture (`src/app`)
-
-- Storefront, auth, account, checkout, blog, service, contact, and admin route groups are all present.
-
-### Business Logic Layer (`src/actions`)
-
-- Dedicated action files for: products, categories, cart, checkout, orders, users, profile, addresses, reviews, blog, contact, admin stats/search/notifications.
-
-### Database Evolution (`prisma/migrations`)
-
-- 17 migration directories tracked, covering:
-	- blog table + blog status
-	- contact messages
-	- user roles
-	- currency normalization to integer cents
-	- order address/session updates
-	- cart item uniqueness constraints
-	- reviews and pricing enhancements
-	- shipped status/tracking additions
-
-This reflects substantial incremental delivery and maintenance work over time.
-
----
-
-## Screenshot Showcase 
-
-![Home Banner](https://res.cloudinary.com/db5l8tzgk/image/upload/v1772045721/Home_k3uebv.png)
-
----
-
-## Summary
-
-This project demonstrates significant full-stack delivery across customer UX, admin tooling, secure auth, payments, and database lifecycle management. The number of modules, route groups, server actions, and migrations reflects a high amount of hands-on implementation work.
+Run the tests with `npm run test:run`.
