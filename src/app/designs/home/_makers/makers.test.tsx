@@ -8,7 +8,7 @@ import { Makers } from "./makers";
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 
 const show = (design: MakersDesign) =>
-  render(<ShopProvider initialLang="en"><Makers design={design} mine={["samir"]} /></ShopProvider>);
+  render(<ShopProvider initialLang="en"><Makers design={design} mine={["nagy"]} /></ShopProvider>);
 
 describe.each(MAKERS_DESIGNS)("the %s design", (design) => {
   it("shows the title, every maker, and a sticker on the maker behind your wrap", () => {
@@ -25,11 +25,11 @@ describe("one opens wide", () => {
 
   it("opens the pressed maker and closes the one before", () => {
     show("Open");
-    expect(openNames()).toEqual(["Samir's Bean Pot"]);
-
-    fireEvent.click(screen.getByRole("button", { name: "Nagy Dairy" }));
-
     expect(openNames()).toEqual(["Nagy Dairy"]);
+
+    fireEvent.click(screen.getByRole("button", { name: "Samir's Bean Pot" }));
+
+    expect(openNames()).toEqual(["Samir's Bean Pot"]);
   });
 });
 

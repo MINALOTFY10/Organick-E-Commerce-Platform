@@ -13,7 +13,7 @@ import s from "./open-one.module.css";
 /** One maker opens wide, the others are strips. Press a strip to open it. */
 export function OpenOne({ mine }: MakersProps) {
   const { t } = useShop();
-  const [open, setOpen] = useState<MakerId>("samir");
+  const [open, setOpen] = useState<MakerId>(STORIES[0].maker);
   const pressed = useRef<{ strip: HTMLElement; top: number }>(null);
 
   // On a phone the strips are stacked. When a tall one above closes, keep the pressed one under the finger.

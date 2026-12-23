@@ -34,8 +34,8 @@ const WIDE: Record<MakerId, Place> = {
   samir: { wide: 132, from: [0.49, 0.645], to: [0.75, 0.6], tear: 0.52, slope: 5 },
   hoda: { wide: 100, from: [0.5, 0.48], to: [0.79, 0.52], tear: 0.47, slope: 5 },
   nagy: { wide: 134, from: [0.56, 0.62], to: [0.7, 0.58], tear: 0.5, slope: 4 },
-  warda: { wide: 118, from: [0.48, 0.52], to: [0.44, 0.52], tear: 0.5, slope: 5 },
-  farid: { wide: 118, from: [0.255, 0.755], to: [0.47, 0.6], tear: 0.48, slope: 5 },
+  warda: { wide: 118, from: [0.48, 0.52], to: [0.51, 0.52], tear: 0.53, slope: 5 },
+  farid: { wide: 118, from: [0.255, 0.755], to: [0.56, 0.6], tear: 0.55, slope: 5 },
 };
 const SHAPES = {
   tall: { places: TALL, torn: tornOver, rim: 2.6, sizes: "(min-width: 60rem) 50vw, 200vw" },
