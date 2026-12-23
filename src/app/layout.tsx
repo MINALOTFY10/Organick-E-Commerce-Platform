@@ -91,7 +91,8 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      {/* Browser add-ons write their own attributes on the body before React starts. That is not our error */}
+      <body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {isAdminUser ? null : <MainNavigation cartCount={cartCount} session={session} />}
         <FavouriteIdsProvider ids={favouriteIds}>
           <main id="main-content">{children}</main>
