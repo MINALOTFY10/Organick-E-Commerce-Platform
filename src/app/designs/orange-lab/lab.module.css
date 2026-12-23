@@ -1,0 +1,82 @@
+/* THROWAWAY test page */
+.switch { position: fixed; z-index: 60; inset-block-end: 1rem; inset-inline-start: 1rem; display: flex; gap: .25rem; padding: .25rem; border-radius: 2rem; background: #fff; box-shadow: 0 2px 12px #070b2e66; }
+.switch a { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; font-weight: 800; }
+.switch a[aria-current] { background: var(--blue); color: #fff; }
+.anchor { scroll-margin-top: 3.5rem; }
+.outline { position: absolute; }
+
+/* The words and the star, as in the banner */
+.words { position: relative; }
+.words > p { max-width: 26ch; text-wrap: balance; font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
+.note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; min-height: 3rem; font-weight: 700; }
+.note p:empty { display: none; }
+.note small { font-size: 1rem; font-weight: 500; }
+.note button { min-height: 2.75rem; padding-inline: 1.25rem; border-radius: 2rem; background: var(--on); color: var(--ground); font-weight: 800; }
+.note button:hover { background: var(--deep); color: #fff; }
+.star { --star-size: 8rem; position: absolute; z-index: 1; display: grid; place-content: center; justify-items: center; width: var(--star-size); aspect-ratio: 1; clip-path: var(--star); background: #fff; color: var(--blue); text-align: center; rotate: 8deg; transition: rotate .3s, background .2s, color .2s; }
+.star b { max-width: 4.2em; text-wrap: balance; font-family: var(--font-rakkas), serif; font-weight: 400; font-size: calc(var(--star-size) * .19); line-height: 1; }
+:lang(ar) .star b { font-size: calc(var(--star-size) * .24); line-height: 1.1; }
+.star span { font-weight: 800; font-size: max(.9375rem, calc(var(--star-size) * .1)); }
+.star:hover { rotate: -4deg; }
+.star[data-taken] { background: var(--star-ink); color: var(--star-text); }
+.anchor .star:focus-visible { background: var(--deep); color: #fff; }
+
+/* B. --wide: width of the photo. --mid: where the middle of the half orange stands. It is at 64.24% and 38.08% of the photo's width. */
+.sunrise { --ground: var(--blue); --ray: #2a42d6; --on: #fff; --star-ink: var(--pink); --star-text: var(--deep); --wide: 224vw; --mid: calc(100% - 16vw); --tear: calc(100% - 25vw); position: relative; overflow: clip; padding: 2.5rem var(--edge) 68vw; background: var(--blue); color: #fff; }
+.scene { position: absolute; inset: 0; pointer-events: none; }
+.scene:dir(rtl) { transform: scaleX(-1); }
+.pile { position: absolute; width: var(--wide); left: calc(50% - .6424 * var(--wide)); top: calc(var(--mid) - .3808 * var(--wide)); }
+.pile img { display: block; width: 100%; max-width: none; height: auto; filter: brightness(1.3) saturate(1.05); }
+/* The bright front row of the same photo. The half orange in it is under the paper */
+.row { --wide: 160vw; left: calc(50% - .5 * var(--wide)); top: calc(var(--tear) - .55 * var(--wide)); }
+.sun { filter: drop-shadow(0 0 1.4rem #070b2e99); translate: 0 calc(var(--lift) * -.6vw); transition: translate .6s cubic-bezier(.3, 1.6, .5, 1); }
+.sheetShadow { position: absolute; inset: 0; filter: drop-shadow(0 0 1.1rem #070b2e8c); }
+.sheet { position: absolute; inset: 0; background: #fff; clip-path: polygon(var(--sheet)); }
+.sky { clip-path: polygon(var(--ink)); background: repeating-conic-gradient(from -4.5deg at 50% var(--mid), var(--ground) 0 9deg, var(--ray) 9deg 18deg); }
+.sunrise h2 { position: relative; margin-inline-start: -.02em; color: var(--pink); font-size: 29vw; line-height: .86; width: min-content; }
+.sunrise h2:lang(ar), :lang(ar) .sunrise h2 { font-size: 32vw; line-height: 1; }
+.sunrise .words { margin-block-start: 1.5rem; }
+.sunrise .star { inset-inline-end: 1rem; inset-block-end: 44vw; }
+
+/* C */
+.letter { --ground: var(--pink); --on: var(--blue); --star-ink: var(--blue); --star-text: #fff; position: relative; overflow: clip; padding: 2.5rem var(--edge) 5.5rem; background: var(--pink); color: var(--blue); }
+.print { background: var(--pink); }
+.print img { opacity: .6; }
+.letter h2 { position: relative; font-size: 30vw; line-height: .9; }
+:lang(ar) .letter h2 { font-size: 34vw; line-height: 1; }
+.big, .small { display: block; }
+.word { position: relative; display: inline-block; white-space: nowrap; }
+/* The orange stands in for the O. The letter stays there for screen readers */
+:lang(en) .word::first-letter { color: transparent; }
+.half { position: absolute; width: .78em; aspect-ratio: 468 / 444; left: -.055em; top: calc(50% - .41em); filter: drop-shadow(.02em .05em .05em #070b2e8c); }
+.half > span { position: absolute; inset: 0; transition: rotate .7s cubic-bezier(.3, 1.3, .5, 1); }
+.half img { position: absolute; width: 267.1%; max-width: none; height: auto; left: -121.6%; top: -57.2%; filter: brightness(1.3) saturate(1.05); }
+:lang(ar) .half { width: .54em; left: .8em; top: calc(50% - .57em); }
+.letter .words { margin-block-start: 1.5rem; }
+.letter .star { inset-inline-end: 1rem; inset-block-end: 2rem; }
+
+@media (min-width: 60rem) {
+  .star { --star-size: 11.5vw; }
+  .words > p { font-size: clamp(1.125rem, 1.5vw, 1.75rem); }
+
+  .sunrise { --wide: 142vw; --mid: 41vw; --tear: 35.5vw; height: 46vw; padding: 1.2vw var(--edge) 0; }
+  .row { --wide: 102vw; }
+  .sunrise h2, :lang(ar) .sunrise h2 { width: auto; white-space: nowrap; font-size: 15.6vw; line-height: 1; }
+  :lang(ar) .sunrise h2 { font-size: 16vw; padding-block-start: 1.6vw; }
+  :lang(ar) .sunrise { --mid: 43vw; }
+  :lang(ar) .sunrise .words { inset-block-start: 23vw; }
+  .sunrise .words { position: absolute; inset-block-start: 21vw; width: 19vw; margin: 0; }
+  .sunrise .star { inset-inline-end: 4vw; inset-block: 19vw auto; }
+
+  .letter { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: 4vw; padding-block: 0 4.5vw; }
+  .letter h2 { display: contents; }
+  .big { position: relative; grid-column: 1 / -1; font-size: 30.5vw; line-height: 1; }
+  .small { position: relative; margin-block-start: -3vw; font-size: 12vw; line-height: 1; }
+  .letter .words { margin: 0; }
+  .letter .star { position: relative; inset: auto; }
+  :lang(ar) .letter .big { font-size: 35vw; line-height: 1; margin-block: 0 -3.5vw; }
+  :lang(ar) .letter { padding-block-start: 2.5vw; }
+  :lang(ar) .letter .small { grid-row: 1; margin: 0; font-size: 11vw; }
+  :lang(ar) .letter .words, :lang(ar) .letter .star { grid-row: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .star, .sun, .half > span { transition: none; } }
