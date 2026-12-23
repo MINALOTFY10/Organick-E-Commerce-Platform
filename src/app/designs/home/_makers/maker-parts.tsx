@@ -52,9 +52,9 @@ export function Words({ story, className }: { story: Story; className: string })
   );
 }
 
-export function Sticker({ show, className }: { show: boolean; className: string }) {
+export function Sticker({ maker, show, className }: { maker: MakerId; show: boolean; className: string }) {
   const { t } = useShop();
-  return show && <b className={`${s.sticker} ${className}`}>{t(SAY.inWrap)}</b>;
+  return show && <b data-maker={maker} className={`${s.sticker} ${className}`}>{t(SAY.inWrap)}</b>;
 }
 
 /** The best part of the maker's photo, as large as its box. */

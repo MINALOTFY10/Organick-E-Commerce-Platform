@@ -22,7 +22,7 @@ export const Street = ({ mine }: MakersProps) => (
           </div>
           <div className={s.cut} data-shape={story.shape}><Closeup story={story} sizes="(min-width: 60rem) 26vw, 90vw" /></div>
           <Words story={story} className={s.words} />
-          <Sticker show={mine.includes(story.maker)} className={s.sticker} />
+          <Sticker maker={story.maker} show={mine.includes(story.maker)} className={s.sticker} />
         </li>
       ))}
     </ul>

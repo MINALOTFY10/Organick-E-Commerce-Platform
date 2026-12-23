@@ -6,6 +6,8 @@
 .words h3 { margin-block-end: .625rem; }
 .words:lang(ar) h3 { margin-block-end: .25rem; }
 .sticker { inset-inline-end: 1rem; inset-block-start: 9vw; }
+/* Low on the glass, so the cap and the cloth stay in sight */
+.sticker[data-maker="nagy"] { inset-block-start: 55vw; }
 
 @media (min-width: 60rem) {
   .section ul { display: grid; grid-template-columns: 1.08fr .95fr 1.05fr .97fr 1.05fr; overflow: clip; }

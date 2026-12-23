@@ -25,7 +25,7 @@ interface Place {
 const TALL: Record<MakerId, Place> = {
   samir: { wide: 212, from: [0.49, 0.925], to: [0.5, 0.61], tear: 0.5, slope: 3 },
   hoda: { wide: 178, from: [0.455, 0.6], to: [0.5, 0.52], tear: 0.38, slope: -5 },
-  nagy: { wide: 214, from: [0.6, 0.93], to: [0.5, 0.62], tear: 0.5, slope: 3 },
+  nagy: { wide: 194, from: [0.566, 0.93], to: [0.5, 0.62], tear: 0.5, slope: 3 },
   warda: { wide: 250, from: [0.6, 0.95], to: [0.5, 0.56], tear: 0.36, slope: 3 },
   farid: { wide: 215, from: [0.36, 0.82], to: [0.5, 0.61], tear: 0.51, slope: 4 },
 };
@@ -33,7 +33,7 @@ const TALL: Record<MakerId, Place> = {
 const WIDE: Record<MakerId, Place> = {
   samir: { wide: 132, from: [0.49, 0.645], to: [0.75, 0.6], tear: 0.52, slope: 5 },
   hoda: { wide: 100, from: [0.5, 0.48], to: [0.79, 0.52], tear: 0.47, slope: 5 },
-  nagy: { wide: 134, from: [0.56, 0.62], to: [0.7, 0.58], tear: 0.5, slope: 4 },
+  nagy: { wide: 122, from: [0.566, 0.57], to: [0.685, 0.53], tear: 0.5, slope: 4 },
   warda: { wide: 118, from: [0.48, 0.52], to: [0.51, 0.52], tear: 0.53, slope: 5 },
   farid: { wide: 118, from: [0.255, 0.755], to: [0.56, 0.6], tear: 0.55, slope: 5 },
 };

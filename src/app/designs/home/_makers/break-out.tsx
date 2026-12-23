@@ -14,7 +14,7 @@ export const BreakOut = ({ mine }: MakersProps) => (
         <li key={story.maker} {...tone(story.tone)}>
           <TornSheet seed={13 + at * 29}><MakerScene story={story} shape="tall" seed={91 + at * 37} /></TornSheet>
           <Words story={story} className={s.words} />
-          <Sticker show={mine.includes(story.maker)} className={s.sticker} />
+          <Sticker maker={story.maker} show={mine.includes(story.maker)} className={s.sticker} />
         </li>
       ))}
     </ul>

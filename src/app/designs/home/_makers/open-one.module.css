@@ -26,6 +26,8 @@
 .words:lang(ar) { --big: 18vw; }
 .words h3 { margin-block-end: .625rem; }
 .sticker { inset-inline-end: 1rem; inset-block-start: 9vw; }
+/* Low on the glass, so the cap and the cloth stay in sight */
+.sticker[data-maker="nagy"] { inset-block-start: 55vw; }
 
 @media (max-width: 59.99rem) {
   /* Stacked strips lie edge to edge: no torn side */

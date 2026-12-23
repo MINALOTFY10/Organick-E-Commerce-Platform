@@ -48,7 +48,7 @@ export function OpenOne({ mine }: MakersProps) {
                   <span className={s.name}>{t(MAKERS[story.maker].name)}</span>
                 </button>
               </TornSheet>
-              <Sticker show={isOpen && mine.includes(story.maker)} className={s.sticker} />
+              <Sticker maker={story.maker} show={isOpen && mine.includes(story.maker)} className={s.sticker} />
             </li>
           );
         })}
