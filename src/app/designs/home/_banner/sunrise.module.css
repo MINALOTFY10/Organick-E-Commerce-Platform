@@ -1,0 +1,35 @@
+/* --mid is where the middle of the half orange stands, --tear is where the blue paper ends */
+.sunrise { --ground: var(--blue); --ray: #2a42d6; --on: #fff; --star-ink: var(--pink); --star-text: var(--deep); --mid: calc(100% - 16vw); --tear: calc(100% - 25vw); position: relative; overflow: clip; padding: 2.5rem var(--edge) max(68vw, 44vw + 8.75rem); background: var(--blue); color: var(--on); }
+.scene { position: absolute; inset: 0; pointer-events: none; }
+.scene:dir(rtl) { transform: scaleX(-1); }
+.outline { position: absolute; }
+
+/* --wide is the photo's width */
+.pile, .sun { position: absolute; width: var(--wide); }
+.pile img, .sun img { display: block; width: 100%; max-width: none; height: auto; filter: brightness(1.3) saturate(1.05); }
+/* The bright front row of the photo. The half orange in it is hidden by the paper */
+.pile { --wide: 160vw; left: calc(50% - .5 * var(--wide)); top: calc(var(--tear) - .55 * var(--wide)); }
+/* The middle of the half orange is at 64.24% and 38.08% of the photo's width */
+.sun { --wide: 224vw; left: calc(50% - .6424 * var(--wide)); top: calc(var(--mid) - .3808 * var(--wide)); translate: 0 calc(var(--lift) * -.6vw); filter: drop-shadow(0 0 1.4rem #070b2e99); transition: translate .6s cubic-bezier(.3, 1.6, .5, 1); }
+
+.lift { position: absolute; inset: 0; filter: drop-shadow(0 0 1.1rem #070b2e8c); }
+.sheet { position: absolute; inset: 0; background: #fff; clip-path: polygon(var(--sheet)); }
+.sky { clip-path: polygon(var(--ink)); background: repeating-conic-gradient(from -4.5deg at 50% var(--mid), var(--ground) 0 9deg, var(--ray) 9deg 18deg); }
+
+.sunrise .title { position: relative; width: min-content; margin-inline-start: -.02em; color: var(--pink); font-size: 29vw; line-height: .86; }
+.sunrise .title:lang(ar) { font-size: 32vw; line-height: 1; }
+.sunrise .words { margin-block-start: 1.5rem; }
+.sunrise .star { inset-inline-end: 1rem; inset-block-end: 44vw; }
+
+@media (min-width: 60rem) {
+  .sunrise { --mid: 41vw; --tear: 35.5vw; height: 46vw; padding: 1.2vw var(--edge) 0; }
+  .sunrise:lang(ar) { --mid: 43vw; }
+  .pile { --wide: 102vw; }
+  .sun { --wide: 142vw; }
+  .sunrise .title, .sunrise .title:lang(ar) { width: auto; font-size: 15.6vw; line-height: 1; white-space: nowrap; }
+  .sunrise .title:lang(ar) { padding-block-start: 1.6vw; font-size: 16vw; }
+  .sunrise .words { position: absolute; inset-block-start: 21vw; width: 19vw; margin: 0; }
+  .sunrise .words:lang(ar) { inset-block-start: 23vw; }
+  .sunrise .star { inset-inline-end: 4vw; inset-block: 19vw auto; }
+}
+@media (prefers-reduced-motion: reduce) { .sun { transition: none; } }

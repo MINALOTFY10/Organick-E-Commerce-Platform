@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useShop } from "../_shared/shop-provider";
 import { Banner } from "./_banner/banner";
 import { BREAD, ORANGES } from "./_banner/posters";
+import { Sunrise } from "./_banner/sunrise";
 import type { MakersDesign } from "./_makers/designs";
 import { Makers } from "./_makers/makers";
 import { DeliveryMap } from "./_map/delivery-map";
@@ -26,7 +27,7 @@ export function Home({ fontClass, makers }: { fontClass: string; makers: MakersD
       <TopBar />
       <WrapMaker wrap={wrap} onChoose={setWrap} folded={folded} onFold={setFolded} />
       <Makers design={makers} mine={wrap.makers} />
-      <Banner poster={ORANGES} />
+      <Sunrise poster={ORANGES} />
       <Stall />
       <Banner poster={BREAD} />
       <DeliveryMap />

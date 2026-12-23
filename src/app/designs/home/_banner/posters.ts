@@ -11,8 +11,6 @@ export interface Poster {
   /** The words on the star, before and after the first one is in the order. */
   take: Text;
   another: Text;
-  /** strip: a band of paper pasted over the photo. ripped: a sheet with a hole torn in it. */
-  paper: "strip" | "ripped";
   photo: string;
   /** Height of the photo when it is 1250 wide. */
   height: number;
@@ -21,7 +19,7 @@ export interface Poster {
 }
 
 export const ORANGES: Poster = {
-  slug: "oranges", maker: "farid", paper: "strip",
+  slug: "oranges", maker: "farid",
   title: { en: "Orange season", ar: "موسم البرتقال" }, line: { en: "Thin skinned and full of juice. About five in a kilo.", ar: "قشرته رفيعة ومليان عصير. حوالي خمسة في الكيلو." },
   take: { en: "Take a kilo", ar: "خد كيلو" }, another: { en: "Another kilo", ar: "كيلو كمان" },
   photo: "1614588876887-9d47fe5c33b7", height: 917.5,
@@ -29,7 +27,7 @@ export const ORANGES: Poster = {
 };
 
 export const BREAD: Poster = {
-  slug: "whole-wheat-bread", maker: "hoda", paper: "ripped",
+  slug: "whole-wheat-bread", maker: "hoda",
   title: { en: "Bread by eight", ar: "العيش الساعة ٨" }, line: { en: "The first loaves leave when we open.", ar: "أول رغيف بيخرج أول ما نفتح." },
   take: { en: "Take a loaf", ar: "خد رغيف" }, another: { en: "Another loaf", ar: "رغيف كمان" },
   photo: "1574448857443-dc1d7e9c4dad", height: 836.7,
