@@ -1,0 +1,37 @@
+import { revalidatePath } from "next/cache";
+import { beforeEach, expect, it, vi } from "vitest";
+import type { MakersDesign } from "@/app/designs/home/_makers/designs";
+import { ApiError } from "@/lib/api/client";
+import { requireAdmin } from "@/lib/auth-utils";
+import { authedSend } from "@/lib/session/authed-send";
+import { chooseMakersDesign } from "./home-actions";
+
+vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
+vi.mock("@/lib/auth-utils", () => ({ requireAdmin: vi.fn(), requireAuth: vi.fn() }));
+vi.mock("@/lib/session/authed-send", () => ({ authedSend: vi.fn() }));
+
+beforeEach(() => vi.resetAllMocks());
+
+it("saves the choice and throws away the home page's copy of it", async () => {
+  await expect(chooseMakersDesign("Street")).resolves.toMatchObject({ success: true });
+
+  expect(authedSend).toHaveBeenCalledExactlyOnceWith("PUT", "/api/v{version}/home-settings", { body: { makersDesign: "Street" } });
+  expect(revalidatePath).toHaveBeenCalledWith("/", "layout");
+});
+
+it("refuses a design that does not exist", async () => {
+  await expect(chooseMakersDesign("Carousel" as MakersDesign)).resolves.toMatchObject({ success: false });
+  expect(authedSend).not.toHaveBeenCalled();
+});
+
+it("saves nothing for someone who is not an admin", async () => {
+  vi.mocked(requireAdmin).mockRejectedValue(new Error("redirect to /unauthorized"));
+  await expect(chooseMakersDesign("Street")).rejects.toThrow();
+  expect(authedSend).not.toHaveBeenCalled();
+});
+
+it("says why when the API refuses", async () => {
+  vi.mocked(authedSend).mockRejectedValue(new ApiError(409, "Please try again."));
+  await expect(chooseMakersDesign("Open")).resolves.toEqual({ success: false, message: "Please try again." });
+  expect(revalidatePath).not.toHaveBeenCalled();
+});

@@ -1,0 +1,37 @@
+/* The ink of each maker's paper: --ground is the paper, --ink the text, --name the big name */
+.tone { --ink: #fff; --name: var(--pink); --ground: var(--blue); --fold: 1; position: relative; color: var(--ink); }
+.tone[data-tone="deep"] { --ground: var(--deep); }
+.tone[data-tone="tint"] { --ground: var(--tint); --ink: var(--deep); --name: var(--blue); --fold: .6; }
+.tone[data-tone="pink"] { --ground: var(--pink); --ink: var(--deep); --name: var(--blue); --fold: .6; }
+
+.shadow, .sheet, .white, .inside { position: absolute; inset: 0; }
+.shadow { filter: drop-shadow(0 0 .8rem #070b2e85); }
+.white { background: #fff; }
+.rim:dir(rtl), .inside:dir(rtl) { transform: scaleX(-1); }
+/* The torn side is mirrored in Arabic, what is on the paper is not */
+.inside:dir(rtl) > * { transform: scaleX(-1); }
+
+/* The straight top of the sheet is hidden behind the banner */
+.title { --top: -2vw; --bottom: calc(100% - 1.4vw); position: relative; z-index: 3; margin-block-end: -3vw; }
+.title .sheet { background: #fff; }
+.title .ink { background: var(--pink); }
+.title .ink img { opacity: .6; }
+.title h2 { position: relative; padding: 2.25rem var(--edge) calc(1.4vw + 1.75rem); font-size: 13vw; line-height: .95; }
+.title:lang(ar) h2 { font-size: 15vw; line-height: 1.2; }
+
+.words h3 { color: var(--name); font-size: var(--big); line-height: .88; text-wrap: balance; }
+.words:lang(ar) h3 { line-height: 1.12; }
+.words p { font-weight: 700; line-height: 1.35; text-wrap: balance; }
+.words .place { margin-block-start: .375rem; font-weight: 500; }
+
+.sticker { --size: 6.5rem; position: absolute; z-index: 2; display: grid; place-items: center; width: var(--size); aspect-ratio: 1; padding: calc(var(--size) * .185); rotate: 8deg; clip-path: var(--star); background: #fff; color: var(--blue); font-family: var(--font-rakkas), serif; font-weight: 400; font-size: calc(var(--size) * .185); line-height: 1; text-align: center; }
+.sticker:lang(ar) { font-size: calc(var(--size) * .225); line-height: 1.15; }
+
+.closeup { object-fit: cover; }
+
+@media (min-width: 60rem) {
+  .title h2 { padding: 2.5vw var(--edge) 3.4vw; font-size: 5.2vw; }
+  .title:lang(ar) h2 { padding-block: 1.4vw 3vw; font-size: 6.6vw; }
+  /* Every Arabic name is two words, one above the other */
+  .words:lang(ar) h3 { width: min-content; }
+}

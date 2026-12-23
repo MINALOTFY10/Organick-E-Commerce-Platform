@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, ShoppingBag, Layers, LogOut, Package, Newspaper, MessageSquare, Star, X } from "lucide-react";
+import { House, LayoutDashboard, ShoppingBag, Layers, LogOut, Package, Newspaper, MessageSquare, Star, X } from "lucide-react";
 import { signOutAction } from "@/actions/auth-actions";
 import { useRouter } from "next/navigation";
 
@@ -22,6 +22,7 @@ export function AdminSidebar({ isOpen = false, onClose }: AdminSidebarProps) {
 
   const navItems = [
     { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
+    { name: "Home page", href: "/admin/home", icon: House },
     { name: "Inventory", href: "/admin/products", icon: Package },
     { name: "Categories", href: "/admin/categories", icon: Layers  },
     { name: "Orders", href: "/admin/orders", icon: ShoppingBag },

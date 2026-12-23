@@ -1,0 +1,13 @@
+/* The ground colour shows while the photo loads */
+.scene { position: absolute; inset: 0; background: var(--ground); overflow: clip; container-type: size; }
+.scene svg { position: absolute; }
+/* The point --from in the photo stands on the point --to in the scene, at every screen size */
+.photo { position: absolute; width: calc(var(--wide) * 1cqw); left: calc(var(--to-x) * 100cqw - var(--from-x) * var(--wide) * 1cqw); top: calc(var(--to-y) * 100cqh - var(--from-y) * var(--ratio) * var(--wide) * 1cqw); }
+.photo img { display: block; width: 100%; max-width: none; height: auto; }
+.shadow { filter: drop-shadow(.2rem .8rem .8rem #070b2ea6); }
+.lift, .white, .paper { position: absolute; inset: 0; }
+.lift { filter: drop-shadow(0 0 .8rem #070b2e85); }
+.white { background: #fff; }
+.paper { isolation: isolate; }
+.ink { background: var(--ground); }
+.ink img { opacity: var(--fold); }

@@ -2903,6 +2903,85 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v{version}/home-settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    version: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["HomeSettingsDto"];
+                        "application/json": components["schemas"]["HomeSettingsDto"];
+                        "text/json": components["schemas"]["HomeSettingsDto"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    version: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["UpdateHomeSettingsCommand"];
+                    "text/json": components["schemas"]["UpdateHomeSettingsCommand"];
+                    "application/*+json": components["schemas"]["UpdateHomeSettingsCommand"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["HomeSettingsDto"];
+                        "application/json": components["schemas"]["HomeSettingsDto"];
+                        "text/json": components["schemas"]["HomeSettingsDto"];
+                    };
+                };
+                /** @description Bad Request */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ProblemDetails"];
+                        "application/json": components["schemas"]["ProblemDetails"];
+                        "text/json": components["schemas"]["ProblemDetails"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v{version}/orders": {
         parameters: {
             query?: never;
@@ -3931,6 +4010,9 @@ export interface components {
             /** Format: int32 */
             quantity: number | string;
         };
+        HomeSettingsDto: {
+            makersDesign: components["schemas"]["MakersDesign"];
+        };
         LoginCommand: {
             email: string;
             password: string;
@@ -3938,6 +4020,8 @@ export interface components {
         LogoutCommand: {
             refreshToken: string;
         };
+        /** @enum {unknown} */
+        MakersDesign: "Open" | "BreakOut" | "Street";
         MergeRequest: {
             items: components["schemas"]["GuestCartLine"][];
         };
@@ -4257,6 +4341,9 @@ export interface components {
             description: null | string;
             /** Format: int32 */
             displayOrder: number | string;
+        };
+        UpdateHomeSettingsCommand: {
+            makersDesign: components["schemas"]["MakersDesign"];
         };
         UpdateProductCommand: {
             /** Format: uuid */

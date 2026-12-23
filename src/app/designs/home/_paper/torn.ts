@@ -37,6 +37,24 @@ export const tornTop = (slope: number, seed: number, rim = 0): string => `${acro
 export const tornStart = (seed: number, rim = 0): string =>
   `${roughness(seed, 2.2).map((rough, i) => `${(6 + rim + rough).toFixed(1)}px ${line(0, 100, i).toFixed(2)}%`).join(", ")}, 100% 100%, 100% 0%`;
 
+const POINTS_OF_A_POSTER = 60;
+
+/** Points for a tear on a poster: how far along it, and how far off the straight line. Both in hundredths. */
+const posterTear = (slope: number, seed: number, size: number): [number, number][] =>
+  roughness(seed, size, POINTS_OF_A_POSTER).map((rough, i) => [(i / POINTS_OF_A_POSTER) * 100, slope - (2 * slope * i) / POINTS_OF_A_POSTER + rough]);
+
+/** Paper over the bottom of a poster, from --tear (0 to 1) down. The numbers are hundredths of the poster's width. */
+export const tornOver = (slope: number, seed: number, rim = 0): string =>
+  `${posterTear(slope, seed, 0.9).map(([along, off]) => `${along.toFixed(1)}% calc(var(--tear) * 100cqh + ${(off + rim).toFixed(2)}cqw)`).join(", ")}, 100% 100%, 0% 100%`;
+
+/** Paper over the left side of a poster, from --tear (0 to 1) to the edge. */
+export const tornBeside = (slope: number, seed: number, rim = 0): string =>
+  `${posterTear(slope, seed, 0.45).map(([along, off]) => `calc(var(--tear) * 100% + ${(off - rim).toFixed(2)}cqw) ${along.toFixed(1)}%`).join(", ")}, 0% 100%, 0% 0%`;
+
+/** A small sheet that is torn along its bottom. The numbers are pixels. */
+export const tornFoot = (seed: number): string =>
+  `0% 0%, 100% 0%, ${posterTear(2, seed, 1).reverse().map(([along, off]) => `${along.toFixed(1)}% calc(100% - ${(8 + off).toFixed(1)}px)`).join(", ")}`;
+
 /** A small piece of paper, torn on all four sides. */
 export function scrap(seed: number): string {
   const [LONG, SHORT] = [22, 9];

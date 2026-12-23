@@ -1,0 +1,44 @@
+.wall { position: relative; isolation: isolate; overflow-x: clip; padding-block-end: 3rem; background: var(--deep); }
+.paint { z-index: -1; background: var(--deep); }
+.wall .title { padding: 3rem var(--edge) 1.75rem; color: var(--pink); font-size: 13vw; line-height: .95; }
+.wall .title:lang(ar) { font-size: 15vw; line-height: 1.2; }
+.wall ul { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 1rem 8vw 2rem; }
+.wall li { flex: 0 0 80vw; margin-inline-end: -3vw; padding: 1.25rem 1.5rem 2rem; scroll-snap-align: center; }
+.wall li:nth-child(1) { rotate: -2.2deg; }
+.wall li:nth-child(2) { rotate: 1.6deg; z-index: 1; }
+.wall li:nth-child(3) { rotate: -1.2deg; }
+.wall li:nth-child(4) { rotate: 2.4deg; z-index: 1; }
+.wall li:nth-child(5) { rotate: -1.7deg; }
+
+.lift { position: absolute; z-index: -1; inset: 0; filter: drop-shadow(0 0 .8rem #070b2e85); }
+.white { position: absolute; inset: 0; background: #fff; }
+.paper { position: absolute; inset: 5px; }
+.ink { background: var(--ground); }
+.ink img { opacity: var(--fold); }
+
+.cut { position: relative; width: 108%; margin-inline: -4%; aspect-ratio: 1 / 1.05; overflow: hidden; }
+.cut[data-shape="pot"] { border-radius: 50%; }
+.cut[data-shape="oven"] { border-radius: 50% 50% 0 0 / 46% 46% 0 0; }
+.cut[data-shape="can"] { clip-path: polygon(27% 0, 73% 0, 73% 9%, 67% 13%, 67% 20%, 94% 38%, 94% 100%, 6% 100%, 6% 38%, 33% 20%, 33% 13%, 27% 9%); }
+.cut[data-shape="comb"] { clip-path: polygon(50% 0, 98% 25%, 98% 75%, 50% 100%, 2% 75%, 2% 25%); }
+.cut[data-shape="sun"] { clip-path: var(--star); }
+
+.words { --big: 16vw; position: relative; margin-block-start: 1rem; }
+.words:lang(ar) { --big: 17vw; }
+.words h3 { margin-block-end: .625rem; }
+.sticker { inset-inline-end: 1rem; inset-block-start: 40%; }
+
+@media (min-width: 60rem) {
+  .wall { padding-block-end: 5vw; }
+  .wall .title, .wall .title:lang(ar) { padding: 4vw var(--edge) 2.5vw; font-size: 5.6vw; }
+  .wall ul { overflow: visible; padding: 0 1.5vw; }
+  .wall li { flex: 1 1 0; align-self: start; margin-inline-end: -.6vw; padding: 1.2vw 1.9vw 2.2vw 1.7vw; }
+  .wall li:nth-child(2) { margin-block-start: 3.4vw; }
+  .wall li:nth-child(3) { margin-block-start: .6vw; }
+  .wall li:nth-child(4) { margin-block-start: 4.2vw; }
+  .wall li:nth-child(5) { margin-block-start: 1.4vw; }
+  .words { --big: 4.3vw; }
+  .words:lang(ar) { --big: 5vw; }
+  .words p { font-size: 1.15vw; }
+  .wall .sticker { --size: 7vw; inset-inline-end: .5vw; inset-block-start: 38%; }
+}

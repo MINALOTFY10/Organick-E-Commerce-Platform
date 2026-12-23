@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useShop } from "../_shared/shop-provider";
 import { Banner } from "./_banner/banner";
 import { BREAD, ORANGES } from "./_banner/posters";
-import { MakersWall } from "./_makers/makers-wall";
+import type { MakersDesign } from "./_makers/designs";
+import { Makers } from "./_makers/makers";
 import { DeliveryMap } from "./_map/delivery-map";
 import { Footer } from "./_parts/footer";
 import { OrderBar } from "./_parts/order-bar";
@@ -15,7 +16,7 @@ import { WrapMaker } from "./_wrap/wrap-maker";
 import { WRAPS } from "./_wrap/wraps";
 import s from "./home.module.css";
 
-export function Home({ fontClass }: { fontClass: string }) {
+export function Home({ fontClass, makers }: { fontClass: string; makers: MakersDesign }) {
   const { lang, dir } = useShop();
   const { totals } = useOrder();
   const [wrap, setWrap] = useState(WRAPS[0]);
@@ -24,7 +25,7 @@ export function Home({ fontClass }: { fontClass: string }) {
     <div data-design="home" lang={lang} dir={dir} className={`${s.root} ${fontClass}`} data-order={totals.count > 0 || undefined}>
       <TopBar />
       <WrapMaker wrap={wrap} onChoose={setWrap} folded={folded} onFold={setFolded} />
-      <MakersWall mine={wrap.makers} />
+      <Makers design={makers} mine={wrap.makers} />
       <Banner poster={ORANGES} />
       <Stall />
       <Banner poster={BREAD} />
