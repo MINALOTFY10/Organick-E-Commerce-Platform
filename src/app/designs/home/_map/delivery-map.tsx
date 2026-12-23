@@ -28,7 +28,8 @@ const LABEL = { "--scrap": scrap(71) } as React.CSSProperties;
 function CityDrawing() {
   const { t, copy, number } = useShop();
   const { area, setArea } = useOrder();
-  const { x, y, zoom } = lookAt(SHOP, area);
+  const camera = lookAt(SHOP, area);
+  const { x, y, zoom } = camera;
   const pin = (point: { x: number; y: number }) => ({ transform: `translate(${point.x}px, ${point.y}px) scale(${1 / zoom})` });
   return (
     <svg viewBox="-50 -50 100 100" className={s.drawing} aria-hidden>
@@ -37,7 +38,7 @@ function CityDrawing() {
         <path d={STREETS} className={s.streets} />
         <path d={HIGHWAYS} className={s.highways} />
         <path key={area.id} d={area.route} pathLength={1} className={s.route} style={{ strokeWidth: 1.5 / zoom }} />
-        {readableAreas(AREAS, area, SHOP, zoom).map((other) => (
+        {readableAreas(AREAS, area, SHOP, camera).map((other) => (
           <g key={other.id} style={pin(other)} className={s.other} onClick={() => setArea(other.id)}><circle r="1" /><text y="-2.2">{t(other.name)}</text></g>
         ))}
         <g style={pin(SHOP)} className={s.shop}><circle r="2.2" /><text y="6.6">{copy.brand}</text></g>

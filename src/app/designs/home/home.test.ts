@@ -119,6 +119,15 @@ describe("the map", () => {
 
   it("does not print the chosen area twice", () => {
     const [area] = AREAS;
-    expect(readableAreas(AREAS, area, SHOP, 1)).not.toContain(area);
+    expect(readableAreas(AREAS, area, SHOP, lookAt(SHOP, area))).not.toContain(area);
+  });
+
+  it("never writes a name on the edge, where it would be cut in half", () => {
+    for (const area of AREAS) {
+      const camera = lookAt(SHOP, area);
+      for (const other of readableAreas(AREAS, area, SHOP, camera)) {
+        expect(Math.abs(other.y - camera.y) * camera.zoom, `${other.name.en} next to ${area.name.en}`).toBeLessThan(46);
+      }
+    }
   });
 });
