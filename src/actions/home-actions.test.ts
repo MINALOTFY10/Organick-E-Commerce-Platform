@@ -1,10 +1,11 @@
 import { revalidatePath } from "next/cache";
 import { beforeEach, expect, it, vi } from "vitest";
 import type { MakersDesign } from "@/app/designs/home/_makers/designs";
+import type { OrangesDesign } from "@/app/designs/home/_oranges/designs";
 import { ApiError } from "@/lib/api/client";
 import { requireAdmin } from "@/lib/auth-utils";
 import { authedSend } from "@/lib/session/authed-send";
-import { chooseMakersDesign } from "./home-actions";
+import { chooseMakersDesign, chooseOrangesDesign } from "./home-actions";
 
 vi.mock("next/cache", () => ({ revalidatePath: vi.fn() }));
 vi.mock("@/lib/auth-utils", () => ({ requireAdmin: vi.fn(), requireAuth: vi.fn() }));
@@ -19,14 +20,21 @@ it("saves the choice and throws away the home page's copy of it", async () => {
   expect(revalidatePath).toHaveBeenCalledWith("/", "layout");
 });
 
+it("saves orange season without touching the makers", async () => {
+  await expect(chooseOrangesDesign("Heap")).resolves.toMatchObject({ success: true });
+  expect(authedSend).toHaveBeenCalledExactlyOnceWith("PUT", "/api/v{version}/home-settings", { body: { orangesDesign: "Heap" } });
+});
+
 it("refuses a design that does not exist", async () => {
   await expect(chooseMakersDesign("Carousel" as MakersDesign)).resolves.toMatchObject({ success: false });
+  await expect(chooseOrangesDesign("Pyramid" as OrangesDesign)).resolves.toMatchObject({ success: false });
   expect(authedSend).not.toHaveBeenCalled();
 });
 
 it("saves nothing for someone who is not an admin", async () => {
   vi.mocked(requireAdmin).mockRejectedValue(new Error("redirect to /unauthorized"));
   await expect(chooseMakersDesign("Street")).rejects.toThrow();
+  await expect(chooseOrangesDesign("Heap")).rejects.toThrow();
   expect(authedSend).not.toHaveBeenCalled();
 });
 

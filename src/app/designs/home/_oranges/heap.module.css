@@ -1,0 +1,23 @@
+.scene { position: absolute; inset: 0; pointer-events: none; }
+.scene:dir(rtl) { transform: scaleX(-1); }
+.heap { --ground: var(--pink); --on: var(--blue); --star-ink: var(--blue); --star-text: #fff; position: relative; overflow: clip; padding: 2.5rem var(--edge) 0; height: calc(120vw + 13rem); background: var(--pink); color: var(--blue); }
+.paper { background: var(--pink); }
+.paper img { opacity: .6; }
+.heap .title { position: relative; width: min-content; margin-inline-start: -.02em; font-size: 29vw; line-height: .86; }
+.heap .title:lang(ar) { font-size: 32vw; line-height: 1; }
+.heap:lang(ar) { height: calc(136vw + 13rem); }
+.pile { position: absolute; width: 215vw; left: -84vw; top: calc(100% - 78vw); translate: 0 calc(var(--lift) * -.35vw); filter: drop-shadow(0 -.2rem 1rem #070b2e73); transition: translate .6s cubic-bezier(.3, 1.6, .5, 1); }
+.pile img { display: block; width: 100%; max-width: none; height: auto; filter: brightness(1.08) saturate(1.1); }
+.heap .words { margin-block-start: 1.5rem; }
+.heap .star { inset-inline-end: 1rem; inset-block-end: 14vw; }
+
+@media (min-width: 60rem) {
+  .heap, .heap:lang(ar) { height: 46vw; padding: 2.4vw var(--edge) 0; }
+  .heap .words { position: absolute; inset-block-start: 2.6vw; inset-inline: var(--edge); display: flex; align-items: center; gap: 2.5rem; margin: 0; }
+  .heap .words > p { max-width: none; }
+  .heap .title, .heap .title:lang(ar) { width: auto; margin-block-start: max(4.5vw, 2.6rem); font-size: 15.9vw; line-height: 1; white-space: nowrap; }
+  .pile { width: 104vw; left: -2vw; top: 17.9vw; }
+  .pile:dir(rtl) { top: 19.4vw; }
+  .heap .star { inset-inline-end: 4vw; inset-block: auto 5vw; }
+}
+@media (prefers-reduced-motion: reduce) { .pile { transition: none; } }

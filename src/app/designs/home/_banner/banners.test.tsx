@@ -4,16 +4,17 @@ import { ShopProvider } from "../../_shared/shop-provider";
 import { OrderProvider } from "../_parts/order-provider";
 import { Banner } from "./banner";
 import { BREAD, ORANGES } from "./posters";
-import { Sunrise } from "./sunrise";
+import { ORANGES_DESIGNS } from "../_oranges/designs";
+import { Oranges } from "../_oranges/oranges";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
 
 describe.each([
-  { name: "orange season", Section: Sunrise, poster: ORANGES },
-  { name: "bread by eight", Section: Banner, poster: BREAD },
-])("the $name banner", ({ Section, poster }) => {
+  ...ORANGES_DESIGNS.map((design) => ({ name: `orange season (${design})`, section: <Oranges design={design} />, poster: ORANGES })),
+  { name: "bread by eight", section: <Banner poster={BREAD} />, poster: BREAD },
+])("the $name banner", ({ section, poster }) => {
   it("takes one with the star, and gives it back without losing the keyboard", () => {
-    render(<ShopProvider initialLang="en"><OrderProvider><Section poster={poster} /></OrderProvider></ShopProvider>);
+    render(<ShopProvider initialLang="en"><OrderProvider>{section}</OrderProvider></ShopProvider>);
     screen.getByRole("heading", { level: 2, name: poster.title.en });
 
     fireEvent.click(screen.getByRole("button", { name: new RegExp(poster.take.en) }));

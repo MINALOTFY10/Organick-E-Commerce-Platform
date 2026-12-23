@@ -2,12 +2,11 @@
 .sunrise { --ground: var(--blue); --ray: #2a42d6; --on: #fff; --star-ink: var(--pink); --star-text: var(--deep); --mid: calc(100% - 16vw); --tear: calc(100% - 25vw); position: relative; overflow: clip; padding: 2.5rem var(--edge) max(68vw, 44vw + 8.75rem); background: var(--blue); color: var(--on); }
 .scene { position: absolute; inset: 0; pointer-events: none; }
 .scene:dir(rtl) { transform: scaleX(-1); }
-.outline { position: absolute; }
 
 .pile { position: absolute; inset: calc(var(--tear) - 3vw) 0 0; }
 .pile img { object-fit: cover; object-position: 50% 0%; filter: brightness(1.08) saturate(1.1); }
 /* --wide is the photo's width. The middle of the half orange is at 49.7% and 50.8% of it */
-.sun { --wide: 95vw; position: absolute; width: var(--wide); left: calc(50% - .497 * var(--wide)); top: calc(var(--mid) - .508 * var(--wide)); translate: 0 calc(var(--lift) * -.6vw); filter: drop-shadow(0 0 1.4rem #070b2e99); transition: translate .6s cubic-bezier(.3, 1.6, .5, 1); }
+.sun { --wide: 76vw; position: absolute; width: var(--wide); left: calc(50% - .497 * var(--wide)); top: calc(var(--mid) - .508 * var(--wide)); translate: 0 calc(var(--lift) * -.6vw); filter: drop-shadow(0 0 1.4rem #070b2e99); transition: translate .6s cubic-bezier(.3, 1.6, .5, 1); }
 .sun img { display: block; width: 100%; height: auto; filter: brightness(1.06) saturate(1.1); }
 
 .lift { position: absolute; inset: 0; filter: drop-shadow(0 0 1.1rem #070b2e8c); }
@@ -22,7 +21,7 @@
 @media (min-width: 60rem) {
   .sunrise { --mid: 41vw; --tear: 35.5vw; height: 46vw; padding: 1.2vw var(--edge) 0; }
   .sunrise:lang(ar) { --mid: 43vw; }
-  .sun { --wide: 59vw; }
+  .sun { --wide: 46vw; }
   .sunrise .title, .sunrise .title:lang(ar) { width: auto; font-size: 15.6vw; line-height: 1; white-space: nowrap; }
   .sunrise .title:lang(ar) { padding-block-start: 1.6vw; font-size: 16vw; }
   .sunrise .words { position: absolute; inset-block-start: 21vw; width: 19vw; margin: 0; }

@@ -4012,6 +4012,7 @@ export interface components {
         };
         HomeSettingsDto: {
             makersDesign: components["schemas"]["MakersDesign"];
+            orangesDesign: components["schemas"]["OrangesDesign"];
         };
         LoginCommand: {
             email: string;
@@ -4039,6 +4040,8 @@ export interface components {
             /** Format: date-time */
             lastModifiedAt: null | string;
         };
+        /** @enum {unknown} */
+        OrangesDesign: "Sunrise" | "Heap" | "BigOne";
         OrderDto: {
             /** Format: uuid */
             id: string;
@@ -4343,7 +4346,8 @@ export interface components {
             displayOrder: number | string;
         };
         UpdateHomeSettingsCommand: {
-            makersDesign: components["schemas"]["MakersDesign"];
+            makersDesign?: null | components["schemas"]["MakersDesign"];
+            orangesDesign?: null | components["schemas"]["OrangesDesign"];
         };
         UpdateProductCommand: {
             /** Format: uuid */

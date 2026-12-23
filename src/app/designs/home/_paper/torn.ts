@@ -55,6 +55,19 @@ export const tornBeside = (slope: number, seed: number, rim = 0): string =>
 export const tornFoot = (seed: number): string =>
   `0% 0%, 100% 0%, ${posterTear(2, seed, 1).reverse().map(([along, off]) => `${along.toFixed(1)}% calc(100% - ${(8 + off).toFixed(1)}px)`).join(", ")}`;
 
+const POINTS_OF_A_DISC = 150;
+
+/** A round sheet. `rim` makes it smaller, so the white of a sheet below shows around it. */
+export function tornDisc(seed: number, rim = 0): string {
+  const random = randomFrom(seed);
+  return Array.from({ length: POINTS_OF_A_DISC }, (_, i) => {
+    const turn = (i / POINTS_OF_A_DISC) * 2 * Math.PI;
+    const waves = 0.7 * Math.sin(turn * 2 + 1) + 0.45 * Math.sin(turn * 3 + 4) + 0.25 * Math.sin(turn * 7);
+    const reach = 48.4 - rim + waves + random() * (rim ? 0.35 : 0.8);
+    return `${(50 + Math.cos(turn) * reach).toFixed(2)}% ${(50 + Math.sin(turn) * reach).toFixed(2)}%`;
+  }).join(", ");
+}
+
 /** A small piece of paper, torn on all four sides. */
 export function scrap(seed: number): string {
   const [LONG, SHORT] = [22, 9];

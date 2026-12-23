@@ -3,11 +3,12 @@
 import { useState } from "react";
 import { useShop } from "../_shared/shop-provider";
 import { Banner } from "./_banner/banner";
-import { BREAD, ORANGES } from "./_banner/posters";
-import { Sunrise } from "./_banner/sunrise";
+import { BREAD } from "./_banner/posters";
 import type { MakersDesign } from "./_makers/designs";
 import { Makers } from "./_makers/makers";
 import { DeliveryMap } from "./_map/delivery-map";
+import type { OrangesDesign } from "./_oranges/designs";
+import { Oranges } from "./_oranges/oranges";
 import { Footer } from "./_parts/footer";
 import { OrderBar } from "./_parts/order-bar";
 import { useOrder } from "./_parts/order-provider";
@@ -17,7 +18,7 @@ import { WrapMaker } from "./_wrap/wrap-maker";
 import { WRAPS } from "./_wrap/wraps";
 import s from "./home.module.css";
 
-export function Home({ fontClass, makers }: { fontClass: string; makers: MakersDesign }) {
+export function Home({ fontClass, makers, oranges }: { fontClass: string; makers: MakersDesign; oranges: OrangesDesign }) {
   const { lang, dir } = useShop();
   const { totals } = useOrder();
   const [wrap, setWrap] = useState(WRAPS[0]);
@@ -27,7 +28,7 @@ export function Home({ fontClass, makers }: { fontClass: string; makers: MakersD
       <TopBar />
       <WrapMaker wrap={wrap} onChoose={setWrap} folded={folded} onFold={setFolded} />
       <Makers design={makers} mine={wrap.makers} />
-      <Sunrise poster={ORANGES} />
+      <Oranges design={oranges} />
       <Stall />
       <Banner poster={BREAD} />
       <DeliveryMap />
