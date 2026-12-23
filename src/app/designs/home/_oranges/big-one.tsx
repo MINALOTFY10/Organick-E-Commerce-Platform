@@ -1,17 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import type { Poster } from "../_banner/posters";
+import { FoodEdge, Title } from "../_banner/poster-parts";
+import type { PhotoPoster } from "../_banner/posters";
 import { Take } from "../_banner/take";
 import { Ink } from "../_paper/ink";
 import { tornDisc } from "../_paper/torn";
 import { useOrder } from "../_parts/order-provider";
 import { unsplash } from "../_photos/photos";
-import { FoodEdge, Title } from "./oranges-parts";
 import s from "./big-one.module.css";
 
 /** One whole cut orange on a round sheet of torn paper. Every kilo you take rolls it on a little. */
-export function BigOne({ poster }: { poster: Poster }) {
+export function BigOne({ poster }: { poster: PhotoPoster }) {
   const { quantityOf } = useOrder();
   const { slug, photo, cut, height, food } = poster;
   return (

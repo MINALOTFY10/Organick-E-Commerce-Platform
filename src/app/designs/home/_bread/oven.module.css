@@ -1,0 +1,30 @@
+/* --wide is the photo's width. --top is where the photo starts. The board must begin at the side of the screen. */
+.oven { --ground: var(--blue); --ray: #2a42d6; --on: #fff; --star-ink: var(--pink); --star-text: var(--deep); --wide: 122vw; --pad: 2.5rem; --top: calc(var(--pad) + 47vw); --sun: 75vw calc(var(--top) + 34vw); position: relative; overflow: clip; padding: var(--pad) var(--edge) 2.25rem; background: var(--blue); color: var(--on); }
+.oven:lang(ar) { --pad: calc(1.25rem + 6vw); --top: calc(var(--pad) + 51vw); }
+.scene { position: absolute; inset: 0; pointer-events: none; }
+.scene:dir(ltr) { transform: scaleX(-1); }
+
+.photo { position: absolute; left: 0; top: var(--top); width: var(--wide); translate: calc(var(--out) * -.5vw) 0; transition: translate .6s cubic-bezier(.3, 1.6, .5, 1); }
+.photo img { display: block; width: 100%; max-width: none; height: auto; filter: brightness(1.06) saturate(1.1); }
+.shadow { filter: drop-shadow(.3rem 1.1rem 1rem #070b2eb3); }
+
+/* Paper throws a shadow on what is under it */
+.lift { position: absolute; inset: 0; filter: drop-shadow(0 0 1.1rem #070b2e8c); }
+.sheet { position: absolute; inset: 0; background: #fff; clip-path: polygon(evenodd, var(--sheet-small)); }
+.print { clip-path: polygon(evenodd, var(--ink-small)); background: repeating-conic-gradient(from -4.5deg at var(--sun), var(--ground) 0 9deg, var(--ray) 9deg 18deg); }
+
+.oven .title { position: relative; margin-inline-start: -.02em; color: var(--pink); font-size: 26.5vw; line-height: .86; }
+.oven .title:lang(ar) { font-size: 30vw; line-height: .9; }
+.oven .words { margin-block-start: 81vw; }
+.oven .star { --star-size: max(7.25rem, 26vw); inset-inline-end: 3vw; inset-block-start: calc(var(--top) + 2vw); }
+
+@media (min-width: 60rem) {
+  .oven, .oven:lang(ar) { --wide: 74vw; --top: 1.4vw; --sun: 49vw 26vw; height: 50vw; padding: 2.6vw var(--edge) 0; }
+  .sheet { clip-path: polygon(evenodd, var(--sheet)); }
+  .print { clip-path: polygon(evenodd, var(--ink)); }
+  .oven .title, .oven .title:lang(ar) { width: min-content; font-size: 13.4vw; line-height: .84; }
+  .oven .title:lang(ar) { padding-block-start: 1.4vw; font-size: 13vw; }
+  .oven .words { width: 28vw; margin-block-start: 2.2vw; }
+  .oven .star { --star-size: 11.5vw; inset-inline-end: 8vw; inset-block: 5vw auto; }
+}
+@media (prefers-reduced-motion: reduce) { .photo { transition: none; } }

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
-import { chooseKitchenDesign, chooseMakersDesign, chooseOrangesDesign } from "@/actions/home-actions";
+import { chooseBreadDesign, chooseKitchenDesign, chooseMakersDesign, chooseOrangesDesign } from "@/actions/home-actions";
 import AdminPageHeader from "@/app/admin/_components/admin-page-header";
+import { type BreadDesign, DEFAULT_BREAD_DESIGN } from "@/app/designs/home/_bread/designs";
 import { DEFAULT_KITCHEN_DESIGN, type KitchenDesign } from "@/app/designs/home/_kitchen/designs";
 import type { MakersDesign } from "@/app/designs/home/_makers/designs";
 import { DEFAULT_ORANGES_DESIGN, type OrangesDesign } from "@/app/designs/home/_oranges/designs";
@@ -8,9 +9,12 @@ import { getCurrentHomeSettings } from "@/lib/admin/home-settings";
 import { type DesignCard, DesignPicker } from "./_components/design-picker";
 import bigOne from "./_previews/big-one.jpg";
 import breakOut from "./_previews/break-out.jpg";
+import clock from "./_previews/clock.jpg";
+import hands from "./_previews/hands.jpg";
 import heap from "./_previews/heap.jpg";
 import list from "./_previews/list.jpg";
 import open from "./_previews/open.jpg";
+import oven from "./_previews/oven.jpg";
 import sheets from "./_previews/sheets.jpg";
 import street from "./_previews/street.jpg";
 import sunrise from "./_previews/sunrise.jpg";
@@ -34,13 +38,20 @@ const KITCHEN: DesignCard<KitchenDesign>[] = [
   { design: "Sheets", name: "Ten sheets", what: "One sheet of coloured paper for each product. The food rises over the torn edge.", picture: sheets },
 ];
 
+const BREAD: DesignCard<BreadDesign>[] = [
+  { design: "Clock", name: "Eight o'clock", what: "A round loaf is the clock, and the star stands at eight. The paper is pink, or blue under the list of the kitchen.", picture: clock },
+  { design: "Oven", name: "Out of the oven", what: "The blue paper is torn open like an oven. Two loaves come out on a board.", picture: oven },
+  { design: "Hands", name: "Hand to hand", what: "Two hands hold out a big loaf through a hole in the blue paper.", picture: hands },
+];
+
 async function Sections() {
-  const { makersDesign, orangesDesign, kitchenDesign } = await getCurrentHomeSettings();
+  const { makersDesign, orangesDesign, kitchenDesign, breadDesign } = await getCurrentHomeSettings();
   return (
     <>
       <DesignPicker section="makers" title="Makers section" cards={MAKERS} chosen={makersDesign} choose={chooseMakersDesign} />
       <DesignPicker section="oranges" title="Orange season" cards={ORANGES} chosen={orangesDesign ?? DEFAULT_ORANGES_DESIGN} choose={chooseOrangesDesign} />
       <DesignPicker section="kitchen" title="Kitchen section" cards={KITCHEN} chosen={kitchenDesign ?? DEFAULT_KITCHEN_DESIGN} choose={chooseKitchenDesign} />
+      <DesignPicker section="bread" title="Bread by eight" cards={BREAD} chosen={breadDesign ?? DEFAULT_BREAD_DESIGN} choose={chooseBreadDesign} />
     </>
   );
 }

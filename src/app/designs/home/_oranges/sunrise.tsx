@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import type { Poster } from "../_banner/posters";
+import { FoodEdge, Title } from "../_banner/poster-parts";
+import type { PhotoPoster } from "../_banner/posters";
 import { Take } from "../_banner/take";
 import { Ink } from "../_paper/ink";
 import { tornAcross } from "../_paper/torn";
 import { useOrder } from "../_parts/order-provider";
 import { type FreePhoto, unsplash } from "../_photos/photos";
-import { FoodEdge, Title } from "./oranges-parts";
 import s from "./sunrise.module.css";
 
 /** The row of oranges the sun comes up behind. */
@@ -20,7 +20,7 @@ const SKY = { "--sheet": `0% 0%, ${tornAcross(1.2, -0.6, 41)}, 100% 0%`, "--ink"
 const HIGHEST = 4;
 
 /** The half orange comes up behind its own pile, like the sun. Every kilo you take lifts it a little. */
-export function Sunrise({ poster }: { poster: Poster }) {
+export function Sunrise({ poster }: { poster: PhotoPoster }) {
   const { quantityOf } = useOrder();
   const { slug, photo, cut, height, food } = poster;
   return (

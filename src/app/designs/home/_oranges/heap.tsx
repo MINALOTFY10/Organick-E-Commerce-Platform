@@ -1,12 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import { FoodEdge, Title } from "../_banner/poster-parts";
 import type { Poster } from "../_banner/posters";
 import { Take } from "../_banner/take";
 import { Ink } from "../_paper/ink";
 import { useOrder } from "../_parts/order-provider";
 import { type FreePhoto, unsplash } from "../_photos/photos";
-import { FoodEdge, Title } from "./oranges-parts";
 import s from "./heap.module.css";
 
 const HEAP: FreePhoto = { id: "1611080626919-7cf5a9dbab5b", cut: { x: 0, y: 1860, width: 3024, height: 1512 } };

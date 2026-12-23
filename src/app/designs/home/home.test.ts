@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { AREAS, SHOP } from "./_map/cairo";
 import { lookAt, readableAreas } from "./_map/camera";
 import { totalsOf } from "./_parts/order";
-import { ripped, scrap, tornDown } from "./_paper/torn";
+import { ripped, tornArch, tornBand } from "./_paper/holes";
+import { scrap, tornDown } from "./_paper/torn";
 import { WRAPS } from "./_wrap/wraps";
 
 describe("the order", () => {
@@ -57,6 +58,31 @@ describe("a ripped hole", () => {
   it("has a white rim all around: the ink ends further from the middle than the paper", () => {
     const reach = ([x, y]: number[]) => Math.hypot(x - 50, y - 50);
     hole(sheet).forEach((point, at) => expect(reach(hole(ink)[at])).toBeGreaterThan(reach(point)));
+  });
+});
+
+describe("the holes for the bread", () => {
+  /** How far down from --top each point of the hole is. The first five points are the sheet, and the last two close the hole. */
+  const depths = (polygon: string) => polygon.split(", ").slice(5, -2).map((point) => Number(/\+ (-?[\d.]+)vw/.exec(point)?.[1]));
+
+  it("are the same on the server and in the browser", () => {
+    const arch = { x: 30, y: 4, width: 30, height: 40 };
+    expect(tornArch(arch, 23)).toEqual(tornArch(arch, 23));
+    expect(tornBand(28, 64, 12)).toEqual(tornBand(28, 64, 12));
+  });
+
+  it("have a white rim along the whole band, above it and below it", () => {
+    const { sheet, ink } = tornBand(28, 64, 12), colour = depths(ink);
+    depths(sheet).forEach((white, at, all) => {
+      if (at < all.length / 2) expect(colour[at]).toBeLessThan(white);
+      else expect(colour[at]).toBeGreaterThan(white);
+    });
+  });
+
+  it("have a white rim around the foot and the top of the oven", () => {
+    const { sheet, ink } = tornArch({ x: 30, y: 4, width: 30, height: 40 }, 23);
+    expect(Math.min(...depths(ink))).toBeLessThan(Math.min(...depths(sheet)));
+    expect(Math.max(...depths(ink))).toBeGreaterThan(Math.max(...depths(sheet)));
   });
 });
 

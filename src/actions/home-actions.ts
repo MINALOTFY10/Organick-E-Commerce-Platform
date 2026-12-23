@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { type BreadDesign, isBreadDesign } from "@/app/designs/home/_bread/designs";
 import { isKitchenDesign, type KitchenDesign } from "@/app/designs/home/_kitchen/designs";
 import { isMakersDesign, type MakersDesign } from "@/app/designs/home/_makers/designs";
 import { isOrangesDesign, type OrangesDesign } from "@/app/designs/home/_oranges/designs";
@@ -12,8 +13,10 @@ import type { ActionResult } from "@/types/action-result";
 
 const UNKNOWN_DESIGN: ActionResult = { success: false, message: "This design does not exist." };
 
+type Choice = { makersDesign: MakersDesign } | { orangesDesign: OrangesDesign } | { kitchenDesign: KitchenDesign } | { breadDesign: BreadDesign };
+
 /** Sends only the section that changes. The API leaves the others as they are. */
-async function save(choice: { makersDesign: MakersDesign } | { orangesDesign: OrangesDesign } | { kitchenDesign: KitchenDesign }): Promise<ActionResult> {
+async function save(choice: Choice): Promise<ActionResult> {
   try {
     await authedSend("PUT", "/api/v{version}/home-settings", { body: body("UpdateHomeSettingsCommand", choice) });
     // The home page keeps the choice for a few minutes, so that copy is thrown away.
@@ -35,3 +38,7 @@ export const chooseOrangesDesign = withAdmin(async (_session, orangesDesign: Ora
 /** Changes how the kitchen section of the home page looks, for every visitor. */
 export const chooseKitchenDesign = withAdmin(async (_session, kitchenDesign: KitchenDesign) =>
   isKitchenDesign(kitchenDesign) ? save({ kitchenDesign }) : UNKNOWN_DESIGN);
+
+/** Changes how bread by eight on the home page looks, for every visitor. */
+export const chooseBreadDesign = withAdmin(async (_session, breadDesign: BreadDesign) =>
+  isBreadDesign(breadDesign) ? save({ breadDesign }) : UNKNOWN_DESIGN);

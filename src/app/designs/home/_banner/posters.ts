@@ -1,10 +1,12 @@
-/** The two product banners: what they say, and the photo behind the paper. */
+/** The two product banners: what they say. Orange season is also built around one photo. */
 
 import type { Text } from "../../_shared/lang";
 import type { MakerId } from "../../boards/_shared/makers";
 import type { FreePhoto } from "../_photos/photos";
 
 export interface Poster {
+  /** The id of the title. The admin page links to it. */
+  id: string;
   slug: string;
   maker: MakerId;
   title: Text;
@@ -12,6 +14,9 @@ export interface Poster {
   /** The words on the star, before and after the first one is in the order. */
   take: Text;
   another: Text;
+}
+
+export interface PhotoPoster extends Poster {
   photo: string;
   /** Leave it out to use the whole photo. */
   cut?: FreePhoto["cut"];
@@ -21,8 +26,8 @@ export interface Poster {
   food: string;
 }
 
-export const ORANGES: Poster = {
-  slug: "oranges", maker: "farid",
+export const ORANGES: PhotoPoster = {
+  id: "oranges", slug: "oranges", maker: "farid",
   title: { en: "Orange season", ar: "موسم البرتقال" }, line: { en: "Thin skinned and full of juice. About five in a kilo.", ar: "قشرته رفيعة ومليان عصير. حوالي خمسة في الكيلو." },
   take: { en: "Take a kilo", ar: "خد كيلو" }, another: { en: "Another kilo", ar: "كيلو كمان" },
   photo: "1580052614034-c55d20bfee3b", cut: { x: 1130, y: 2440, width: 2000, height: 2000 }, height: 1250,
@@ -30,9 +35,7 @@ export const ORANGES: Poster = {
 };
 
 export const BREAD: Poster = {
-  slug: "whole-wheat-bread", maker: "hoda",
+  id: "bread", slug: "whole-wheat-bread", maker: "hoda",
   title: { en: "Bread by eight", ar: "العيش الساعة ٨" }, line: { en: "The first loaves leave when we open.", ar: "أول رغيف بيخرج أول ما نفتح." },
   take: { en: "Take a loaf", ar: "خد رغيف" }, another: { en: "Another loaf", ar: "رغيف كمان" },
-  photo: "1574448857443-dc1d7e9c4dad", height: 836.7,
-  food: "M386 429C388 418 398 406 412 396 424 385 440 377 456 371 486 360 512 354 538 349 545 340 556 336 570 342 588 344 600 340 606 336 616 333 626 335 632 338 652 330 676 328 692 334 716 342 738 356 758 375 790 380 824 383 850 390 888 398 922 402 946 409 974 420 992 434 1008 454 1024 474 1036 492 1038 502 1037 509 1030 511 1020 512 1000 517 976 516 950 517 912 518 872 516 838 513 806 511 780 510 752 508 722 508 700 500 672 497 640 492 612 486 586 480 556 475 528 474 502 472 478 469 456 467 440 462 422 455 404 450 392 445 387 440 385 434 386 429Z",
 };

@@ -2,7 +2,8 @@
 
 const STEPS = 70;
 
-function randomFrom(seed: number) {
+/** Random numbers from -0.5 to 0.5, the same ones for the same seed. */
+export function randomFrom(seed: number) {
   let state = seed;
   return () => (state = (state * 16807) % 2147483647) / 2147483647 - 0.5;
 }
@@ -89,40 +90,13 @@ export const scrap = (seed: number): string => tornAround(seed, { long: 22, shor
 /** A big sheet. `rim` makes it smaller, so the white of a sheet below shows around it. */
 export const tornSheet = (seed: number, rim = 0): string => tornAround(seed, { long: 34, short: 34, inset: 5 + rim, rough: 1.7 });
 
-interface Hole { x: number; y: number; width: number; height: number }
-
-/** Where the hole is pulled further open, and how much of its size. */
-const PULLS = [[0.03, 0.1], [0.13, 0.2], [0.24, 0.02], [0.36, 0.17], [0.46, 0.05], [0.61, 0.21], [0.72, 0.03], [0.88, 0.22]];
-const POINTS = 110;
-
-/** A hole ripped in the sheet, for `polygon(evenodd, …)`. Middle and size are percents of the sheet. */
-export function ripped(hole: Hole, seed: number) {
-  const jag = randomFrom(seed);
-  const edge = Array.from({ length: POINTS }, (_, i) => {
-    const at = i / POINTS, turn = at * 2 * Math.PI;
-    // Every pull is a pointed tear: steep near its tip and flat between two of them.
-    const pull = PULLS.reduce((sum, [where, size]) => sum + size * Math.max(0, 1 - Math.min(Math.abs(at - where), 1 - Math.abs(at - where)) * 17) ** 1.3, 0);
-    return { turn, reach: 0.94 + pull + jag() * 0.045, rim: 0.35 + 1.9 * (0.5 + jag()) ** 1.6 + pull * 5 };
+/** A clock hand that points up, in percents of its box: a point at the top, and round behind the pin. */
+export function tornHand(seed: number, rim = 0): string {
+  const random = randomFrom(seed), steps = 26;
+  const side = (sign: number) => Array.from({ length: steps + 1 }, (_, i) => {
+    const along = i / steps, wide = along < 0.12 ? along * 190 : 21 + along * 24, round = Math.min(1, Math.sqrt((1 - along) * 9));
+    const half = Math.max(0, wide * round + random() * 6 - rim);
+    return `${(50 + sign * half).toFixed(1)}% ${(rim * 0.12 + along * (100 - rim * 0.24)).toFixed(1)}%`;
   });
-  const side = (value: number) => Math.sign(value) * Math.abs(value) ** 0.7;
-  /** A point of the edge, moved outwards. The sheet is wider than high, so percents of the height are larger. */
-  const point = (i: number, out: number) => {
-    const { turn, reach } = edge[(i + POINTS) % POINTS], tall = hole.width / hole.height;
-    return `${(hole.x + side(Math.cos(turn)) * (hole.width / 2) * reach + Math.cos(turn) * out).toFixed(2)}% ${(hole.y + side(Math.sin(turn)) * (hole.height / 2) * reach + (Math.sin(turn) * out) / tall).toFixed(2)}%`;
-  };
-  const around = (rim: number) => ["0% 0%", "100% 0%", "100% 100%", "0% 100%", "0% 0%", ...edge.map((_, i) => point(i, edge[i].rim * rim)), point(0, edge[0].rim * rim), "0% 0%"].join(", ");
-  return {
-    sheet: around(0),
-    ink: around(1),
-    /** The paper that was in the hole, folded back over the edge: from one place on the edge to another, `long` percent outwards. */
-    flap(from: number, to: number, long: number): string {
-      const [a, b] = [Math.round(from * POINTS), Math.round(to * POINTS)], steps = b - a;
-      const fold = Array.from({ length: steps + 1 }, (_, i) => point(a + i, -0.2));
-      const torn = Array.from({ length: steps * 2 + 1 }, (_, i) => {
-        const along = i / (steps * 2);
-        return { along, out: long * Math.min(along / 0.62, (1 - along) / 0.38) ** 0.8 * (1 + jag() * 0.22) };
-      });
-      return [...fold, ...torn.reverse().map(({ along, out }) => point(a + Math.round(along * steps), out))].join(", ");
-    },
-  };
+  return [...side(1), ...side(-1).reverse()].join(", ");
 }

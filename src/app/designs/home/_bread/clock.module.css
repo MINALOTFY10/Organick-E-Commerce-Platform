@@ -1,0 +1,39 @@
+/* --x and --y are the middle of the dial. --loaf is the loaf's radius, --ring is where the numbers stand, --reach is where the star stands. */
+.clock { --ground: var(--pink); --on: var(--blue); --big: var(--blue); --hand: var(--blue); --star-ink: var(--blue); --star-text: #fff; --x: 50vw; --pad: 2.5rem; --y: calc(var(--pad) + 98vw); --loaf: 32vw; --ring: 42.5vw; --reach: 34.5vw; --number: 9vw; position: relative; overflow: clip; padding: var(--pad) var(--edge) 2.25rem; background: var(--ground); color: var(--on); }
+.clock[data-paper="blue"] { --ground: var(--blue); --on: #fff; --big: var(--pink); --hand: var(--pink); --star-ink: var(--pink); --star-text: var(--deep); }
+.clock:lang(ar) { --pad: calc(1.25rem + 6vw); --y: calc(var(--pad) + 104vw); --number: 11.5vw; }
+.paper { background: var(--ground); }
+.clock[data-paper="pink"] .paper img { opacity: .6; }
+
+/* A clock goes the same way round in every language */
+.dial { position: absolute; left: var(--x); top: var(--y); direction: ltr; pointer-events: none; }
+.dial b { position: absolute; left: calc(var(--right) * var(--ring)); top: calc(var(--down) * var(--ring)); translate: -50% -50%; color: var(--big); font-family: var(--font-rakkas), serif; font-weight: 400; font-size: var(--number); line-height: 1; }
+/* The middle of the loaf is at 49.3% and 54.1% of the photo, and the loaf is 88.5% of its width */
+.loaf { --wide: calc(var(--loaf) * 2.26); position: absolute; width: var(--wide); left: calc(var(--wide) * -.493); top: calc(var(--wide) * -.812); filter: drop-shadow(.5rem 1.2rem 1.1rem #070b2e80); }
+.loaf img { display: block; width: 100%; max-width: none; height: auto; filter: sepia(.12) saturate(1.2) brightness(1.08); }
+
+/* Warm light on the side that is grey in the photo */
+.warm { position: absolute; inset: 0; mix-blend-mode: soft-light; background: radial-gradient(circle at 72% 72%, #ffa64d, #ffa64d00 62%); }
+
+/* --long is from the pin to the point, --back is the piece behind the pin */
+.hand { --long: calc(var(--loaf) * .86); --wide: calc(var(--loaf) * .19); --back: calc(var(--loaf) * .13); position: absolute; width: var(--wide); height: calc(var(--long) + var(--back)); left: calc(var(--wide) / -2); bottom: calc(var(--back) * -1); transform-origin: 50% var(--long); filter: drop-shadow(.2rem .5rem .35rem #070b2e99); transition: rotate .9s cubic-bezier(.4, 0, .2, 1); }
+.long { --back: calc(var(--loaf) * .06); rotate: calc(var(--rounds) * 360deg); }
+.short { --long: calc(var(--loaf) * .6); --wide: calc(var(--loaf) * .23); rotate: 240deg; }
+.white { position: absolute; inset: 0; background: #fff; }
+.colour { background: var(--hand); }
+.pin { position: absolute; width: calc(var(--loaf) * .11); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--ground); box-shadow: 0 .1rem .3rem #070b2e99; }
+
+.clock .title { position: relative; margin-inline-start: -.02em; color: var(--big); font-size: 26.5vw; line-height: .86; }
+.clock .title:lang(ar) { font-size: 30vw; line-height: .9; }
+.clock .words { margin-block-start: 99vw; }
+.clock .star { --star-size: max(6.6rem, 27vw); left: calc(var(--x) + var(--right) * var(--reach) - var(--star-size) / 2); top: calc(var(--y) + var(--down) * var(--reach) - var(--star-size) / 2); }
+
+@media (min-width: 60rem) {
+  .clock, .clock:lang(ar) { --x: 71.5vw; --y: 25vw; --loaf: 17.2vw; --ring: 21.6vw; --reach: 21.4vw; --number: 5vw; height: 50vw; padding: 2.4vw var(--edge) 0; }
+  .clock:lang(ar) { --x: 28.5vw; --number: 6.2vw; }
+  .clock .title, .clock .title:lang(ar) { width: min-content; font-size: 14.4vw; line-height: .83; }
+  .clock .title:lang(ar) { padding-block-start: 2.2vw; font-size: 13.4vw; }
+  .clock .words { width: 38vw; margin-block-start: 1.9vw; }
+  .clock .star { --star-size: 11.5vw; }
+}
+@media (prefers-reduced-motion: reduce) { .hand { transition: none; } }

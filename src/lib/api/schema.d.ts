@@ -3884,6 +3884,8 @@ export interface components {
         };
         /** @enum {unknown} */
         BlogStatus: "Draft" | "Published";
+        /** @enum {unknown} */
+        BreadDesign: "Clock" | "Oven" | "Hands";
         CartDto: {
             items: components["schemas"]["CartItemDto"][];
             /** Format: int32 */
@@ -4014,6 +4016,7 @@ export interface components {
             makersDesign: components["schemas"]["MakersDesign"];
             orangesDesign: components["schemas"]["OrangesDesign"];
             kitchenDesign: components["schemas"]["KitchenDesign"];
+            breadDesign: components["schemas"]["BreadDesign"];
         };
         /** @enum {unknown} */
         KitchenDesign: "Words" | "List" | "Sheets";
@@ -4352,6 +4355,7 @@ export interface components {
             makersDesign?: null | components["schemas"]["MakersDesign"];
             orangesDesign?: null | components["schemas"]["OrangesDesign"];
             kitchenDesign?: null | components["schemas"]["KitchenDesign"];
+            breadDesign?: null | components["schemas"]["BreadDesign"];
         };
         UpdateProductCommand: {
             /** Format: uuid */
