@@ -6,7 +6,7 @@ import { Ink } from "../_paper/ink";
 import { tornAcross } from "../_paper/torn";
 import { useOrder } from "../_parts/order-provider";
 import { unsplash } from "../_photos/photos";
-import type { Poster } from "./posters";
+import { PILE, type Poster } from "./posters";
 import { Take } from "./take";
 import s from "./sunrise.module.css";
 
@@ -20,20 +20,19 @@ const HIGHEST = 4;
 export function Sunrise({ poster }: { poster: Poster }) {
   const { t } = useShop();
   const { quantityOf } = useOrder();
-  const { slug, photo, height, food, title } = poster;
-  const picture = { loader: unsplash({}), src: photo, alt: "", width: 1250, height, draggable: false };
+  const { slug, photo, cut, height, food, title } = poster;
   return (
     <section className={s.sunrise} style={{ ...SKY, "--lift": Math.min(quantityOf(slug), HIGHEST) } as React.CSSProperties}>
       <div className={s.scene} aria-hidden>
         <svg width="0" height="0" className={s.outline}>
           <clipPath id={`food-${slug}`} clipPathUnits="objectBoundingBox"><path transform={`scale(.0008 ${1 / height})`} d={food} /></clipPath>
         </svg>
-        <div className={s.pile}><Image {...picture} alt="" sizes="(min-width: 60rem) 102vw, 160vw" /></div>
+        <div className={s.pile}><Image loader={unsplash(PILE)} src={PILE.id} alt="" fill sizes="(min-width: 60rem) 100vw, 170vw" draggable={false} /></div>
         <div className={s.lift}><div className={s.sheet}><Ink className={s.sky} /></div></div>
       </div>
       <h2 className={s.title}>{t(title)}</h2>
       <div className={s.scene} aria-hidden>
-        <div className={s.sun}><Image {...picture} alt="" sizes="(min-width: 60rem) 142vw, 224vw" style={{ clipPath: `url(#food-${slug})` }} /></div>
+        <div className={s.sun}><Image loader={unsplash({ cut })} src={photo} alt="" width={1250} height={height} sizes="(min-width: 60rem) 60vw, 95vw" draggable={false} style={{ clipPath: `url(#food-${slug})` }} /></div>
       </div>
       <Take poster={poster} words={s.words} star={s.star} />
     </section>
