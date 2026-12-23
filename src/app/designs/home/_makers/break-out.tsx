@@ -8,7 +8,7 @@ import s from "./break-out.module.css";
 /** Five tall posters. The food breaks out of its photo and lies on the paper. */
 export const BreakOut = ({ mine }: MakersProps) => (
   <section className={s.section}>
-    <TitleSheet paper="white" />
+    <TitleSheet />
     <ul tabIndex={0} aria-labelledby={TITLE_ID}>
       {STORIES.map((story, at) => (
         <li key={story.maker} {...tone(story.tone)}>

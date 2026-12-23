@@ -23,11 +23,11 @@ export function Title({ className }: { className?: string }) {
   return <h2 id={TITLE_ID} className={className}>{t(SAY.title)}</h2>;
 }
 
-/** The title on its own sheet of paper, torn along the bottom and lying over the makers. */
-export const TitleSheet = ({ paper }: { paper: "white" | "pink" }) => (
-  <div className={s.title} data-paper={paper}>
+/** The title on its own sheet of pink paper, torn along the bottom and lying over the makers. */
+export const TitleSheet = () => (
+  <div className={s.title}>
     <div className={s.shadow}><div className={s.sheet} style={{ clipPath: `polygon(${tornStrip(0.7, 57)})` }} /></div>
-    {paper === "pink" && <div className={s.sheet} style={{ clipPath: `polygon(${tornStrip(0.7, 57, 0.35)})` }}><Ink className={s.ink} /></div>}
+    <div className={s.sheet} style={{ clipPath: `polygon(${tornStrip(0.7, 57, 0.35)})` }}><Ink className={s.ink} /></div>
     <Title />
   </div>
 );

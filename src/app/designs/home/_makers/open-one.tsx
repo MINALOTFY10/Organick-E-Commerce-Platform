@@ -26,7 +26,7 @@ export function OpenOne({ mine }: MakersProps) {
 
   return (
     <section className={s.section}>
-      <TitleSheet paper="pink" />
+      <TitleSheet />
       <ul>
         {STORIES.map((story, at) => {
           const isOpen = story.maker === open, id = `maker-${story.maker}`, seed = 91 + at * 37;
