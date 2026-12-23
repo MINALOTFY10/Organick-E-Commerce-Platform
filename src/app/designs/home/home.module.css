@@ -18,5 +18,7 @@
 .root[data-order] { --bar: 3.75rem; }
 .root h1, .root h2, .root h3 { font-family: var(--font-rakkas), serif; font-weight: 400; text-wrap: balance; }
 .root button { cursor: pointer; }
+/* What a link or the keyboard goes to stays clear of the top bar and the order bar */
+.root :is(h2, a, button) { scroll-margin-block: 5.5rem; }
 .root :focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
 @media (min-width: 60rem) { .root { --edge: 3.5rem; } }

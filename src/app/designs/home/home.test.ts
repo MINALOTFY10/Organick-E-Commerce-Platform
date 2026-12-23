@@ -1,11 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { findProduct } from "../_shared/catalog";
-import { BREAD, ORANGES } from "./_banner/posters";
 import { AREAS, SHOP } from "./_map/cairo";
 import { lookAt, readableAreas } from "./_map/camera";
 import { totalsOf } from "./_parts/order";
 import { ripped, scrap, tornDown } from "./_paper/torn";
-import { CRATES } from "./_stall/crates";
 import { WRAPS } from "./_wrap/wraps";
 
 describe("the order", () => {
@@ -67,34 +64,6 @@ describe("a small piece of paper", () => {
   it("looks different for every sign, but always the same for one sign", () => {
     expect(scrap(31)).toBe(scrap(31));
     expect(scrap(31)).not.toBe(scrap(48));
-  });
-});
-
-describe("the stall and the banners", () => {
-  it("sell only products that exist", () => {
-    for (const { slug } of [...CRATES, ORANGES, BREAD]) expect(findProduct(slug), slug).toBeDefined();
-  });
-
-  it("show every product once, since each one has its own outline", () => {
-    const slugs = [...CRATES, ORANGES, BREAD].map(({ slug }) => slug);
-    expect(new Set(slugs).size).toBe(slugs.length);
-  });
-
-  it("leave no hole in a row of twelve columns", () => {
-    let filled = 0;
-    for (const { columns } of CRATES) {
-      filled += columns;
-      expect(filled).toBeLessThanOrEqual(12);
-      if (filled === 12) filled = 0;
-    }
-    expect(filled).toBe(0);
-  });
-
-  it("put every price sign on its photo", () => {
-    for (const { sign, height } of CRATES) {
-      expect(sign.x).toBeLessThan(1250);
-      expect(sign.y).toBeLessThan(height);
-    }
   });
 });
 

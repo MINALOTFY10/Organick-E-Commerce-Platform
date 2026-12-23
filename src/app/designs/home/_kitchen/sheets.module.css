@@ -1,0 +1,44 @@
+/* The deep blue shows between the torn sheets */
+.sheets { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-block-start: -3vw; background: linear-gradient(transparent 6vw, var(--deep) 6vw); overflow-x: clip; }
+.sheets ul { display: contents; }
+.sheets [data-tone] { --button: var(--pink); --on-button: var(--deep); --name: var(--pink); --ground: var(--blue); --text: #fff; --fold: 1; position: relative; height: max(88vw, 20rem); margin: -5px; color: var(--text); }
+.sheets [data-tone="deep"] { --ground: var(--deep); }
+.sheets [data-tone="pink"], .sheets [data-tone="tint"] { --button: var(--blue); --on-button: #fff; --ground: var(--pink); --name: var(--blue); --text: var(--deep); --fold: .6; }
+.sheets [data-tone="tint"] { --ground: var(--tint); }
+.lift, .white, .inside, .scene, .paper, .frame { position: absolute; inset: 0; }
+.lift { filter: drop-shadow(0 0 .7rem #070b2e80); }
+.white { background: #fff; }
+.inside, .frame { container-type: size; }
+.scene { pointer-events: none; }
+.scene:dir(rtl) { transform: scaleX(-1); }
+.ink { background: var(--ground); }
+.ink img { opacity: var(--fold); }
+/* The photo only has to cover the sheet below the tear, so a whole jar fits under the words */
+.sheets .frame > div { --w: max(var(--wide) * 1cqw, (1 - var(--at-y)) * 100cqh * var(--ratio) / (1 - var(--y))); left: calc(var(--at-x) * 100cqw - var(--x) * var(--w)); top: calc(var(--at-y) * 100cqh - var(--y) * var(--h)); }
+
+.words { position: absolute; inset-inline: 1.1rem .4rem; inset-block-start: 1.25rem; }
+.words h3 { color: var(--name); font-size: 7.6vw; line-height: .9; }
+.words h3:lang(ar) { padding-block: .15em .1em; font-size: 8vw; line-height: 1.1; }
+.words h3 span { display: block; white-space: nowrap; }
+.words p { margin-block: .35rem .5rem; font-size: clamp(.8125rem, 3.9vw, .9375rem); line-height: 1.25; }
+.words p b { margin-inline-end: .3rem; font-weight: 800; font-size: 1.15em; }
+.words > :last-child { width: max-content; }
+
+.sheets .title, .sheets [data-beside], .sheets li:last-child { grid-column: span 2; }
+.sheets .title { height: 46vw; }
+.sheets [data-beside], .sheets li:last-child { height: 66vw; }
+.title h2 { position: absolute; inset-inline: var(--edge); inset-block: 0; display: grid; align-content: center; color: var(--blue); font-size: 15vw; line-height: .9; }
+.title h2:lang(ar) { font-size: 18vw; line-height: 1.1; }
+
+@media (max-width: 59.99rem) { .sheets li:last-child .frame > div { --w: max(105cqw, (1 - var(--at-y)) * 100cqh * var(--ratio) / (1 - var(--y))); } }
+@media (min-width: 60rem) {
+  .sheets { grid-template-columns: repeat(12, 1fr); }
+  .sheets [data-tone], .sheets .title, .sheets [data-beside], .sheets li:last-child { grid-column: span 3; height: 37vw; }
+  .sheets .title { grid-column: span 4; }
+  .sheets [data-beside] { grid-column: span 5; }
+  .title h2, .title h2:lang(ar) { inset-inline: 3.4vw auto; width: 27vw; font-size: 8vw; }
+  .words { inset-inline: 2.1vw 1vw; inset-block-start: 2.2vw; }
+  .words h3, .words h3:lang(ar) { font-size: 4.2vw; }
+  .words h3:lang(ar) { line-height: .98; }
+  .words p { margin-block: .5vw .8vw; font-size: max(.9375rem, 1.1vw); }
+}

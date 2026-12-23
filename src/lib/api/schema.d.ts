@@ -4013,7 +4013,10 @@ export interface components {
         HomeSettingsDto: {
             makersDesign: components["schemas"]["MakersDesign"];
             orangesDesign: components["schemas"]["OrangesDesign"];
+            kitchenDesign: components["schemas"]["KitchenDesign"];
         };
+        /** @enum {unknown} */
+        KitchenDesign: "Words" | "List" | "Sheets";
         LoginCommand: {
             email: string;
             password: string;
@@ -4348,6 +4351,7 @@ export interface components {
         UpdateHomeSettingsCommand: {
             makersDesign?: null | components["schemas"]["MakersDesign"];
             orangesDesign?: null | components["schemas"]["OrangesDesign"];
+            kitchenDesign?: null | components["schemas"]["KitchenDesign"];
         };
         UpdateProductCommand: {
             /** Format: uuid */

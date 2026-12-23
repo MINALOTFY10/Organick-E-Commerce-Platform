@@ -1,6 +1,7 @@
 import { Suspense } from "react";
-import { chooseMakersDesign, chooseOrangesDesign } from "@/actions/home-actions";
+import { chooseKitchenDesign, chooseMakersDesign, chooseOrangesDesign } from "@/actions/home-actions";
 import AdminPageHeader from "@/app/admin/_components/admin-page-header";
+import { DEFAULT_KITCHEN_DESIGN, type KitchenDesign } from "@/app/designs/home/_kitchen/designs";
 import type { MakersDesign } from "@/app/designs/home/_makers/designs";
 import { DEFAULT_ORANGES_DESIGN, type OrangesDesign } from "@/app/designs/home/_oranges/designs";
 import { getCurrentHomeSettings } from "@/lib/admin/home-settings";
@@ -8,9 +9,12 @@ import { type DesignCard, DesignPicker } from "./_components/design-picker";
 import bigOne from "./_previews/big-one.jpg";
 import breakOut from "./_previews/break-out.jpg";
 import heap from "./_previews/heap.jpg";
+import list from "./_previews/list.jpg";
 import open from "./_previews/open.jpg";
+import sheets from "./_previews/sheets.jpg";
 import street from "./_previews/street.jpg";
 import sunrise from "./_previews/sunrise.jpg";
+import words from "./_previews/words.jpg";
 
 const MAKERS: DesignCard<MakersDesign>[] = [
   { design: "Open", name: "One opens wide", what: "One big maker, the others are strips. Visitors press a strip to open it.", picture: open },
@@ -24,12 +28,19 @@ const ORANGES: DesignCard<OrangesDesign>[] = [
   { design: "BigOne", name: "The big one", what: "One whole cut orange on a round pink paper, on dark blue.", picture: bigOne },
 ];
 
+const KITCHEN: DesignCard<KitchenDesign>[] = [
+  { design: "Words", name: "Words in the food", what: "Full crates side by side. The name stands in the food, and a star holds the price.", picture: words },
+  { design: "List", name: "The list", what: "Ten big names on pink paper. One big photo follows the name you touch.", picture: list },
+  { design: "Sheets", name: "Ten sheets", what: "One sheet of coloured paper for each product. The food rises over the torn edge.", picture: sheets },
+];
+
 async function Sections() {
-  const { makersDesign, orangesDesign } = await getCurrentHomeSettings();
+  const { makersDesign, orangesDesign, kitchenDesign } = await getCurrentHomeSettings();
   return (
     <>
       <DesignPicker section="makers" title="Makers section" cards={MAKERS} chosen={makersDesign} choose={chooseMakersDesign} />
       <DesignPicker section="oranges" title="Orange season" cards={ORANGES} chosen={orangesDesign ?? DEFAULT_ORANGES_DESIGN} choose={chooseOrangesDesign} />
+      <DesignPicker section="kitchen" title="Kitchen section" cards={KITCHEN} chosen={kitchenDesign ?? DEFAULT_KITCHEN_DESIGN} choose={chooseKitchenDesign} />
     </>
   );
 }

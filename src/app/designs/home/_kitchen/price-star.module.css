@@ -1,0 +1,12 @@
+/* The place around it chooses --star-size. For a narrow place: --direction, and the --less-* margins that push the minus into the star */
+.price { display: flex; flex-direction: var(--direction, row); align-items: center; }
+.star { display: grid; place-content: center; justify-items: center; width: var(--star-size); aspect-ratio: 1; clip-path: var(--star); background: #fff; color: var(--blue); font-weight: 800; font-size: calc(var(--star-size) * .175); line-height: 1.1; rotate: 8deg; transition: rotate .3s, background .2s; }
+.star svg { width: calc(var(--star-size) * .3); height: auto; stroke-width: 2.6; }
+.star b { font-family: var(--font-rakkas), serif; font-weight: 400; font-size: calc(var(--star-size) * .38); line-height: .85; }
+.star:hover { rotate: -4deg; }
+.star[data-taken] { background: var(--pink); color: var(--deep); }
+/* The star cuts off an outline, so the focus shows in its colour */
+.star.star:focus-visible { background: var(--deep); color: #fff; }
+.less { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-inline-end: var(--less-side, -.4rem); margin-block: var(--less-block, 0); border-radius: 50%; background: #fff; color: var(--blue); }
+.less:hover { background: var(--tint); }
+@media (prefers-reduced-motion: reduce) { .star { transition: none; } }

@@ -68,19 +68,26 @@ export function tornDisc(seed: number, rim = 0): string {
   }).join(", ");
 }
 
-/** A small piece of paper, torn on all four sides. */
-export function scrap(seed: number): string {
-  const [LONG, SHORT] = [22, 9];
-  const inset = (at: number, steps: number) => roughness(seed + at, 1.5, steps).map((rough) => (3 + rough).toFixed(1));
-  /** Places along a side. They stay 3px away from the corners, where the next side begins. */
-  const place = (i: number, steps: number) => `clamp(3px, ${((100 * i) / steps).toFixed(1)}%, 100% - 3px)`;
+interface Sheet { long: number; short: number; inset: number; rough: number }
+
+/** A sheet that is torn on all four sides, `inset` pixels inside its box. `long` and `short` are how many points its sides have. */
+function tornAround(seed: number, { long, short, inset, rough }: Sheet): string {
+  const side = (at: number, steps: number) => roughness(seed * 7919 + at, rough, steps).map((off) => (inset + off).toFixed(1));
+  /** Places along a side. They stay away from the corners, where the next side begins. */
+  const place = (i: number, steps: number) => `clamp(${inset}px, ${((100 * i) / steps).toFixed(1)}%, 100% - ${inset}px)`;
   return [
-    ...inset(1, LONG).map((off, i) => `${place(i, LONG)} ${off}px`),
-    ...inset(2, SHORT).map((off, i) => `calc(100% - ${off}px) ${place(i, SHORT)}`),
-    ...inset(3, LONG).map((off, i) => `${place(LONG - i, LONG)} calc(100% - ${off}px)`),
-    ...inset(4, SHORT).map((off, i) => `${off}px ${place(SHORT - i, SHORT)}`),
+    ...side(1, long).map((off, i) => `${place(i, long)} ${off}px`),
+    ...side(2, short).map((off, i) => `calc(100% - ${off}px) ${place(i, short)}`),
+    ...side(3, long).map((off, i) => `${place(long - i, long)} calc(100% - ${off}px)`),
+    ...side(4, short).map((off, i) => `${off}px ${place(short - i, short)}`),
   ].join(", ");
 }
+
+/** A small piece of paper. */
+export const scrap = (seed: number): string => tornAround(seed, { long: 22, short: 9, inset: 3, rough: 1.5 });
+
+/** A big sheet. `rim` makes it smaller, so the white of a sheet below shows around it. */
+export const tornSheet = (seed: number, rim = 0): string => tornAround(seed, { long: 34, short: 34, inset: 5 + rim, rough: 1.7 });
 
 interface Hole { x: number; y: number; width: number; height: number }
 

@@ -16,19 +16,19 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-const DEFAULTS = { makers: "Open", oranges: "Sunrise" };
+const DEFAULTS = { makers: "Open", oranges: "Sunrise", kitchen: "Words" };
 
 it("gives the designs the admin chose", async () => {
-  fetchMock.mockResolvedValue(Response.json({ makersDesign: "Street", orangesDesign: "Heap" }));
-  await expect(getHomeDesigns()).resolves.toEqual({ makers: "Street", oranges: "Heap" });
+  fetchMock.mockResolvedValue(Response.json({ makersDesign: "Street", orangesDesign: "Heap", kitchenDesign: "List" }));
+  await expect(getHomeDesigns()).resolves.toEqual({ makers: "Street", oranges: "Heap", kitchen: "List" });
 });
 
 it("gives the default for a design the API does not know yet, or that we do not have", async () => {
   fetchMock.mockResolvedValue(Response.json({ makersDesign: "Street" }));
-  await expect(getHomeDesigns()).resolves.toEqual({ makers: "Street", oranges: "Sunrise" });
+  await expect(getHomeDesigns()).resolves.toEqual({ makers: "Street", oranges: "Sunrise", kitchen: "Words" });
 
-  fetchMock.mockResolvedValue(Response.json({ makersDesign: "Carousel", orangesDesign: "BigOne" }));
-  await expect(getHomeDesigns()).resolves.toEqual({ makers: "Open", oranges: "BigOne" });
+  fetchMock.mockResolvedValue(Response.json({ makersDesign: "Carousel", orangesDesign: "BigOne", kitchenDesign: "Fridge" }));
+  await expect(getHomeDesigns()).resolves.toEqual({ makers: "Open", oranges: "BigOne", kitchen: "Words" });
 });
 
 it("gives the default designs when the API is broken", async () => {

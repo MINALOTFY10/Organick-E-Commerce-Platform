@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Rakkas, Tajawal } from "next/font/google";
 import { getHomeDesigns } from "@/lib/api/home-settings";
+import { isKitchenDesign } from "./_kitchen/designs";
 import { isMakersDesign } from "./_makers/designs";
 import { isOrangesDesign } from "./_oranges/designs";
 import { OrderProvider } from "./_parts/order-provider";
@@ -13,10 +14,11 @@ export const metadata: Metadata = { title: "Organick, breakfast wrapped your way
 
 type Param = string | string[] | undefined;
 
-/** `?makers=Street` or `?oranges=Heap` shows a design without choosing it. The admin page links to it. */
-export default async function Page({ searchParams }: { searchParams: Promise<{ makers?: Param; oranges?: Param }> }) {
+/** `?makers=Street`, `?oranges=Heap` or `?kitchen=List` shows a design without choosing it. The admin page links to it. */
+export default async function Page({ searchParams }: { searchParams: Promise<{ makers?: Param; oranges?: Param; kitchen?: Param }> }) {
   const [preview, chosen] = await Promise.all([searchParams, getHomeDesigns()]);
   const makers = isMakersDesign(preview.makers) ? preview.makers : chosen.makers;
   const oranges = isOrangesDesign(preview.oranges) ? preview.oranges : chosen.oranges;
-  return <OrderProvider><Home makers={makers} oranges={oranges} fontClass={`${rakkas.variable} ${tajawal.variable}`} /></OrderProvider>;
+  const kitchen = isKitchenDesign(preview.kitchen) ? preview.kitchen : chosen.kitchen;
+  return <OrderProvider><Home makers={makers} oranges={oranges} kitchen={kitchen} fontClass={`${rakkas.variable} ${tajawal.variable}`} /></OrderProvider>;
 }

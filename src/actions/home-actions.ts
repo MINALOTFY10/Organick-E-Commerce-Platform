@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { isKitchenDesign, type KitchenDesign } from "@/app/designs/home/_kitchen/designs";
 import { isMakersDesign, type MakersDesign } from "@/app/designs/home/_makers/designs";
 import { isOrangesDesign, type OrangesDesign } from "@/app/designs/home/_oranges/designs";
 import { withAdmin } from "@/lib/action-auth";
@@ -12,7 +13,7 @@ import type { ActionResult } from "@/types/action-result";
 const UNKNOWN_DESIGN: ActionResult = { success: false, message: "This design does not exist." };
 
 /** Sends only the section that changes. The API leaves the others as they are. */
-async function save(choice: { makersDesign: MakersDesign } | { orangesDesign: OrangesDesign }): Promise<ActionResult> {
+async function save(choice: { makersDesign: MakersDesign } | { orangesDesign: OrangesDesign } | { kitchenDesign: KitchenDesign }): Promise<ActionResult> {
   try {
     await authedSend("PUT", "/api/v{version}/home-settings", { body: body("UpdateHomeSettingsCommand", choice) });
     // The home page keeps the choice for a few minutes, so that copy is thrown away.
@@ -30,3 +31,7 @@ export const chooseMakersDesign = withAdmin(async (_session, makersDesign: Maker
 /** Changes how orange season on the home page looks, for every visitor. */
 export const chooseOrangesDesign = withAdmin(async (_session, orangesDesign: OrangesDesign) =>
   isOrangesDesign(orangesDesign) ? save({ orangesDesign }) : UNKNOWN_DESIGN);
+
+/** Changes how the kitchen section of the home page looks, for every visitor. */
+export const chooseKitchenDesign = withAdmin(async (_session, kitchenDesign: KitchenDesign) =>
+  isKitchenDesign(kitchenDesign) ? save({ kitchenDesign }) : UNKNOWN_DESIGN);
