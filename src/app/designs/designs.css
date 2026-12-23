@@ -1,0 +1,11 @@
+/* The site's own header, footer and cart drawer are hidden while a design is on screen.
+   Nothing in the current pages has to change for this. */
+body:has([data-design]) > *:not(main) {
+  display: none;
+}
+
+/* Phone numbers read left to right, but the box still lines up with the others in Arabic. */
+[data-design][dir="rtl"] input[type="tel"] {
+  direction: ltr;
+  text-align: right;
+}

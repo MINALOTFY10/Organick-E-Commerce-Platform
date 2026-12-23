@@ -1,0 +1,11 @@
+.bar { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 6; display: flex; align-items: center; gap: .75rem; min-height: 3.75rem; padding: .5rem var(--edge); background: var(--deep); color: #fff; animation: rise .35s cubic-bezier(.2, 1.2, .4, 1); }
+.count { display: grid; place-items: center; min-width: 2.25rem; height: 2.25rem; padding-inline: .5rem; border-radius: 2rem; background: var(--pink); color: var(--deep); font-weight: 800; }
+.bar p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .625rem; }
+.bar strong { font-weight: 800; font-size: 1.25rem; }
+@keyframes rise { from { translate: 0 100%; } }
+@media (min-width: 60rem) {
+  /* On a wide screen it sits in the top bar, so it never covers a button */
+  .bar { inset-inline: 15rem auto; inset-block: .625rem auto; min-height: 3.25rem; padding-inline: .5rem 1.5rem; border-radius: 3rem; animation-name: fall; }
+}
+@keyframes fall { from { translate: 0 -150%; } }
+@media (prefers-reduced-motion: reduce) { .bar { animation: none; } }

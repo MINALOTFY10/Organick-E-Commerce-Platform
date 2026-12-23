@@ -1,0 +1,10 @@
+.footer { --top: 2vw; position: relative; z-index: 2; display: grid; gap: .25rem; margin-block-start: -4vw; padding: calc(4vw + 2rem) var(--edge) 6.5rem; color: #fff; font-weight: 700; overflow-x: clip; }
+.lift { position: absolute; inset: 0; filter: drop-shadow(0 0 1.1rem #070b2e8c); }
+.sheet { position: absolute; inset: 0; background: #fff; clip-path: polygon(var(--sheet)); }
+.print { background: var(--blue); clip-path: polygon(var(--ink)); }
+.footer p { position: relative; }
+.footer .name { font-family: var(--font-rakkas), serif; font-weight: 400; font-size: 21.5vw; line-height: 1; color: var(--pink); text-align: center; }
+:lang(ar) > .footer .name { line-height: 1.35; }
+.demo { font-weight: 500; margin-block-start: .75rem; }
+@media (min-width: 60rem) { .footer { grid-template-columns: auto auto 1fr; gap: 1rem 3rem; padding: calc(4vw + 1.5rem) 3.5rem 3rem; } .footer .name { grid-column: 1 / -1; font-size: 23vw; line-height: 1.12; } .demo { margin: 0; } }
+.demo a { text-decoration: underline; text-underline-offset: .2em; }

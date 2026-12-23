@@ -1,0 +1,25 @@
+.root { background: #fff; color: #1f2328; font-family: system-ui, sans-serif; line-height: 1.55; overflow-x: clip; }
+.head, .part { max-width: 72rem; margin-inline: auto; padding: 1.5rem 1.25rem; }
+.head h1 { font-size: clamp(1.75rem, 5vw, 2.75rem); font-weight: 700; line-height: 1.2; margin-block: .5rem; }
+.head p, .part > p { max-width: 65ch; font-size: 1.0625rem; }
+.part > h2 { font-size: 1.375rem; font-weight: 700; margin-block: 2rem .5rem; }
+.part > h2:first-child { margin-block-start: 0; }
+.root > .head a, .references a, .note a { text-decoration: underline; text-underline-offset: .2em; }
+.head a { display: inline-block; padding-block: .5rem; }
+
+.desktop, .phone { container-type: inline-size; }
+.phones { display: flex; flex-wrap: wrap; justify-content: center; align-items: start; gap: 2.5rem; margin-block-start: 1.5rem; }
+.phone { width: min(24.375rem, 100%); outline: 1px solid #c9ced4; }
+@media (max-width: 40rem) { .phones { margin-inline: -1.25rem; } .phone { width: 100%; } }
+
+.palette, .fonts, .references { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1.5rem; }
+.palette li, .fonts li { display: grid; align-content: start; }
+.palette span { height: 6rem; outline: 1px solid #00000018; outline-offset: -1px; margin-block-end: .5rem; }
+.palette code { font-family: inherit; }
+.fonts { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
+.fonts span { font-size: 2.75rem; line-height: 1.6; text-align: end; }
+.references { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.references img { width: 100%; height: 18rem; object-fit: contain; object-position: left; margin-block-end: .5rem; }
+.checks { display: grid; gap: .25rem; max-width: 65ch; }
+.checks dt { font-weight: 700; margin-block-start: .75rem; }
+.part > .note { margin-block-start: 2rem; font-size: .9375rem; }

@@ -1,0 +1,38 @@
+/* --window is how much of the photo a phone shows. */
+.banner { --star-size: 8rem; --window: 78vw; position: relative; overflow: clip; color: var(--on); }
+.banner[data-paper="strip"] { --ground: var(--pink); --ray: #ffb5c4; --on: var(--blue); --star-ink: var(--blue); padding-block-end: var(--window); background: var(--pink); }
+.banner[data-paper="ripped"] { --ground: var(--blue); --ray: #2a42d6; --on: #fff; --star-ink: var(--pink); --star-text: var(--deep); padding-block-start: 96vw; background: var(--blue); }
+
+.words { position: relative; padding: 2.75rem var(--edge) 2.25rem; }
+.banner[data-paper="ripped"] .words { padding-block-start: 0; }
+.words h2 { font-size: 21vw; line-height: .9; }
+:lang(ar) .words h2 { font-size: 22vw; line-height: 1.1; }
+.words > p { max-width: 26ch; text-wrap: balance; margin-block-start: 1rem; font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
+.note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; min-height: 3rem; font-weight: 700; }
+.note p:empty { display: none; }
+.note small { font-size: 1rem; font-weight: 500; }
+.note button { min-height: 2.75rem; padding-inline: 1.25rem; border-radius: 2rem; background: var(--on); color: var(--ground); font-weight: 800; }
+.note button:hover { background: var(--deep); color: #fff; }
+
+.star { position: absolute; z-index: 1; inset-inline-end: 1rem; inset-block-end: 1.25rem; display: grid; place-content: center; justify-items: center; width: var(--star-size); aspect-ratio: 1; clip-path: var(--star); background: #fff; color: var(--blue); text-align: center; rotate: 8deg; transition: rotate .3s, background .2s, color .2s; }
+.star b { max-width: 4.2em; text-wrap: balance; font-family: var(--font-rakkas), serif; font-weight: 400; font-size: calc(var(--star-size) * .19); line-height: 1; }
+:lang(ar) .star b { font-size: calc(var(--star-size) * .24); line-height: 1.1; }
+.star span { font-weight: 800; font-size: max(.9375rem, calc(var(--star-size) * .1)); }
+.star:hover { rotate: -4deg; }
+.star[data-taken] { background: var(--star-ink); color: var(--star-text, #fff); }
+/* The star shape would cut an outline off, so focus changes the colour */
+.banner .star:focus-visible { background: var(--deep); color: #fff; }
+.banner[data-paper="ripped"] .star { inset-block: calc(74vw - var(--star-size) / 2) auto; }
+
+@media (min-width: 60rem) {
+  .banner, .banner[data-paper] { --tall: clamp(28rem, 43vw, 56rem); --star-size: 11.5vw; height: var(--tall); padding: 0; }
+  .words, .banner[data-paper="ripped"] .words { display: grid; align-content: center; height: 100%; padding: 0 var(--edge); }
+  .banner[data-paper="strip"] .words { padding-block-start: 3.5%; }
+  .words h2 { max-width: 38vw; font-size: 9.6vw; line-height: .86; }
+  :lang(ar) .words h2 { font-size: 9vw; line-height: 1.04; }
+  .banner[data-paper="strip"] h2 { width: min-content; font-size: 9vw; }
+  .words > p { max-width: 30ch; text-wrap: balance; margin-block-start: 1.25vw; font-size: clamp(1.125rem, 1.5vw, 1.75rem); }
+  .star { inset-inline-end: 3vw; inset-block-end: calc(50% - var(--star-size) / 2); }
+  .banner[data-paper="ripped"] .star { inset-block: auto 7%; }
+}
+@media (prefers-reduced-motion: reduce) { .star { transition: none; } }

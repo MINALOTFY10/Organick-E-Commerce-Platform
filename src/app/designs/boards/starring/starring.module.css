@@ -1,0 +1,73 @@
+/* Board 2. Egyptian film posters of the 1950s to 1970s: names large, one slanted title, flat printed colour. */
+.root {
+  --ink: #1e1650;
+  --crimson: #cf0f2e;
+  --lemon: #ffdc3c;
+  --sky: #b9c8f4;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-tajawal), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.root button { font: inherit; cursor: pointer; }
+.root :focus-visible { outline: 3px solid var(--crimson); outline-offset: 2px; }
+.root h2 { font-family: var(--font-rakkas), serif; font-weight: 400; }
+
+.logo { display: flex; justify-content: space-between; align-items: baseline; padding: .25rem 1rem .5rem; background: var(--ink); color: var(--lemon); font-family: var(--font-rakkas), serif; font-size: 2.25rem; line-height: 1.5; }
+.logo span:last-child { font-size: 1.75rem; }
+
+/* The poster is one grid cell stack: the food fills it, words sit on top */
+.poster { position: relative; display: grid; grid-template-rows: auto 1fr auto auto; overflow: hidden; min-height: 40rem; isolation: isolate; }
+.poster[data-tone="lemon"] { background: linear-gradient(#ffdc3c 50%, #fff3bf); }
+.poster[data-tone="sky"] { background: linear-gradient(#b9c8f4 45%, #fff); }
+.cast { padding: 1rem 1rem 0; }
+.cast p { font-weight: 700; }
+.cast li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .625rem; }
+.cast strong { font-family: var(--font-ruqaa), serif; font-weight: 700; font-size: 2.125rem; line-height: 1.5; }
+.root:lang(en) .cast strong, .root:lang(en) .credits strong { font-family: var(--font-rakkas), serif; font-weight: 400; line-height: 1.2; }
+.cast li:first-child strong { color: var(--crimson); font-size: 2.75rem; }
+.root:lang(en) .cast strong { font-size: 1.75rem; }
+.root:lang(en) .cast li:first-child strong { font-size: 2.5rem; }
+.scene { grid-row: 2; display: grid; min-height: 0; }
+.scene img { width: 100%; height: 19rem; object-fit: contain; object-position: center; mix-blend-mode: multiply; filter: brightness(1.12) contrast(1.08); }
+.scene img[src*="wikimedia"] { object-fit: cover; filter: brightness(1.7) saturate(.8) contrast(1.1); mask-image: linear-gradient(#0000, #000 22%, #000 70%, #0000); }
+.poster h2 {
+  grid-row: 3; rotate: -6deg; margin: -4.5rem .5rem 1rem; text-align: center; color: var(--crimson); font-size: 21cqi; line-height: 1.02; text-wrap: balance;
+  paint-order: stroke fill; -webkit-text-stroke: .09em #fff; text-shadow: .05em .06em 0 var(--ink);
+}
+.poster:lang(ar) h2 { font-size: 25cqi; line-height: 1.15; }
+.strip { grid-row: 4; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .75rem 1rem; background: #fff; }
+.root .strip button { flex: 1 1 14rem; min-height: 3.5rem; padding-inline: 1.25rem; background: var(--ink); color: #fff; font-weight: 700; font-size: 1.125rem; }
+.strip b { color: var(--lemon); margin-inline-start: .5rem; }
+
+/* Closing credits: two columns that meet in the middle */
+.credits { background: var(--ink); color: #fff; padding: 2rem 1rem 3rem; }
+.credits h2 { text-align: center; font-size: 2.75rem; line-height: 1.4; color: var(--lemon); margin-block-end: 1rem; }
+.credits li { display: grid; grid-template-columns: 1fr 1fr auto; gap: .875rem; align-items: center; padding-block: .5rem; }
+.credits li > span { text-align: end; }
+.credits strong { font-family: var(--font-ruqaa), serif; font-weight: 700; font-size: 1.375rem; line-height: 1.3; color: var(--lemon); }
+.credits small { display: block; font-family: var(--font-tajawal), sans-serif; font-size: .9375rem; font-weight: 500; color: #cdd5f7; }
+.root .credits button { min-width: 3.5rem; min-height: 2.75rem; background: #fff; color: var(--ink); font-weight: 700; }
+
+@container (min-width: 56rem) {
+  .logo { justify-content: start; gap: 1.25rem; padding-inline: 2rem; }
+  .wall { display: grid; grid-template-columns: 1.35fr 1fr; }
+  .poster { min-height: 46rem; }
+  .root > .poster { min-height: 44rem; }
+  .cast { padding: 1.5rem 2rem 0; }
+  .cast strong, .root:lang(en) .cast strong { font-size: 2.5rem; }
+  .cast li:first-child strong, .root:lang(en) .cast li:first-child strong { font-size: 3.75rem; }
+  .scene img { height: 24rem; }
+  .poster h2, .poster:lang(ar) h2 { font-size: 9.5cqi; margin-block-start: -7rem; }
+  .root > .poster .cast { position: absolute; inset-block-start: 0; inset-inline-start: 0; z-index: 1; }
+  .root > .poster .scene { grid-row: 1 / 4; grid-column: 1; }
+  .root > .poster .scene img { width: 68%; height: 100%; margin-inline-start: auto; mask-image: radial-gradient(farthest-side, #000 60%, #0000); }
+  .root > .poster h2 { grid-column: 1; font-size: 15cqi; margin-block: 0 2rem; }
+  .strip { padding: 1rem 2rem; }
+  .root .strip button { flex: 0 0 auto; padding-inline: 2rem; }
+  .credits ul { max-width: 56rem; margin-inline: auto; }
+  .credits li { font-size: 1.25rem; gap: 1.5rem; }
+  .credits strong { font-size: 1.875rem; }
+}

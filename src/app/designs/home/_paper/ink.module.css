@@ -1,0 +1,3 @@
+/* The paper darkens what is behind it, so the parent needs its own layer (isolation, filter or clip-path) */
+.ink { position: absolute; inset: 0; }
+.ink img { object-fit: cover; mix-blend-mode: multiply; filter: grayscale(1) brightness(1.3); }

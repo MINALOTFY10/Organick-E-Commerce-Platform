@@ -1,0 +1,9 @@
+/* A plain list, so it does not compete with the designs. */
+.root { max-width: 60rem; margin-inline: auto; padding: 2rem 1.25rem 4rem; color: #1f2328; background: #fff; font-family: system-ui, sans-serif; line-height: 1.55; }
+.root h1 { font-size: 2rem; font-weight: 700; line-height: 1.2; margin-block-end: .5rem; }
+.root ul { display: grid; gap: 2rem 3rem; margin-block-start: 2rem; }
+.root h2 { font-size: 1.375rem; font-weight: 700; }
+.root a { text-decoration: underline; text-underline-offset: .2em; }
+.root nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.root nav a { padding-block: .625rem; }
+@media (min-width: 48rem) { .root ul { grid-template-columns: 1fr 1fr; } }

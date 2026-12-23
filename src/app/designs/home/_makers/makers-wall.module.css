@@ -1,0 +1,48 @@
+.wall { overflow-x: clip; background: #fff; }
+.wall h2 { padding: 3rem var(--edge) 2rem; font-size: 14vw; line-height: .95; }
+:lang(ar) > .wall h2 { font-size: 16vw; line-height: 1.2; }
+.wall ul { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+
+.poster { position: relative; isolation: isolate; --ink: #fff; --name: var(--pink); flex: 0 0 78vw; scroll-snap-align: center; display: flex; flex-direction: column; gap: .625rem; padding: 1.75rem 1.5rem 2rem; color: var(--ink); }
+/* Each poster is torn on one side and pasted a little over the one before it */
+.lift { position: absolute; z-index: -1; inset-block: 0; inset-inline: -14px 0; filter: drop-shadow(0 0 .5rem #070b2e80); }
+/* The first one ends outside the screen */
+.poster:first-child .lift { inset-inline-start: -28px; }
+.lift:dir(rtl) { transform: scaleX(-1); }
+.sheet, .inked { position: absolute; inset: 0; }
+.sheet { background: #fff; }
+.print { background: var(--ground); }
+.poster[data-tone="tint"] .print img, .poster[data-tone="pink"] .print img { opacity: .6; }
+.poster[data-tone="blue"] { --ground: var(--blue); }
+.poster[data-tone="deep"] { --ground: var(--deep); }
+.poster[data-tone="tint"] { --ground: var(--tint); --ink: var(--deep); --name: var(--blue); }
+.poster[data-tone="pink"] { --ground: var(--pink); --ink: var(--deep); --name: var(--blue); }
+.poster h3 { padding-block-start: .75rem; color: var(--name); font-size: 4.25rem; line-height: .88; }
+/* Every Arabic name is two words, one above the other */
+:lang(ar) .poster h3 { width: min-content; font-size: 5rem; line-height: 1.14; }
+.poster p { font-size: 1.1875rem; font-weight: 700; line-height: 1.35; }
+.poster .place { font-size: 1.0625rem; font-weight: 500; }
+
+.picture { position: relative; }
+.cut { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1.08; overflow: hidden; }
+.cut img { object-fit: cover; transition: scale .5s; }
+.poster:hover .cut img { scale: 1.07; }
+.cut[data-shape="pot"] { border-radius: 50%; }
+.cut[data-shape="oven"] { border-radius: 50% 50% 0 0 / 46% 46% 0 0; }
+.cut[data-shape="can"] { clip-path: polygon(27% 0, 73% 0, 73% 9%, 67% 13%, 67% 20%, 94% 38%, 94% 100%, 6% 100%, 6% 38%, 33% 20%, 33% 13%, 27% 9%); }
+.cut[data-shape="comb"] { clip-path: polygon(50% 0, 98% 25%, 98% 75%, 50% 100%, 2% 75%, 2% 25%); }
+.cut[data-shape="sun"] { clip-path: var(--star); }
+.sticker { position: absolute; inset-block-end: -4%; inset-inline-end: -3%; display: grid; place-items: center; width: 6.75rem; aspect-ratio: 1; padding: 1.25rem; rotate: 8deg; clip-path: var(--star); background: #fff; color: var(--blue); font-family: var(--font-rakkas), serif; font-weight: 400; font-size: 1.25rem; line-height: 1; text-align: center; }
+:lang(ar) .sticker { font-size: 1.5rem; line-height: 1.15; }
+
+@media (min-width: 60rem) {
+  .wall h2, :lang(ar) > .wall h2 { padding: 5rem var(--edge) 2.5rem; font-size: 5.4vw; }
+  :lang(ar) > .wall h2 { font-size: 9.4vw; }
+  .wall ul { display: grid; grid-template-columns: repeat(5, 1fr); overflow: clip; }
+  .poster { padding: 2rem 1.5rem 2.25rem; }
+  .sticker { width: min(6.75rem, 8vw); padding: min(1.25rem, 1.45vw); font-size: min(1.25rem, 1.45vw); }
+  :lang(ar) .sticker { font-size: min(1.5rem, 1.75vw); }
+  .poster h3 { min-height: 2.2em; font-size: 4vw; }
+  :lang(ar) .poster h3 { min-height: 0; font-size: 5.6vw; }
+}
+@media (prefers-reduced-motion: reduce) { .cut img { transition: none; } }

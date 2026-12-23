@@ -1,0 +1,22 @@
+/* The home page: wrapping paper in two flat inks. Colours and fonts live here, each part has its own file. */
+.root {
+  --blue: #2036c9;
+  --deep: #131b5e;
+  --pink: #ffa6b8;
+  --tint: #ffc9d4;
+  --blush: #fff0f3;
+  --edge: 1.25rem;
+  /* The price sticker star. Also the seal, and the sun on a poster. */
+  --star: polygon(50.0% 0.0%, 56.7% 7.5%, 65.5% 2.4%, 69.5% 11.7%, 79.4% 9.5%, 80.4% 19.6%, 90.5% 20.6%, 88.3% 30.5%, 97.6% 34.5%, 92.5% 43.3%, 100.0% 50.0%, 92.5% 56.7%, 97.6% 65.5%, 88.3% 69.5%, 90.5% 79.4%, 80.4% 80.4%, 79.4% 90.5%, 69.5% 88.3%, 65.5% 97.6%, 56.7% 92.5%, 50.0% 100.0%, 43.3% 92.5%, 34.5% 97.6%, 30.5% 88.3%, 20.6% 90.5%, 19.6% 80.4%, 9.5% 79.4%, 11.7% 69.5%, 2.4% 65.5%, 7.5% 56.7%, 0.0% 50.0%, 7.5% 43.3%, 2.4% 34.5%, 11.7% 30.5%, 9.5% 20.6%, 19.6% 19.6%, 20.6% 9.5%, 30.5% 11.7%, 34.5% 2.4%, 43.3% 7.5%);
+  background: #fff;
+  color: var(--blue);
+  font-family: var(--font-tajawal), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.root[data-order] { --bar: 3.75rem; }
+.root h1, .root h2, .root h3 { font-family: var(--font-rakkas), serif; font-weight: 400; text-wrap: balance; }
+.root button { cursor: pointer; }
+.root :focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
+@media (min-width: 60rem) { .root { --edge: 3.5rem; } }

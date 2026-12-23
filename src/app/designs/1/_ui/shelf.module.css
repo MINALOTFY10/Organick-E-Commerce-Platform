@@ -1,0 +1,178 @@
+/* Design 1, Shelf. Every product stands on a green price rail, like a supermarket aisle. */
+.root {
+  --wall: #ffffff;
+  --rail: #0f5c3a;
+  --rail-dark: #0a4229;
+  --tag: #ffdd00;
+  --offer: #c21822;
+  --ink: #10231b;
+  --soft: #55665e;
+  --floor: #e6ebe8;
+  --secondary-color: #0f5c3a;
+  background: var(--wall);
+  color: var(--ink);
+  font-family: var(--font-shelf), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+.root button, .root select { cursor: pointer; }
+.root h1, .root h2 { font-weight: 700; line-height: 1.2; text-wrap: balance; }
+
+/* Header */
+.header { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: .75rem 1rem; padding: .75rem 1rem; background: var(--rail); color: #fff; }
+.brand { font-size: 1.75rem; font-weight: 800; line-height: 1; }
+.lang { min-height: 2.75rem; padding-inline: .5rem; font-weight: 500; }
+.basketLink { display: none; }
+.area { display: flex; align-items: center; gap: .5rem; grid-column: 2; font-size: .875rem; }
+.area span { display: none; }
+.area select { min-height: 2.75rem; max-width: 9rem; padding-inline: .5rem; background: var(--rail-dark); border-radius: .25rem; font-weight: 600; }
+.search { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: center; gap: .5rem; padding-inline: .75rem; background: #fff; color: var(--ink); border-radius: .25rem; }
+.search input { flex: 1; min-width: 0; min-height: 2.75rem; outline: none; }
+.search:focus-within { outline: 3px solid var(--tag); }
+
+/* Aisles */
+.aisles { position: sticky; top: 0; z-index: 5; display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; padding: .5rem 1rem; background: var(--floor); }
+.aisles a { flex: none; display: flex; align-items: center; min-height: 2.75rem; padding-inline: .875rem; font-weight: 600; background: #fff; border-radius: .25rem; }
+.aisles a:hover { background: var(--tag); }
+.aisles .offerAisle { background: var(--offer); color: #fff; }
+.floor { min-width: 0; padding-block: 1.25rem 3rem; }
+
+/* Intro and headings */
+.intro { padding-inline: 1rem; margin-block-end: 1.5rem; }
+.intro h1 { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 3rem); }
+.intro p { color: var(--soft); max-width: 46ch; margin-block-start: .25rem; }
+.shelfHead, .listHead { display: flex; align-items: end; justify-content: space-between; gap: 1rem; padding-inline: 1rem; }
+.shelfHead h2 { font-size: 1.375rem; }
+.shelfHead a { font-weight: 600; text-decoration: underline; text-underline-offset: .25em; padding-block: .5rem; white-space: nowrap; }
+.listHead { flex-wrap: wrap; margin-block-end: 1.5rem; }
+.listHead h1, .pageTitle { font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.5rem); }
+.listHead label { display: flex; align-items: center; gap: .5rem; font-size: .9375rem; }
+.listHead select { min-height: 2.75rem; padding-inline: .625rem; border: 2px solid var(--ink); border-radius: .25rem; font-weight: 600; }
+.pageTitle { padding-inline: 1rem; margin-block-end: 1rem; }
+
+/* Shelves */
+.shelfRow { display: flex; overflow-x: auto; scrollbar-width: none; margin-block-end: 1.75rem; scroll-snap-type: x proximity; }
+.shelfRow .item { flex: 0 0 10.25rem; scroll-snap-align: start; }
+/* The first item lines up with the heading above it. */
+.shelfRow .item:first-child { flex-basis: 10.75rem; }
+.shelfRow .item:first-child > * { padding-inline-start: 1rem; }
+.emptyShelf { flex: 1; align-self: stretch; margin-block-start: 13rem; height: 3.25rem; background: var(--rail); border-block-end: .375rem solid var(--rail-dark); }
+.emptyShelf:last-child { min-width: 0; }
+.shelfWall { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); row-gap: 1.5rem; }
+.item { display: grid; grid-template-rows: 13rem 3.25rem auto; }
+.standing { display: grid; grid-template-rows: auto 1fr; justify-items: center; padding: .25rem .625rem 0; min-height: 0; }
+.standing img { grid-row: 2; align-self: end; width: auto; height: auto; max-width: 86%; max-height: 9.25rem; object-fit: contain; object-position: bottom; mix-blend-mode: multiply; filter: brightness(1.07); transform-origin: bottom; transition: transform .18s ease-out; }
+.standing:hover img { transform: scale(1.05); }
+.itemName { grid-row: 1; justify-self: stretch; font-weight: 600; font-size: .9375rem; line-height: 1.25; min-height: 2.5em; padding-block-start: .5rem; }
+.rail { display: flex; align-items: center; margin-inline-end: -1px; padding-inline: .5rem; background: var(--rail); border-block-end: .375rem solid var(--rail-dark); }
+.tag { display: inline-flex; align-items: baseline; gap: .375rem; padding: .125rem .5rem; background: var(--tag); color: #10231b; border-radius: .1875rem; white-space: nowrap; }
+.tag b { font-size: 1.25rem; font-weight: 800; line-height: 1.5; font-variant-numeric: tabular-nums; }
+.tag s { font-size: .8125rem; font-weight: 500; }
+.tag[data-offer] { background: var(--offer); color: #fff; }
+.tag[data-large] b { font-size: 2.25rem; }
+.tag[data-large] s { font-size: 1.125rem; }
+.under { display: grid; gap: .375rem; padding: .5rem .625rem 0; font-size: .875rem; color: var(--soft); }
+
+/* Add and amount */
+.quantity, .quantityLarge { display: flex; align-items: center; }
+.quantity button { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; font-weight: 700; font-size: 1.25rem; color: #fff; background: var(--rail); border-radius: .25rem; }
+.quantity button:hover { background: var(--rail-dark); }
+.quantity output { flex: 1; min-width: 2rem; text-align: center; font-weight: 700; font-size: 1.125rem; color: var(--ink); }
+.quantity[data-empty] button { width: 100%; font-size: 1rem; background: #fff; color: var(--rail); border: 2px solid var(--rail); }
+.quantity[data-empty] button:hover { background: var(--rail); color: #fff; }
+.quantityLarge { margin-block-start: 1.25rem; max-width: 22rem; }
+.quantityLarge button { min-width: 3.5rem; min-height: 3.5rem; font-size: 1.5rem; font-weight: 700; color: #fff; background: var(--rail); border-radius: .25rem; }
+.quantityLarge output { flex: 1; text-align: center; font-size: 1.5rem; font-weight: 700; }
+.quantityLarge[data-empty] button { width: 100%; font-size: 1.125rem; }
+
+/* Product */
+.product { display: grid; gap: 1.5rem; margin-block-end: 2.5rem; }
+.stage { display: grid; align-content: end; }
+.stage img { justify-self: center; width: auto; height: auto; max-width: 80%; max-height: 22rem; object-fit: contain; object-position: bottom; mix-blend-mode: multiply; filter: brightness(1.07); }
+.stage .rail { min-height: 5rem; padding-inline: 1rem; }
+.facts { padding-inline: 1rem; max-width: 34rem; }
+.facts a { font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+.facts h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); margin-block: .25rem; }
+.size { color: var(--soft); font-weight: 500; margin-block-end: .75rem; }
+.relatedTitle { font-size: 1.375rem; padding-inline: 1rem; }
+
+/* Basket and checkout */
+.till { display: grid; gap: 1.5rem; }
+.till > * { min-width: 0; }
+.belt { display: flex; align-items: end; gap: 1.5rem; overflow-x: auto; scrollbar-width: none; height: 10rem; padding: 1rem 1.5rem 1.25rem; background: linear-gradient(#fff 0 8.75rem, #2d3331 8.75rem); }
+.belt img { flex: none; width: auto; height: auto; max-width: 8rem; max-height: 7.5rem; object-fit: contain; object-position: bottom; mix-blend-mode: multiply; filter: brightness(1.07); }
+.lines li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .5rem 1rem; padding: 1rem; border-block-end: 1px solid var(--floor); }
+.lines a { display: block; font-weight: 600; font-size: 1.0625rem; }
+.lines small { color: var(--soft); font-size: .875rem; }
+.lines b { text-align: end; font-size: 1.125rem; }
+.lines li > b { grid-row: 1; grid-column: 2; }
+.lines li > button { justify-self: end; min-height: 2.75rem; color: var(--offer); text-decoration: underline; text-underline-offset: .25em; }
+.lines .quantity { width: 9rem; }
+.receipt { margin-inline: 1rem; padding: 1.25rem; background: var(--floor); align-self: start; }
+.receipt dl > div { display: flex; justify-content: space-between; padding-block: .25rem; }
+.receipt [data-good] { color: var(--offer); font-weight: 600; }
+.receipt [data-total] { margin-block-start: .5rem; padding-block-start: .75rem; border-block-start: 2px solid var(--ink); font-size: 1.5rem; font-weight: 800; }
+.minimum { font-size: .9375rem; margin-block: .5rem 1rem; }
+.primary { display: grid; place-items: center; width: 100%; min-height: 3.25rem; padding-inline: 1.25rem; background: var(--tag); color: #10231b; font-weight: 700; font-size: 1.125rem; border-radius: .25rem; }
+.primary:hover { background: #ffe94d; }
+.primary[aria-disabled="true"], .primary:disabled { opacity: .5; pointer-events: none; }
+.empty { display: grid; justify-items: start; gap: .75rem; padding: 2rem 1rem; max-width: 34rem; }
+.empty h1 { font-size: 2rem; }
+.empty .primary { width: auto; margin-block-start: .5rem; }
+.form { display: grid; gap: 1.75rem; padding-inline: 1rem; }
+.form fieldset { display: grid; gap: .875rem; min-width: 0; }
+.form legend { font-size: 1.25rem; font-weight: 700; margin-block-end: .625rem; }
+.field { display: grid; gap: .25rem; }
+.field label, .field > span { font-weight: 600; font-size: .9375rem; }
+.field input, .field select { width: 100%; min-height: 3rem; padding-inline: .75rem; border: 2px solid #8a9891; border-radius: .25rem; background: #fff; }
+.field input:focus, .field select:focus { border-color: var(--rail); outline: 3px solid #0f5c3a40; }
+.field[data-invalid] input { border-color: var(--offer); }
+.field p { color: var(--offer); font-weight: 500; font-size: .9375rem; }
+.payment { display: grid; gap: .5rem; }
+.payment label { display: flex; align-items: center; gap: .75rem; padding: .875rem; border: 2px solid #8a9891; border-radius: .25rem; cursor: pointer; }
+.payment label:has(:checked) { border-color: var(--rail); background: #eaf4ee; }
+.payment input { width: 1.25rem; height: 1.25rem; accent-color: var(--rail); }
+.payment small { display: block; font-size: .875rem; color: var(--soft); }
+
+.footer { display: flex; flex-wrap: wrap; gap: .25rem 2rem; justify-content: space-between; padding: 1.25rem 1rem; background: var(--rail-dark); color: #fff; font-size: .9375rem; }
+.trolley { position: sticky; bottom: 0; z-index: 6; display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; padding-inline: 1rem; background: var(--tag); color: #10231b; font-weight: 700; font-size: 1.125rem; }
+
+@media (min-width: 40rem) {
+  .form fieldset { grid-template-columns: 1fr 1fr; }
+  .form fieldset > legend, .form fieldset > .payment { grid-column: 1 / -1; }
+}
+@media (min-width: 64rem) {
+  .header { grid-template-columns: auto auto 1fr auto auto; padding: 1rem 2rem; gap: 1.5rem; }
+  .brand { font-size: 2.125rem; }
+  .area { grid-column: auto; }
+  .area span { display: inline; }
+  .search { grid-column: auto; grid-row: auto; }
+  .basketLink { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding-inline: 1rem; background: var(--tag); color: #10231b; font-weight: 700; border-radius: .25rem; }
+  .store { display: grid; grid-template-columns: 14rem 1fr; }
+  .aisles { flex-direction: column; align-self: start; height: 100dvh; padding: 1.5rem 1rem; overflow-y: auto; }
+  .floor { padding-block-start: 2rem; }
+  .intro, .shelfHead, .listHead, .pageTitle, .relatedTitle, .facts { padding-inline: 2rem; }
+  .shelfHead h2, .relatedTitle { font-size: 1.75rem; }
+  .shelfRow .item { flex-basis: 13rem; }
+  .shelfRow .item:first-child { flex-basis: 14.5rem; }
+  .shelfRow .item:first-child > * { padding-inline-start: 2rem; }
+  .shelfWall { grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); }
+  .item { grid-template-rows: 15.5rem 3.25rem auto; }
+  .standing img { max-height: 12rem; }
+  .emptyShelf { margin-block-start: 15.5rem; }
+  .product { grid-template-columns: 1.1fr 1fr; align-items: end; gap: 0; border-block-end: .375rem solid var(--rail-dark); }
+  .stage img { max-height: 28rem; }
+  .stage .rail { border: 0; }
+  .facts { align-self: center; padding-block: 2rem; }
+  .till { grid-template-columns: 1fr 22rem; padding-inline-end: 2rem; }
+  .form { padding-inline: 2rem; }
+  .lines li { grid-template-columns: 1fr auto 7rem auto; padding-inline: 2rem; }
+  .lines li > b { grid-row: auto; grid-column: auto; }
+  .belt { padding-inline: 2rem; gap: 3rem; }
+  .receipt { margin: 0; position: sticky; top: 1.5rem; }
+  .trolley { display: none; }
+  .footer { padding-inline: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .standing img { transition: none; } }

@@ -1,0 +1,185 @@
+/* Design 6, Street. The delivery map is the shop front, and the signs come from Cairo's streets. */
+.root {
+  --sign: #0b4da2;
+  --asphalt: #2b2f36;
+  --land: #e9eef2;
+  --soft: #58616d;
+  --route: #e8590c;
+  --kerb: repeating-linear-gradient(90deg, #17191d 0 1.25rem, #fff 1.25rem 2.5rem);
+  --secondary-color: #0b4da2;
+  background: #fff;
+  color: var(--asphalt);
+  font-family: var(--font-road), var(--font-kufi), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  min-height: 100dvh;
+}
+.root[lang="ar"] { font-family: var(--font-kufi), system-ui, sans-serif; font-size: 1rem; line-height: 1.75; }
+.root [lang="ar"] { font-family: var(--font-kufi), sans-serif; }
+.root [lang="en"] { font-family: var(--font-road), sans-serif; }
+.root button, .root select { cursor: pointer; }
+.root h1, .root legend { font-weight: 800; line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.root[lang="ar"] h1, .root[lang="ar"] legend { letter-spacing: 0; line-height: 1.5; }
+
+/* Map */
+.map { display: none; overflow: hidden; background: var(--land); }
+.frame[data-map] .map { display: block; }
+.canvas { position: relative; direction: ltr; aspect-ratio: 850 / 700; }
+.canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.parks { fill: #b5dba3; }
+.nile { stroke: #8fd0ec; fill: #8fd0ec; }
+.nile path { fill: none; }
+.island { fill: var(--land); }
+.smallRoads { stroke: #fff; stroke-width: 6; }
+.roadEdge { stroke: #c3ccd5; stroke-width: 17; }
+.road { stroke: #fff; stroke-width: 13; }
+.route { stroke: var(--route); stroke-width: 9; stroke-dasharray: 1; animation: drive .9s ease-out; }
+@keyframes drive { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.shopPin { position: absolute; translate: -50% -50%; padding: .1875rem .5rem; background: #b8430a; color: #fff; font-weight: 800; font-size: .8125rem; line-height: 1.4; border-radius: 1rem; white-space: nowrap; }
+.sign { position: absolute; translate: -50% -50%; display: grid; justify-items: center; padding: .25rem .5rem; background: var(--sign); color: #fff; border-radius: .25rem; outline: 1.5px solid #fff; outline-offset: -3.5px; box-shadow: 0 2px 4px #17191d40; line-height: 1.35; white-space: nowrap; }
+.sign::after { content: ""; position: absolute; inset: -.5rem -.125rem; }
+.sign span { font-weight: 700; font-size: .75rem; }
+.sign small { display: none; }
+.sign b { font-weight: 700; font-size: .75rem; }
+.sign[aria-pressed="true"] { z-index: 1; background: var(--asphalt); }
+.sign:hover { z-index: 2; background: #083a7b; }
+.sign:focus-visible { outline: 3px solid var(--asphalt); outline-offset: 2px; }
+
+/* The sheet over the map */
+.sheet { position: relative; background: #fff; padding-block-end: 4.5rem; }
+.frame[data-map] .sheet { margin-block-start: -1.25rem; border-radius: 1.25rem 1.25rem 0 0; }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .875rem 1.125rem .5rem; }
+.brand { padding: .375rem .875rem; border-radius: .25rem; background: var(--sign); color: #fff; font-weight: 800; font-size: 1.25rem; line-height: 1.35; outline: 1.5px solid #fff; outline-offset: -4px; }
+.lang { min-height: 2.75rem; font-weight: 600; }
+.tabs { position: fixed; inset: auto 0 0; z-index: 10; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--asphalt); color: #fff; }
+.tabs::before { content: ""; position: absolute; inset: -.4375rem 0 auto; height: .4375rem; background: var(--kerb); }
+.tabs a { display: grid; justify-items: center; align-content: center; gap: .125rem; min-height: 3.875rem; font-size: .875rem; font-weight: 600; line-height: 1.3; }
+.tabs a[aria-current] { background: #fff; color: var(--asphalt); }
+.content { padding: .75rem 1.125rem 2.5rem; }
+.arrival h1 { font-size: clamp(2rem, 8.6vw, 3.25rem); }
+.arrival p { margin-block-start: .5rem; color: var(--soft); }
+
+/* Section titles are street signs */
+.streetSign { display: grid; width: max-content; max-width: 100%; margin-block: 2.25rem 1rem; padding: .5rem 1.25rem; border-radius: .3125rem; background: var(--sign); color: #fff; outline: 2px solid #fff; outline-offset: -5px; text-align: center; line-height: 1.35; }
+.streetSign a { display: grid; }
+.streetSign a:hover span { text-decoration: underline; text-underline-offset: .2em; }
+.streetSign span { font-weight: 700; font-size: 1.25rem; }
+.streetSign small { font-weight: 500; font-size: .875rem; }
+
+.stops { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem .875rem; }
+.stop { display: grid; grid-template-rows: auto auto 1fr; min-width: 0; }
+.stopPicture { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; aspect-ratio: 1; padding: 11%; border-radius: .75rem; background: var(--land); overflow: hidden; }
+.stopPicture img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; filter: brightness(1.07); }
+.stopName { display: block; margin-block-start: .625rem; font-weight: 700; line-height: 1.3; }
+.stop a:hover .stopName { text-decoration: underline; text-underline-offset: .2em; }
+.stop small, .lines small { color: var(--soft); font-size: .9375rem; }
+.stopBuy { display: grid; align-self: end; gap: .25rem; margin-block-start: .375rem; }
+.price { font-weight: 800; font-size: 1.125rem; line-height: 1.3; }
+.price s { display: block; font-weight: 500; font-size: .875rem; color: var(--soft); }
+.quantity { display: flex; align-items: center; }
+.quantity button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .5rem; background: var(--land); font-weight: 700; font-size: 1.375rem; line-height: 1; }
+.quantity button:hover { background: #cfdae3; }
+.quantity output { min-width: 1.75rem; text-align: center; font-weight: 700; }
+.quantity[data-empty] button, .quantity button:last-child { background: var(--sign); color: #fff; }
+.quantity[data-empty] button:hover, .quantity button:last-child:hover, .primary:hover { background: #083a7b; }
+
+.pageTitle { font-size: clamp(2rem, 8.6vw, 3.25rem); }
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-block-start: 1rem; }
+.tools > * { min-width: 0; min-height: 3rem; padding-inline: .875rem; border-radius: .5rem; background: var(--land); font-weight: 500; }
+.tools input { grid-column: 1 / -1; }
+.tools input::placeholder, .field input::placeholder { color: var(--soft); }
+
+/* Product */
+.product { display: grid; gap: 1.25rem; }
+.productPicture { display: grid; place-items: center; padding: 1.5rem; border-radius: 1rem; background: var(--land); }
+.productPicture img { width: 100%; height: auto; max-height: 20rem; object-fit: contain; mix-blend-mode: multiply; filter: brightness(1.07); }
+.product h1 { font-size: clamp(2.25rem, 9vw, 3.5rem); }
+.bigPrice { margin-block: .375rem .625rem; font-weight: 800; font-size: 1.75rem; }
+.bigPrice s { font-weight: 500; font-size: 1.125rem; color: var(--soft); }
+.eta { margin-block-start: .625rem; font-weight: 700; color: #a63c08; }
+.quantityLarge { display: flex; align-items: center; margin-block-start: 1.125rem; }
+.quantityLarge button { display: grid; place-items: center; min-width: 3.5rem; height: 3.5rem; border-radius: .5rem; background: var(--sign); color: #fff; font-weight: 700; font-size: 1.5rem; }
+.quantityLarge output { min-width: 4rem; text-align: center; font-weight: 800; font-size: 1.5rem; }
+.quantityLarge[data-empty] button { padding-inline: 2rem; font-size: 1.125rem; }
+.primary { display: grid; place-items: center; width: 100%; min-height: 3.5rem; margin-block-start: 1.25rem; padding-inline: 2rem; border-radius: .5rem; background: var(--sign); color: #fff; font-weight: 700; font-size: 1.125rem; }
+.primary:disabled, .primary[aria-disabled="true"] { background: #66707c; pointer-events: none; }
+
+/* Basket */
+.roadStrip { margin-block: 1.25rem; }
+.roadStrip p { margin-block-start: .5rem; font-weight: 700; }
+.asphalt { position: relative; height: 4.25rem; color: #fff; background: var(--kerb) 0 0 / 100% .4375rem no-repeat, var(--kerb) 0 100% / 100% .4375rem no-repeat, repeating-linear-gradient(90deg, #fff 0 1.5rem, #0000 1.5rem 3rem) 0 50% / 100% 3px no-repeat, var(--asphalt); }
+.bike { position: absolute; inset-block-start: 50%; inset-inline-start: calc(1rem + (100% - 6.5rem) * var(--progress)); translate: 0 -50%; padding: .125rem; box-sizing: content-box; background: var(--asphalt); transition: inset-inline-start .5s cubic-bezier(.3, .8, .3, 1); }
+.root[dir="rtl"] .bike { scale: -1 1; }
+.flag { position: absolute; inset-block-start: 50%; inset-inline-end: .75rem; translate: 0 -50%; background: var(--asphalt); }
+.lines li { display: grid; grid-template-columns: 4.5rem 1fr auto; align-items: center; gap: .125rem 1rem; padding-block: .75rem; border-block-end: 1px solid #d5dde4; }
+.lines .stopPicture { grid-row: span 2; }
+.lines a { display: block; font-weight: 700; line-height: 1.3; }
+.lines b { font-weight: 800; }
+.lines .quantity { grid-column: 2 / -1; }
+.sums { padding-block: 1.25rem .25rem; }
+.sums > div { display: flex; justify-content: space-between; padding-block: .125rem; }
+.sums dd { font-weight: 700; }
+.sums [data-total] { padding-block-start: .5rem; font-weight: 800; font-size: 1.625rem; }
+.sums [data-total] dd { font-weight: 800; }
+
+/* Checkout */
+.fields { display: grid; gap: .875rem; min-width: 0; padding-block-start: 1.75rem; }
+.fields legend { float: inline-start; font-size: 1.5rem; }
+.field { display: grid; gap: .25rem; }
+.field label, .field > span { font-weight: 600; }
+.field input, .field select { width: 100%; min-height: 3.25rem; padding-inline: 1rem; border: 2px solid #6d7783; border-radius: .5rem; background: #fff; }
+.field input:focus, .field select:focus { border-color: var(--sign); outline: 1px solid var(--sign); }
+.field[data-invalid] input { border-color: #b3261e; }
+.field p { color: #b3261e; font-weight: 600; }
+.payment { display: grid; gap: .5rem; }
+.payment label { display: flex; align-items: center; gap: .875rem; padding: .875rem 1rem; border: 2px solid #6d7783; border-radius: .5rem; cursor: pointer; }
+.payment label:has(:checked) { border-color: var(--sign); background: #e8f0fa; }
+.payment input { width: 1.375rem; height: 1.375rem; accent-color: var(--sign); }
+.payment small { display: block; color: var(--soft); font-size: .9375rem; }
+.message { display: grid; gap: .625rem; padding-block: .5rem 2rem; }
+.message h1 { font-size: clamp(2.25rem, 9vw, 3.5rem); }
+.trip { margin-block-start: 1rem; }
+.trip li { position: relative; padding: 0 2.75rem 1.5rem; font-weight: 600; color: var(--soft); }
+.trip li::before { content: ""; position: absolute; inset-inline-start: .125rem; inset-block-start: .1875rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 4px solid #aab4be; background: #fff; }
+.trip li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: .625rem; inset-block: 1.4375rem -.1875rem; width: 4px; background: #aab4be; }
+.trip li[aria-current] { color: var(--asphalt); font-weight: 800; }
+.trip li[aria-current]::before { border-color: var(--route); background: var(--route); }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding: 1rem 1.125rem 1.5rem; font-size: .9375rem; color: var(--soft); }
+.root { padding-block-end: 4rem; }
+
+@media (min-width: 40rem) { .stops { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 64rem) {
+  .root { padding-block-end: 0; }
+  .frame { display: grid; grid-template-columns: 1fr minmax(0, 44rem); }
+  .map, .frame[data-map] .map { position: sticky; inset-block-start: 0; display: grid; place-items: center; height: 100dvh; }
+  .canvas { width: min(100%, calc(100dvh * 850 / 700)); }
+  .sign { padding: .4375rem .875rem; outline-width: 2px; outline-offset: -5px; }
+  .sign span { font-size: 1rem; }
+  .sign small { display: block; font-size: .8125rem; font-weight: 500; }
+  .sign b { font-size: 1rem; }
+  .shopPin { font-size: 1rem; padding: .25rem .875rem; }
+  .sheet { padding-block-end: 0; min-height: 100dvh; box-shadow: 0 0 24px #17191d2e; }
+  .frame[data-map] .sheet { margin: 0; border-radius: 0; }
+  .header { position: sticky; inset-block-start: 0; z-index: 5; padding: .75rem 2rem; background: #fff; border-block-end: 1px solid #d5dde4; }
+  .brand { font-size: 1.375rem; }
+  .tabs { position: static; display: flex; gap: .25rem; background: none; color: inherit; }
+  .tabs::before { display: none; }
+  .tabs a { display: flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding-inline: 1rem; border-radius: .5rem; font-size: 1rem; }
+  .tabs a:hover { background: var(--land); }
+  .tabs a[aria-current] { background: var(--asphalt); color: #fff; }
+  .content { padding: 2rem 2rem 3rem; }
+  .stops { gap: 2rem 1.25rem; }
+  .stopBuy { display: flex; align-items: center; justify-content: space-between; }
+  .tools { grid-template-columns: 1.6fr 1fr 1fr; }
+  .tools input { grid-column: auto; }
+  .product { grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+  .lines li { grid-template-columns: 5rem 1fr auto 6rem; }
+  .lines .stopPicture { grid-row: auto; }
+  .lines .quantity { grid-column: 3; grid-row: 1; }
+  .lines b { grid-column: 4; text-align: end; }
+  .fields { grid-template-columns: 1fr 1fr; align-items: start; }
+  .fields legend, .fields .payment { grid-column: 1 / -1; }
+  .payment { grid-template-columns: 1fr 1fr; }
+  .footer { padding-inline: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .route { animation: none; } .bike { transition: none; } }

@@ -1,0 +1,46 @@
+.maker { --tear: 72vw; --star-size: 25.5vw; position: relative; overflow: clip; background: var(--blue); color: var(--pink); }
+.words { position: relative; padding: calc(var(--tear) + 12vw) var(--edge) 2.25rem; }
+.maker h1 { font-size: min(1.75rem, 6.9vw); line-height: 1.15; white-space: nowrap; }
+
+/* The star stands next to the middle name, which is the shortest one */
+.list { position: relative; }
+/* The names are the headline and the choice at the same time */
+.names { display: grid; justify-items: start; padding-block: .5rem .25rem; }
+.names label { position: relative; display: flex; align-items: baseline; gap: .15em; font-family: var(--font-rakkas), serif; font-size: 20vw; line-height: .98; color: #98a4f7; white-space: nowrap; cursor: pointer; transition: color .2s, opacity .3s; }
+:lang(ar) .names label { font-size: 23vw; line-height: 1.12; }
+:lang(ar) .names { padding-block-start: 1rem; }
+.names label:hover { color: #fff; }
+.names label:has(:checked) { color: var(--pink); }
+.names input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.names small { font-family: var(--font-tajawal), sans-serif; font-weight: 700; font-size: 1.25rem; }
+.maker .names label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
+
+.note { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; min-height: 3.5rem; color: #fff; font-size: 1.125rem; }
+.note button { min-height: 2.75rem; padding-inline: 1.25rem; border-radius: 2rem; background: var(--tint); color: var(--blue); font-weight: 800; }
+.note button:hover { background: #fff; }
+
+.star { position: absolute; z-index: 1; inset-inline-end: 0; inset-block-start: calc(54% - var(--star-size) / 2); display: grid; place-content: center; justify-items: center; width: var(--star-size); aspect-ratio: 1; clip-path: var(--star); background: #fff; color: var(--blue); text-align: center; rotate: 8deg; transition: inset .5s .3s cubic-bezier(.3, 1.3, .5, 1), background .3s .3s, color .3s .3s, scale .5s .3s cubic-bezier(.3, 1.3, .5, 1), rotate .3s; }
+.star b { max-width: 5.2em; font-family: var(--font-rakkas), serif; font-weight: 400; font-size: calc(var(--star-size) * .21); line-height: 1; }
+:lang(ar) .star b { font-size: calc(var(--star-size) * .26); line-height: 1.1; }
+.star span { font-weight: 800; font-size: max(.9375rem, calc(var(--star-size) * .1)); }
+.star:hover { rotate: -4deg; }
+/* The star shape would cut an outline off, so focus changes the colour */
+.maker .star:focus-visible { background: var(--deep); color: #fff; }
+
+.maker[data-folded] .star { inset-inline-end: calc(50% - var(--star-size) / 2); inset-block-start: calc(-12vw - 2rem - var(--tear) / 2 - var(--star-size) / 2); background: var(--blue); color: #fff; scale: 1.9; rotate: -6deg; }
+.maker[data-folded] .star b { font-size: calc(var(--star-size) * .155); }
+:lang(ar) .maker[data-folded] .star b { font-size: calc(var(--star-size) * .2); }
+.maker[data-folded] .star span { font-size: max(.6875rem, calc(var(--star-size) * .075)); }
+.maker[data-folded] .names label:not(:has(:checked)) { opacity: .35; }
+
+@media (min-width: 60rem) {
+  .maker { --tall: clamp(30rem, 100svh - 4.5rem, 45vw); --size: min(9.6vw, var(--tall) * .22); --star-size: calc(var(--size) * 1.24); height: var(--tall); }
+  .words { display: grid; align-content: center; height: 100%; padding: 0; margin-inline: 55.5vw var(--edge); }
+  .maker h1 { font-size: calc(var(--size) * .27); }
+  .names label, :lang(ar) .names label { font-size: var(--size); }
+  :lang(ar) .names label { font-size: calc(var(--size) * 1.02); line-height: 1.08; }
+  .names small { font-size: 1.5rem; }
+  .note { font-size: 1.25rem; }
+  .maker[data-folded] .star { inset-inline-end: calc(74vw - var(--edge) - var(--star-size) / 2); inset-block-start: calc(50% - var(--star-size) / 2); }
+}
+@media (prefers-reduced-motion: reduce) { .star, .names label { transition: none; } }

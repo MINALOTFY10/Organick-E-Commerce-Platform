@@ -1,0 +1,100 @@
+/* Board 3. Printed wrapping paper: two inks, a small printing shift, fold lines and a rubber stamp. */
+.root {
+  --blue: #1b3aa8;
+  --pink: #ff9db0;
+  --both: #1b2473;
+  --blush: #ffe3e8;
+  background: #fff;
+  color: var(--blue);
+  font-family: var(--font-tajawal), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.root button { font: inherit; color: inherit; cursor: pointer; }
+.root :focus-visible { outline: 3px solid var(--both); outline-offset: -3px; }
+.root h2, .root h3, .logo { font-family: var(--font-rakkas), serif; font-weight: 400; }
+/* The pink ink lands a little beside the blue, as in cheap printing */
+.root h2, .logo { text-shadow: .05em .045em 0 var(--pink); }
+
+.print { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pink { fill: var(--pink); }
+.blue { fill: var(--blue); stroke: var(--blue); mix-blend-mode: multiply; }
+
+.stamp { display: grid; place-items: center; align-content: center; width: 8.5rem; aspect-ratio: 1; padding: .75rem; rotate: -11deg; border: 3px solid var(--both); outline: 1.5px solid var(--both); outline-offset: -.6rem; border-radius: 50%; color: var(--both); text-align: center; }
+.stamp strong { font-family: var(--font-rakkas), serif; font-weight: 400; font-size: 1.375rem; line-height: 1.05; }
+.stamp:lang(ar) strong { font-size: 1.625rem; line-height: 1.3; }
+.stamp span { font-size: .8125rem; font-weight: 700; line-height: 1.2; }
+
+.banner { position: relative; display: grid; place-items: center; padding: 3.5rem 1.25rem; }
+.label { position: relative; display: grid; justify-items: center; gap: .5rem; padding: 1.5rem 2rem 2rem; background: #fff; border: 4px solid var(--blue); text-align: center; }
+.label h2 { font-size: 26cqi; line-height: 1; }
+.label:lang(ar) h2, .root:lang(ar) .label h2 { font-size: 30cqi; line-height: 1.2; }
+.label p:not(.stamp) { max-width: 26ch; font-weight: 700; font-size: 1.1875rem; }
+
+.top { position: relative; padding: 2.5rem 1rem; display: grid; place-items: center; }
+.logo { position: relative; display: flex; align-items: baseline; gap: .75rem; padding: .25rem 1.25rem .5rem; background: #fff; border: 3px solid var(--blue); font-size: 2.25rem; line-height: 1.4; }
+.logo span:last-child { font-size: 1.75rem; }
+
+/* The open sheet: four folds, creased in the middle */
+.builder { padding: 1.5rem 0 0; background: var(--blush); }
+.builder h2, .list h2 { text-align: center; font-size: 3rem; line-height: 1.1; margin-block-end: 1rem; }
+.root:lang(ar) .builder h2, .root:lang(ar) .list h2 { font-size: 3.5rem; line-height: 1.4; }
+.sheet { --turn: 2.5rem; position: relative; display: grid; grid-template-columns: 1fr 1fr; background: var(--pink); overflow: hidden; }
+.fold { display: grid; justify-items: center; align-content: center; gap: .125rem; min-height: 12rem; padding: 1rem .5rem; text-align: center; color: var(--both); }
+.root .fold:hover { background: #ffffff38; }
+/* Two creases: a dark line and a light line beside it, as when paper is folded and opened again */
+.sheet::before, .sheet::after { content: ""; position: absolute; pointer-events: none; }
+.sheet::before { inset-block: 0; left: calc(50% - .75rem); width: 1.5rem; background: linear-gradient(90deg, #fff0, #1b247330 49%, #fff 50%, #fff0); }
+.sheet::after { inset-inline: 0; top: calc(50% - .75rem); height: 1.5rem; background: linear-gradient(#fff0, #1b247330 49%, #fff 50%, #fff0); }
+/* One corner is turned over and shows the printed side */
+.sheet > .print { inset: auto 0 0 auto; width: var(--turn); height: var(--turn); background: #fff; clip-path: polygon(0 100%, 0 0, 100% 0); filter: drop-shadow(-2px -2px 2px #1b247355); pointer-events: none; }
+.sheet > .print + .fold { grid-column: 1; }
+.builder .sheet { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--turn)), calc(100% - var(--turn)) 100%, 0 100%); }
+.fold strong { font-family: var(--font-rakkas), serif; font-weight: 400; font-size: 2.125rem; line-height: 1.05; }
+.root:lang(ar) .fold strong { font-size: 2.5rem; line-height: 1.35; }
+.fold small { font-size: 1rem; font-weight: 700; }
+.fold em { font-style: normal; font-weight: 700; text-decoration: underline; text-underline-offset: .25em; margin-block-start: .5rem; }
+.order { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem; padding: 1.25rem 1rem 1.5rem; }
+.order > p:first-child { font-size: 1.3125rem; font-weight: 700; line-height: 1.4; }
+.root .order > button { grid-column: 1 / -1; min-height: 3.5rem; background: var(--blue); color: #fff; font-weight: 700; font-size: 1.1875rem; }
+.order b { color: var(--pink); margin-inline-start: .5rem; }
+.order > small { grid-column: 1 / -1; text-align: center; font-size: 1rem; }
+
+/* Groceries as one block of running print */
+.list { padding: 2rem 1rem 3rem; }
+.list ul { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.item { display: flex; align-items: center; gap: .5rem; min-height: 3.5rem; text-align: start; }
+.item img { width: 3.5rem; height: 3.5rem; object-fit: contain; mix-blend-mode: multiply; }
+.item strong { font-family: var(--font-rakkas), serif; font-weight: 400; font-size: 1.75rem; line-height: 1.05; }
+.root:lang(ar) .item strong { font-size: 2.75rem; line-height: 1.5; }
+.item small { display: grid; font-size: .9375rem; line-height: 1.3; }
+.item b { font-weight: 700; }
+.root .item[aria-pressed="true"] { background: linear-gradient(#fff0 30%, var(--pink) 30% 82%, #fff0 82%); }
+.root .item:hover strong { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+
+@container (min-width: 56rem) {
+  .banner { padding: 4.5rem 2rem; }
+  .label { grid-template-columns: auto 20rem; column-gap: 3rem; padding: 2rem 4rem 2.5rem; text-align: start; justify-items: start; }
+  .label h2, .root:lang(ar) .label h2 { grid-row: 1 / 3; font-size: 21cqi; }
+  .label p:not(.stamp) { align-self: end; font-size: 1.5rem; }
+  .stamp { width: 10rem; }
+  .stamp strong, .stamp:lang(ar) strong { font-size: 1.875rem; }
+  .logo { font-size: 3.25rem; }
+  .logo span:last-child { font-size: 2.5rem; }
+  .builder { display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; padding: 0; }
+  .builder h2 { grid-column: 2; align-self: end; font-size: 4.5rem; padding-inline: 2.5rem; text-align: start; }
+  .sheet { grid-row: 1 / 3; grid-column: 1; }
+  .sheet { --turn: 5rem; }
+  .fold { min-height: 17rem; }
+  .fold strong { font-size: 3.5rem; }
+  .root:lang(ar) .fold strong { font-size: 4rem; }
+  .order { align-self: start; padding: 0 2.5rem 2rem; }
+  .order > p:first-child { font-size: 1.625rem; }
+  .list { padding: 3rem 2.5rem 4rem; }
+  .list ul { justify-content: center; gap: .75rem 2rem; }
+  .item img { width: 5.5rem; height: 5.5rem; }
+  .item strong { font-size: 4.25rem; }
+  .root:lang(ar) .item strong { font-size: 4.75rem; }
+  .item small { font-size: 1.125rem; }
+}

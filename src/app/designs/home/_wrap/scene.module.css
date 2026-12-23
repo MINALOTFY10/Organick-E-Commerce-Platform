@@ -1,0 +1,34 @@
+.scene { position: absolute; inset: 0; overflow: clip; }
+.scene:dir(rtl) { transform: scaleX(-1); }
+.outlines { position: absolute; }
+
+/* Phone: the food is in the middle of the space above the tear */
+.photo, .food { --wide: 150vw; position: absolute; left: calc(50vw - var(--x) * var(--wide)); top: calc(var(--tear) / 2 + 3vw - var(--y) * var(--wide) / 1.5); width: var(--wide); opacity: 0; transition: opacity .4s; }
+.photo img, .food img { display: block; width: 100%; height: auto; }
+.photo[data-on], .food[data-on] { opacity: 1; }
+.shadow { filter: drop-shadow(.4rem .9rem .9rem #070b2eb3); }
+.food:not([data-whole]) { display: none; }
+
+/* Paper throws a shadow on what is under it */
+.lift { position: absolute; inset: 0; filter: drop-shadow(0 0 1.1rem #070b2e8c); }
+.sheet, .flapSheet { position: absolute; inset: 0; background: #fff; }
+.sheet { clip-path: polygon(var(--sheet-across)); }
+.ink { background: var(--blue); clip-path: polygon(var(--ink-across)); }
+
+.flap { visibility: hidden; transform: translateY(-105%); transition: transform .6s cubic-bezier(.6, 0, .2, 1), visibility 0s .6s; }
+.flapSheet { clip-path: polygon(var(--flap-across)); }
+.flapInk img { opacity: .6; }
+.flapInk { background: repeating-conic-gradient(from -5deg at 50% 0%, var(--pink) 0 9deg, var(--tint) 9deg 18deg); clip-path: polygon(var(--flap-ink-across)); }
+[data-folded] > .scene .food { opacity: 0; transition: opacity .1s .15s; }
+[data-folded] > .scene .flap { visibility: visible; transform: none; transition-delay: 0s; }
+
+@media (min-width: 60rem) {
+  .photo, .food { --wide: max(var(--width) * 1vw, var(--tall) * 1.6); left: calc(var(--shift) * var(--wide)); top: calc(50% - var(--y) * var(--wide) / 1.5); }
+  .food:not([data-whole]) { display: block; }
+  .sheet { clip-path: polygon(var(--sheet-down)); }
+  .ink { clip-path: polygon(var(--ink-down)); }
+  .flap { transform: translateX(-65%); }
+  .flapSheet { clip-path: polygon(var(--flap-down)); }
+  .flapInk { background: repeating-conic-gradient(from -5deg at 0% 50%, var(--pink) 0 9deg, var(--tint) 9deg 18deg); clip-path: polygon(var(--flap-ink-down)); }
+}
+@media (prefers-reduced-motion: reduce) { .photo, .food, .flap { transition: none; } }
