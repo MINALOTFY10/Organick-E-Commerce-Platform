@@ -5,8 +5,8 @@ import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import ProductGrid from "@/app/products/_components/product-grid";
 import ProductPagination from "@/app/products/_components/product-pagination";
 import { Product } from "@/types/product";
+import type { ProductSortBy } from "@/lib/api/catalog";
 
-export type SortBy = "featured" | "price_asc" | "price_desc" | "best_rated";
 
 interface Props {
   products: Product[];
@@ -18,7 +18,7 @@ interface Props {
     category: string;
     minPrice: number;
     maxPrice: number;
-    sortBy: SortBy;
+    sortBy: ProductSortBy;
   };
   favouritedIds: string[];
 }

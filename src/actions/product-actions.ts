@@ -8,44 +8,6 @@ import { tryCatch } from "@/lib/action-utils";
 import * as db from "@/lib/data/product";
 import type { ActionResult } from "@/types/action-result";
 
-// Re-export the filter params type so callers don't need to import from lib/data
-export type { ProductFilterParams } from "@/lib/data/product";
-
-// ── Public queries (no auth required) ────────────────────────────────────────
-
-/** Paginated, filtered product list for the public /products page. */
-export async function getFilteredProducts(params: db.ProductFilterParams = {}) {
-  return db.findFilteredProducts(params);
-}
-
-/** All products mapped to the UI type (cached per render). */
-export const getProducts = cache(() => db.findProducts());
-
-/** Most recent N products — home page hero section. */
-export async function getFeaturedProducts(take = 8) {
-  return db.findFeaturedProducts(take);
-}
-
-/** Products from specific categories — home page offer section. */
-export async function getProductsByCategoryNames(
-  categoryNames: string[],
-  takePerCategory = 2,
-) {
-  return db.findProductsByCategoryNames(categoryNames, takePerCategory);
-}
-
-/** Single product by id. */
-export async function getProductById(id: string) {
-  return db.findProductById(id);
-}
-
-/** Related products in the same category.
- *  Pass `categoryId` when already known to save a DB round trip.
- */
-export async function getRelatedProducts(productId: string, categoryId?: string) {
-  return db.findRelatedProducts(productId, categoryId);
-}
-
 // ── Admin queries ─────────────────────────────────────────────────────────────
 
 /** All products with category + order count — admin product table (cached per render). */

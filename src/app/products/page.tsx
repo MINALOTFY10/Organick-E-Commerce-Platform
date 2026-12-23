@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { getFilteredProducts } from "@/actions/product-actions";
-import { getCategoryNames } from "@/actions/category-actions";
-import { getUserFavourites } from "@/actions/favourite-actions";
-import { getServerSession } from "@/lib/auth-utils";
+import { getCategories, getProducts, type ProductSortBy } from "@/lib/api/catalog";
 
 import SectionHeader from "@/components/section-header";
 
@@ -20,69 +17,56 @@ export const metadata: Metadata = {
 };
 import ShopBannerImg from "@/../public/img/ShopBanner.png";
 import LoadingPage from "@/components/ui/loading-page";
-import ProductPageView, { SortBy } from "./_components/products-page-view";
+import ProductPageView from "./_components/products-page-view";
 
-interface PageProps {
-  searchParams: {
-    search?: string;
-    category?: string;
-    minPrice?: string;
-    maxPrice?: string;
-    sortBy?: string;
-    page?: string;
-  };
+const MAX_PRICE_FILTER = 1000;
+
+interface SearchParams {
+  search?: string;
+  category?: string;
+  minPrice?: string;
+  maxPrice?: string;
+  sortBy?: string;
+  page?: string;
 }
 
-async function ProductsSection({ params }: { params: PageProps["searchParams"] }) {
-
+async function ProductsSection({ params }: { params: SearchParams }) {
   const filters = {
     search: params.search || "",
     category: params.category || "all",
-    minPrice: params.minPrice ? Number(params.minPrice) : 0,
-    maxPrice: params.maxPrice ? Number(params.maxPrice) : 1000,
-    sortBy: (params.sortBy || "featured") as SortBy,
+    minPrice: Number(params.minPrice) || 0,
+    maxPrice: Number(params.maxPrice) || MAX_PRICE_FILTER,
+    sortBy: (params.sortBy || "featured") as ProductSortBy,
   };
-  const currentPage = params.page ? Number(params.page) : 1;
+  const currentPage = Math.max(1, Math.trunc(Number(params.page)) || 1);
 
-  let products = [] as any[];
-  let totalPages = 0;
-  let categories: { id: string; name: string }[] = [];
-
-  if (filters.search || (filters.category && filters.category !== "all")) {
-    const results = await getFilteredProducts({
-      search: filters.search || undefined,
-      category: filters.category !== "all" ? filters.category : undefined,
-      minPrice: filters.minPrice,
-      maxPrice: filters.maxPrice,
+  const [result, categories] = await Promise.all([
+    getProducts({
+      search: filters.search,
+      category: filters.category,
+      // The slider limits mean "no limit", so they are not sent to the API.
+      minPrice: filters.minPrice > 0 ? filters.minPrice : undefined,
+      maxPrice: filters.maxPrice < MAX_PRICE_FILTER ? filters.maxPrice : undefined,
       sortBy: filters.sortBy,
       page: currentPage,
-    });
-    products = results.products;
-    totalPages = results.totalPages;
-    categories = results.categories;
-  } else {
-    // Provide category list so the UI can show available categories, but do not return product data.
-    categories = await getCategoryNames();
-  }
-
-  const session = await getServerSession();
-  const favouritedIds: string[] = session?.user?.id
-    ? (await getUserFavourites(session.user.id)).map((f) => f.product.id)
-    : [];
+    }),
+    getCategories(),
+  ]);
 
   return (
     <ProductPageView
-      products={products}
+      products={result.products}
       categories={categories}
-      totalPages={totalPages}
+      totalPages={result.totalPages}
       currentPage={currentPage}
       filters={filters}
-      favouritedIds={favouritedIds}
-      />
+      // Favourites need the signed-in customer; they come back with API sign-in.
+      favouritedIds={[]}
+    />
   );
 }
 
-export default async function ProductsPage(props: PageProps) {
+export default async function ProductsPage(props: { searchParams: Promise<SearchParams> }) {
   const params = await props.searchParams;
   const categoryTitle = params.category || "Our Collection";
   return (

@@ -201,7 +201,7 @@ export async function ProductSection({ params }: { params: Promise<{ id: string 
               <div className="flex items-center justify-between p-4 bg-[#0f2920] rounded-lg">
                 <div>
                   <p className="text-sm text-gray-400">Avg. Order Value</p>
-                  <p className="text-2xl font-bold text-white mt-1">{totalOrders > 0 ? formatCents(Math.round(totalRevenue / totalOrders)) : "$0.00"}</p>
+                  <p className="text-2xl font-bold text-white mt-1">{totalOrders > 0 ? formatCents(Math.round(totalRevenue / totalOrders)) : formatCents(0)}</p>
                 </div>
                 <div className="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center">
                   <svg className="w-6 h-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -22,7 +22,8 @@ export default function ProductItem({ product, className, isFavourited = false }
   const [loading, setLoading] = useState(false);
 
   const isSoldOut = product.stock === 0;
-  const isNew = BUILD_TIME_NOW_MS - new Date(product.createdAt).getTime() < NEW_PRODUCT_THRESHOLD_MS;
+  const isNew =
+    product.createdAt !== undefined && BUILD_TIME_NOW_MS - product.createdAt.getTime() < NEW_PRODUCT_THRESHOLD_MS;
 
   const handleAdd = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -51,7 +52,7 @@ export default function ProductItem({ product, className, isFavourited = false }
   };
 
   return (
-    <Link href={`/products/${product.id}`} className={`block h-full ${className}`}>
+    <Link href={`/products/${product.slug}`} className={`block h-full ${className}`}>
       <article className="group relative flex flex-col bg-white rounded-lg overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300 hover:-translate-y-0.5 h-full cursor-pointer">
         {/* Top row: sold-out badge (left) + heart (right) */}
         <div className="flex items-center justify-between px-2 sm:px-3 pt-3 pb-1">

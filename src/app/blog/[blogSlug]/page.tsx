@@ -1,10 +1,9 @@
 import BlogPost from "@/app/blog/_components/blog-post";
-import { mapRowBlogToBlog } from "@/mappers/blog-mapper";
 import { Suspense } from "react";
-import { getBlogById } from "@/actions/blog-actions";
+import { notFound } from "next/navigation";
+import { getBlogPostBySlug } from "@/lib/api/blog";
 import LoadingPage from "@/components/ui/loading-page";
 import type { Metadata } from "next";
-import { findBlogById } from "@/lib/data/blog";
 
 interface PostProps {
   params: Promise<{
@@ -14,13 +13,11 @@ interface PostProps {
 
 export async function generateMetadata({ params }: PostProps): Promise<Metadata> {
   const { blogSlug } = await params;
-  const rawPost = await findBlogById(blogSlug);
+  const post = await getBlogPostBySlug(blogSlug);
 
-  if (!rawPost) {
+  if (!post) {
     return { title: "Post Not Found" };
   }
-
-  const post = mapRowBlogToBlog(rawPost);
   const images = post.heroImage
     ? [{ url: post.heroImage, alt: post.title }]
     : [];
@@ -45,10 +42,10 @@ export async function generateMetadata({ params }: PostProps): Promise<Metadata>
   };
 }
 
-export async function PostSection({ params }: PostProps) {
-  const resolvedParams = await params;
-  const blogSlug = resolvedParams.blogSlug;
-  const post = await getBlogById(blogSlug).then((data) => mapRowBlogToBlog(data));
+async function PostSection({ params }: PostProps) {
+  const { blogSlug } = await params;
+  const post = await getBlogPostBySlug(blogSlug);
+  if (!post) notFound();
 
   return <BlogPost post={post} />;
 }

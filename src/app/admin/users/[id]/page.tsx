@@ -169,7 +169,7 @@ export async function UserFetcher({ params }: { params: Promise<{ id: string }> 
               <div className="flex justify-between p-4 bg-[#0f2920] rounded-lg">
                 <span className="text-gray-400">Avg Order</span>
                 <span className="text-white font-bold">
-                  {totalOrders ? formatCents(Math.round(totalSpent / totalOrders)) : "$0.00"}
+                  {totalOrders ? formatCents(Math.round(totalSpent / totalOrders)) : formatCents(0)}
                 </span>
               </div>
             </div>

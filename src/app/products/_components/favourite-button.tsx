@@ -14,22 +14,19 @@ interface FavouriteButtonProps {
   className?: string;
 }
 
-function FavouriteToast({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+// Mounted only while visible, so it never renders on the server (a portal there
+// caused a hydration error).
+function FavouriteToast({ onClose }: { onClose: () => void }) {
   useEffect(() => {
-    if (!visible) return;
     const id = setTimeout(onClose, 4000);
     return () => clearTimeout(id);
-  }, [visible, onClose]);
-
-  if (typeof window === "undefined") return null;
+  }, [onClose]);
 
   return createPortal(
     <div
       role="status"
       aria-live="polite"
-      className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-9999 flex items-center gap-3 bg-white border border-gray-100 shadow-lg rounded-2xl px-5 py-3.5 transition-all duration-300 ease-in-out ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
-      }`}
+      className="fixed bottom-6 left-1/2 -translate-x-1/2 z-9999 flex items-center gap-3 bg-white border border-gray-100 shadow-lg rounded-2xl px-5 py-3.5 animate-[fadeIn_0.3s_ease-out]"
     >
       <Heart size={18} className="fill-red-500 text-red-500 shrink-0" strokeWidth={1.5} />
       <span className="text-md text-gray-700 font-medium whitespace-nowrap">
@@ -106,7 +103,7 @@ export default function FavouriteButton({
           className={favourited ? "fill-red-500" : "fill-none"}
         />
       </button>
-      <FavouriteToast visible={showToast} onClose={() => setShowToast(false)} />
+      {showToast && <FavouriteToast onClose={() => setShowToast(false)} />}
     </>
   );
 }

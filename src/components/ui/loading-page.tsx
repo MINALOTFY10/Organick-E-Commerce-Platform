@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Leaf } from "lucide-react";
+import SlowServerNotice from "@/components/ui/slow-server-notice";
 
 const LoadingPage: React.FC = () => {
   return (
@@ -36,6 +37,7 @@ const LoadingPage: React.FC = () => {
         >
           Loading...
         </p>
+        <SlowServerNotice />
       </div>
     </div>
   );

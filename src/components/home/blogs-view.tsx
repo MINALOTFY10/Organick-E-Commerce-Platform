@@ -1,8 +1,6 @@
 import NewTaglineImg from "@/../public/img/news-tagline.png";
 import Image from "next/image";
 import TransparentButton from "@/components/ui/transparent-button";
-import { getRecentBlogs } from "@/actions/blog-actions";
-import { mapRowBlogToBlog } from "@/mappers/blog-mapper";
 import BlogList from "@/app/blog/_components/blog-list";
 import Blog from "@/types/blog";
 import Link from "next/link";
@@ -11,7 +9,7 @@ interface BlogsViewProps {
   blogs: Blog[];
 }
 
-export default async function BlogsView({ blogs }: BlogsViewProps) {
+export default function BlogsView({ blogs }: BlogsViewProps) {
   return (
     <section className="bg-white mt-10 mb-10 px-4 sm:px-6 md:px-12 lg:px-16">
       <div className="max-w-7xl mx-auto">
