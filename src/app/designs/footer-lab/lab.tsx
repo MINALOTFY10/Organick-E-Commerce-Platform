@@ -16,8 +16,8 @@ import { WrapMaker } from "../home/_wrap/wrap-maker";
 import { WRAPS } from "../home/_wrap/wraps";
 import s from "./lab.module.css";
 
-export type Version = "a" | "b" | "c";
-const NAMES: Record<Version, string> = { a: "Tied in", b: "At your door", c: "Good night" };
+export type Version = "original" | "simple" | "a" | "b" | "c";
+const NAMES = { original: "Your original", simple: "With the orange" };
 
 export function Lab({ version, fontClass, children }: { version: Version; fontClass: string; children: React.ReactNode }) {
   const { lang, dir } = useShop();
@@ -36,7 +36,7 @@ export function Lab({ version, fontClass, children }: { version: Version; fontCl
       {children}
       <OrderBar />
       <nav className={s.switch} aria-label="Test versions" lang="en" dir="ltr">
-        {(["a", "b", "c"] as const).map((name) => <Link key={name} href={`/designs/footer-lab/${name}`} scroll={false} aria-current={name === version || undefined}><b>{name.toUpperCase()}</b> {NAMES[name]}</Link>)}
+        {(["original", "simple"] as const).map((name) => <Link key={name} href={`/designs/footer-lab/${name}`} scroll={false} aria-current={name === version || undefined}><b>{NAMES[name]}</b></Link>)}
       </nav>
     </div>
   );
