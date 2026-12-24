@@ -1,0 +1,20 @@
+/* THROWAWAY */
+.footer { --ground: var(--blue); }
+.name { position: relative; isolation: isolate; padding-block: 43vw 13vw; font-family: var(--font-rakkas), serif; font-size: 20vw; line-height: 1; color: var(--pink); text-align: center; white-space: nowrap; }
+.name:lang(ar) { padding-block: 47vw 13vw; font-size: 24vw; }
+.letter { position: relative; padding-inline: .13em; color: transparent; }
+.letter:lang(ar) { padding-inline: .1em .06em; }
+/* The size counts in letters, so the bunch keeps its place in every size */
+.all, .near { --wide: 2.2em; --string: .3em; position: absolute; left: 50%; top: calc(var(--string) - .54 * var(--wide)); width: var(--wide); margin-inline-start: 0; translate: calc(-50% + .015 * var(--wide)) 0; filter: drop-shadow(.02em .05em .05em #070b2e99); }
+.all { z-index: -1; }
+.near { z-index: 1; }
+.all img, .near img { display: block; width: 100%; height: auto; }
+.star { --star-size: 7rem; inset-inline-start: 1rem; inset-block-start: 9vw; }
+@media (min-width: 60rem) {
+  .name { padding-block: 16.5vw 3vw; font-size: 22vw; }
+  .name:lang(ar) { padding-block: 18vw 3.5vw; font-size: 26vw; }
+  .letter { padding-inline: .1em; }
+  .letter:lang(ar) { padding-inline: .08em .05em; }
+  .all, .near { --wide: 1.65em; --string: .36em; }
+  .star { --star-size: 11.5vw; inset-inline: auto 3.5vw; inset-block-start: 5vw; }
+}

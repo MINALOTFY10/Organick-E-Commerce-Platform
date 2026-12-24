@@ -1,0 +1,30 @@
+/* THROWAWAY */
+.footer { --ground: var(--blue); }
+.title { padding: calc(4vw + 1.75rem) var(--edge) 0; font-size: 20.5vw; line-height: .95; color: var(--pink); white-space: pre-line; }
+.title:lang(ar) { font-size: 27vw; line-height: 1.05; }
+/* The photo: --wide is its width. The papers on the bag count in the same size */
+.hand { --wide: 90vw; position: relative; width: var(--wide); margin-block: 5vw 2rem; aspect-ratio: 940 / 1080; transition: translate 1s cubic-bezier(.2, .8, .3, 1); }
+.photo { position: absolute; inset: 0; pointer-events: none; filter: drop-shadow(.6rem 1.2rem 1rem #070b2e8c); }
+.photo:dir(rtl) { transform: scaleX(-1); }
+.photo img { display: block; width: 100%; height: auto; }
+.footer[data-waiting] .hand { translate: -105% 0; }
+.footer[data-waiting] .hand:dir(rtl) { translate: 105% 0; }
+.label, .tag { position: absolute; isolation: isolate; rotate: -7deg; color: var(--blue); }
+.label:dir(rtl), .tag:dir(rtl) { rotate: 7deg; }
+.label { inset-inline-start: 41.5%; inset-block-start: 50%; width: 46%; padding: calc(var(--wide) * .035) calc(var(--wide) * .04); font-weight: 700; font-size: calc(var(--wide) * .037); line-height: 1.35; }
+.label b { display: block; margin-block-end: .1em; font-family: var(--font-rakkas), serif; font-weight: 400; font-size: 2.2em; line-height: 1.05; }
+.label:lang(ar) b { font-size: 2.6em; }
+/* It covers a number that somebody wrote on the bag */
+.tag { inset-inline-start: 35%; inset-block-start: 26.5%; width: 21%; padding-block: calc(var(--wide) * .016); font-family: var(--font-rakkas), serif; font-size: calc(var(--wide) * .042); line-height: 1.2; text-align: center; rotate: -12deg; }
+.tag:dir(rtl) { rotate: 12deg; }
+.label::before, .tag::before { content: ""; position: absolute; z-index: -2; inset: 0; background: #fff; clip-path: polygon(var(--label)); }
+.paper { z-index: -1; background: var(--pink); clip-path: polygon(var(--label-ink)); }
+.star { --star-size: 7rem; inset-inline-start: 1rem; inset-block-start: calc(118vw + 1rem); }
+.star:lang(ar) { inset-block-start: calc(130vw + 1rem); }
+@media (min-width: 60rem) {
+  .title, .title:lang(ar) { padding: 0; margin-inline: 43.5vw var(--edge); padding-block: 8.5vw 11.5vw; font-size: 11.5vw; line-height: 1; }
+  .title:lang(ar) { font-size: 16vw; line-height: 1.06; padding-block: 5.5vw 4vw; }
+  .hand { --wide: 37vw; position: absolute; inset-block-start: -1.5vw; margin: 0; }
+  .star, .star:lang(ar) { --star-size: 11.5vw; inset-inline: auto 5vw; inset-block-start: 28.5vw; }
+}
+@media (prefers-reduced-motion: reduce) { .hand { transition: none; } .footer[data-waiting] .hand.hand { translate: none; } }

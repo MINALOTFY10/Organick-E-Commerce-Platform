@@ -1,0 +1,5 @@
+/* THROWAWAY test page */
+.switch { position: fixed; z-index: 60; inset-block-end: calc(1rem + var(--bar, 0rem)); left: 50%; translate: -50% 0; display: flex; gap: .25rem; padding: .25rem; border-radius: 2rem; background: #fff; box-shadow: 0 2px 12px #070b2e66; }
+.switch a { display: flex; align-items: center; gap: .35rem; min-height: 2.75rem; padding-inline: 1rem; border-radius: 2rem; color: var(--blue); font-size: .9375rem; font-weight: 700; white-space: nowrap; }
+.switch a[aria-current] { background: var(--blue); color: #fff; }
+@media (max-width: 59.99rem) { .switch a { padding-inline: .7rem; font-size: .8125rem; } }

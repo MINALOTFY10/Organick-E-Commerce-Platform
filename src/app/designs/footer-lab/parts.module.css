@@ -1,0 +1,20 @@
+/* THROWAWAY. Each version gives --ground */
+.footer { --top: 2vw; position: relative; z-index: 2; margin-block-start: -4vw; color: #fff; }
+.lift { position: absolute; z-index: -1; inset: 0; filter: drop-shadow(0 0 1.1rem #070b2e8c); }
+.sheet { position: absolute; inset: 0; background: #fff; clip-path: polygon(var(--sheet)); }
+.print { background: var(--ground); clip-path: polygon(var(--ink)); }
+.facts { position: relative; display: grid; gap: .25rem; padding: 0 var(--edge) calc(5.5rem + var(--bar, 0rem)); font-weight: 700; }
+.facts small { margin-block-start: .5rem; font-size: .9375rem; font-weight: 500; }
+.brand { font-family: var(--font-rakkas), serif; font-weight: 400; font-size: 2.25rem; line-height: 1.3; color: var(--pink); }
+.star { --star-size: 8rem; position: absolute; z-index: 3; display: grid; place-content: center; width: var(--star-size); aspect-ratio: 1; clip-path: var(--star); background: #fff; color: var(--blue); text-align: center; rotate: 8deg; transition: rotate .3s; }
+.star b { max-width: 4.6em; text-wrap: balance; font-family: var(--font-rakkas), serif; font-weight: 400; font-size: calc(var(--star-size) * .165); line-height: 1.05; }
+.star:lang(ar) b { font-size: calc(var(--star-size) * .21); line-height: 1.15; }
+.star:hover { rotate: -4deg; }
+.star.star:focus-visible { background: var(--pink); color: var(--deep); }
+@media (min-width: 60rem) {
+  .star { --star-size: 11.5vw; }
+  .facts { grid-template-columns: repeat(3, auto) 1fr; align-items: baseline; gap: 0 2.5rem; padding-block-end: 2rem; }
+  .facts:has(.brand) { grid-template-columns: repeat(4, auto) 1fr; }
+  .facts small { margin: 0; text-align: end; text-wrap: balance; }
+}
+@media (prefers-reduced-motion: reduce) { .star { transition: none; } }

@@ -1,0 +1,30 @@
+/* THROWAWAY */
+.footer { --ground: var(--deep); overflow-x: clip; }
+/* The place of the moon. The small stars stand around it */
+.night { position: relative; width: 68vw; aspect-ratio: 1; margin: 1.5rem auto 2rem; }
+.night i { --size: 1.5rem; position: absolute; width: var(--size); aspect-ratio: 1; background: var(--pink); clip-path: polygon(50% 0, 60% 38%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0 50%, 40% 38%); }
+.night i:nth-child(1) { inset-inline-start: -13%; inset-block-start: 16%; } .night i:nth-child(2) { --size: 1rem; inset-inline-start: -6%; inset-block-start: 74%; } .night i:nth-child(3) { --size: 2.25rem; inset-inline-start: 101%; inset-block-start: 4%; }
+.night i:nth-child(4) { --size: 1rem; inset-inline-start: 107%; inset-block-start: 45%; } .night i:nth-child(5) { --size: 1.5rem; inset-inline-start: 98%; inset-block-start: 88%; }
+.title { position: relative; padding: calc(4vw + 1.75rem) var(--edge) 0; font-size: 18.4vw; line-height: 1; color: var(--pink); white-space: pre-line; }
+.title:lang(ar) { font-size: 27vw; line-height: 1.05; }
+/* It rolls: the way it goes is 80 of its own hundredths of the screen, and one turn is 3.14 times its width */
+.moon { --way: 90vw; --turn: 152deg; position: absolute; inset: 0; transition: translate 1.7s cubic-bezier(.25, .7, .3, 1); filter: drop-shadow(0 0 3.5rem #ffa6b873); }
+.wheel { position: absolute; inset: calc(50% - 50% / .925); transition: rotate 1.7s cubic-bezier(.25, .7, .3, 1); }
+.wheel img { display: block; width: 100%; height: 100%; filter: saturate(1.12) contrast(1.04); }
+.footer[data-waiting] .moon { translate: var(--way) 0; }
+.footer[data-waiting] .moon:dir(rtl) { translate: calc(-1 * var(--way)) 0; }
+.footer[data-waiting] .wheel { rotate: var(--turn); }
+.footer[data-waiting] .wheel:dir(rtl) { rotate: calc(-1 * var(--turn)); }
+.moon .star { --star-size: 50%; inset: 25%; width: var(--star-size); }
+.moon .star b { font-size: 5.8vw; }
+.moon .star:lang(ar) b { font-size: 7vw; }
+@media (min-width: 60rem) {
+  .title { padding-block: 9.5vw 7.5vw; font-size: 11.8vw; line-height: 1.02; }
+  .title:lang(ar) { font-size: 17vw; line-height: 1.05; padding-block: 5.5vw 2vw; }
+  .night { position: absolute; width: 27vw; inset-inline-end: 5.5vw; inset-block-start: 6.5vw; margin: 0; }
+  .night i { scale: 1.3; }
+  .moon { --way: 40vw; --turn: 170deg; }
+  .moon .star b { font-size: 2.3vw; }
+  .moon .star:lang(ar) b { font-size: 2.8vw; }
+}
+@media (prefers-reduced-motion: reduce) { .moon, .wheel { transition: none; } .footer[data-waiting] :is(.moon, .wheel) { translate: none; rotate: none; } }
