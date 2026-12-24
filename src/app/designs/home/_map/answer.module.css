@@ -1,0 +1,13 @@
+/* The name is as large as its number of letters allows. The two lines stand together in the middle of their place, so a small name leaves no hole. */
+.answer { --most: 34vw; --line: .9; --wide: calc(100vw - 2 * var(--edge)); position: absolute; inset: 1.25rem var(--edge) auto; display: grid; align-content: center; height: 47vw; pointer-events: none; }
+.answer:lang(ar) { --most: 29vw; --line: 1.08; inset-block-start: calc(1.25rem + 5.5vw); height: 59vw; }
+.name { font-size: min(var(--most), calc(var(--wide) / var(--letters))); line-height: var(--line); white-space: nowrap; }
+.time { font-size: calc(var(--wide) / 5.65); line-height: 1; white-space: nowrap; }
+/* The hamza under a name such as إمبابة must not touch the line below it */
+.time:lang(ar) { padding-block-start: .23em; font-size: calc(var(--wide) / 4.2); line-height: 1.2; }
+
+@media (min-width: 60rem) {
+  .answer { --most: 17vw; --wide: 47vw; inset-block: 0 4.6vw; height: auto; }
+  .answer:lang(ar) { --most: 13vw; inset-block: 1.6vw 4.1vw; height: auto; }
+  .time:lang(ar) { padding-block-start: .1em; font-size: 8.4vw; }
+}

@@ -1,0 +1,28 @@
+/* --row is the height of one line of names */
+.picker { --row: 2.875rem; --letter: 1.75rem; }
+.search { display: flex; align-items: center; gap: .625rem; padding-inline: 1.25rem; border-radius: 2rem; background: #fff; }
+.search input { flex: 1; min-width: 0; min-height: 3.25rem; background: none; font-size: 1.0625rem; font-weight: 500; color: var(--deep); }
+.search input:focus { outline: none; }
+.search:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; }
+.search input::placeholder { color: #4a55a0; opacity: 1; }
+.areas { margin-block-start: 1rem; margin-inline: -.75rem; }
+.areas label { position: relative; isolation: isolate; display: inline-grid; place-items: center; min-height: var(--row); margin-inline-end: .25rem; padding-inline: .75rem; font-family: var(--font-rakkas), serif; font-size: var(--letter); line-height: 1; vertical-align: top; cursor: pointer; transition: color .2s; }
+/* The chosen one is a label on blue paper */
+.areas label::before { content: ""; position: absolute; z-index: -1; inset: 2px 0; background: #0000; clip-path: polygon(var(--scrap)); transition: background .2s; }
+.areas label:hover::before { background: var(--tint); }
+.areas label:has(:checked) { color: #fff; }
+.areas label:has(:checked)::before { background: var(--blue); }
+.areas label:has(:focus-visible) { outline: 3px solid var(--deep); outline-offset: -1px; }
+.areas input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.areas p { padding: .625rem .75rem; }
+
+@media (min-width: 60rem) {
+  /* The search is the first thing on the first line, and the names run on after it. Room for three lines, so the page does not jump while you search */
+  .picker { --row: max(2.875rem, 3.1vw); --letter: clamp(1.75rem, 2.3vw, 2.75rem); display: flow-root; }
+  .picker:lang(ar) { --row: max(3rem, 3.4vw); --letter: clamp(1.875rem, 2.5vw, 3rem); }
+  .search { float: inline-start; width: 24vw; height: calc(var(--row) - .2vw); margin-inline-end: 1.5vw; }
+  .search:lang(ar) { height: calc(var(--row) - .7vw); }
+  .search input { min-height: 0; }
+  .areas { min-height: calc(3 * var(--row)); margin-block-start: 0; }
+  .areas label { margin-inline-end: .35vw; }
+}

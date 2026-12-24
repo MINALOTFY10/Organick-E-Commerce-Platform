@@ -1,0 +1,9 @@
+/* 36 of the 124 units wide, with its middle on the middle of the drawing. The rest is a transform */
+.orange { position: absolute; width: calc(100% * 36 / 124); aspect-ratio: 1; left: calc(100% * 44 / 124); top: calc(100% * 24 / 84); pointer-events: none; filter: drop-shadow(.35rem .8rem .6rem #070b2e73) drop-shadow(0 .1rem .12rem #070b2e66); will-change: transform; }
+/* The orange is 92.5% of the width of its photo */
+.wheel { position: absolute; inset: calc(50% - 50% / .925); will-change: transform; }
+.wheel img { display: block; width: 100%; height: 100%; filter: saturate(1.12) contrast(1.04); }
+.star { position: absolute; inset: 25%; display: grid; place-items: center; background: var(--blue); clip-path: var(--star); color: #fff; font-family: var(--font-rakkas), serif; font-weight: 400; font-size: 8vw; line-height: 1; scale: 0; rotate: -40deg; transition: scale .12s, rotate .12s; }
+.star[data-arrived] { scale: 1; rotate: 0deg; transition: scale .4s cubic-bezier(.3, 1.7, .5, 1), rotate .4s cubic-bezier(.3, 1.4, .5, 1); }
+@media (min-width: 60rem) { .star { font-size: 3.7vw; } }
+@media (prefers-reduced-motion: reduce) { .star, .star[data-arrived] { transition: none; } }

@@ -1,0 +1,14 @@
+.drawing { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; direction: ltr; }
+.nile { fill: var(--pink); fill-rule: evenodd; }
+.streets, .highways { fill: none; stroke: var(--blue); vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.streets { stroke-width: 1.5px; opacity: .5; }
+.highways { stroke-width: 3.5px; opacity: .7; }
+.route { fill: none; stroke: var(--blue); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; }
+.drawing text { font-family: var(--font-tajawal), sans-serif; font-weight: 700; font-size: 4.3px; text-anchor: middle; fill: var(--deep); stroke: var(--blush); stroke-width: 1.5; stroke-linejoin: round; paint-order: stroke fill; }
+.other { cursor: pointer; }
+.other circle { fill: var(--deep); }
+.other:hover text { fill: var(--blue); }
+.shop circle { fill: #fff; stroke: var(--deep); stroke-width: 1.7; }
+.goal { opacity: 0; transition: opacity .12s; }
+.goal[data-arrived] { opacity: 1; transition: opacity .3s .1s; }
+.drawing :is(.shop, .goal) text { font-family: var(--font-rakkas), serif; font-weight: 400; font-size: 6.6px; }

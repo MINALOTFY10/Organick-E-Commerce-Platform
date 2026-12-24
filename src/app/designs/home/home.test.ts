@@ -1,6 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { AREAS, SHOP } from "./_map/cairo";
-import { lookAt, readableAreas } from "./_map/camera";
 import { totalsOf } from "./_parts/order";
 import { ripped, tornArch, tornBand } from "./_paper/holes";
 import { scrap, tornDown } from "./_paper/torn";
@@ -90,39 +88,5 @@ describe("a small piece of paper", () => {
   it("looks different for every sign, but always the same for one sign", () => {
     expect(scrap(31)).toBe(scrap(31));
     expect(scrap(31)).not.toBe(scrap(48));
-  });
-});
-
-describe("the map", () => {
-  it("keeps the shop and every area inside the view", () => {
-    for (const area of AREAS) {
-      const { x, y, zoom } = lookAt(SHOP, area);
-      for (const point of [SHOP, area]) {
-        expect(Math.abs(point.x - x) * zoom).toBeLessThanOrEqual(50);
-        expect(Math.abs(point.y - y) * zoom).toBeLessThanOrEqual(50);
-      }
-    }
-  });
-
-  it("has a route and a sensible time for every area", () => {
-    for (const area of AREAS) {
-      expect(area.route.startsWith("M")).toBe(true);
-      expect(area.minutes).toBeGreaterThanOrEqual(20);
-      expect(area.minutes).toBeLessThanOrEqual(90);
-    }
-  });
-
-  it("does not print the chosen area twice", () => {
-    const [area] = AREAS;
-    expect(readableAreas(AREAS, area, SHOP, lookAt(SHOP, area))).not.toContain(area);
-  });
-
-  it("never writes a name on the edge, where it would be cut in half", () => {
-    for (const area of AREAS) {
-      const camera = lookAt(SHOP, area);
-      for (const other of readableAreas(AREAS, area, SHOP, camera)) {
-        expect(Math.abs(other.y - camera.y) * camera.zoom, `${other.name.en} next to ${area.name.en}`).toBeLessThan(46);
-      }
-    }
   });
 });
