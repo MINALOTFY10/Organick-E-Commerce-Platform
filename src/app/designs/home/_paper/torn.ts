@@ -93,6 +93,12 @@ export const scrap = (seed: number): string => tornAround(seed, { long: 22, shor
 /** A big sheet. `rim` makes it smaller, so the white of a sheet below shows around it. */
 export const tornSheet = (seed: number, rim = 0): string => tornAround(seed, { long: 34, short: 34, inset: 5 + rim, rough: 1.7 });
 
+/** The white rim of a big sheet, in pixels. */
+export const SHEET_RIM = 4;
+
+/** Big sheets that lie side by side. Each one goes --join over the line between them, so nothing shows through. At the side of the page it goes --out further, so its torn side is not in sight. */
+export const JOIN = { "--join": "9px", "--out": "4px" };
+
 /** A clock hand that points up, in percents of its box: a point at the top, and round behind the pin. */
 export function tornHand(seed: number, rim = 0): string {
   const random = randomFrom(seed), steps = 26;

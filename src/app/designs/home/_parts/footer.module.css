@@ -5,8 +5,9 @@
 .sheet { position: absolute; inset: 0; background: #fff; clip-path: polygon(var(--sheet)); }
 .print { background: var(--blue); clip-path: polygon(var(--ink)); }
 .footer p { position: relative; }
-.footer .name { margin-block-end: 1.75rem; font-family: var(--font-rakkas), serif; font-weight: 400; font-size: 23vw; line-height: 1; color: var(--pink); text-align: center; white-space: nowrap; }
-.footer .name:lang(ar) { margin-block: .75rem 1.25rem; font-size: 28vw; }
+/* The name goes from margin to margin: it is 3.74 times as wide as its letters are high */
+.footer .name { margin-block-end: 1.75rem; font-family: var(--font-rakkas), serif; font-weight: 400; font-size: calc((100vw - 2 * var(--edge)) / 3.74); line-height: 1; color: var(--pink); text-align: center; white-space: nowrap; }
+.footer .name:lang(ar) { margin-block: 1rem 1.25rem; font-size: calc((100vw - 2 * var(--edge)) / 2.72); }
 /* The font has an empty box around its letters that is higher than they are. Cut it, or the page gets longer than its footer */
 .name span { position: relative; display: block; width: fit-content; margin: -.1em auto; padding-block: .1em; overflow-y: clip; }
 /* The orange is a little larger than the dot, so nothing of the dot shows */
@@ -14,7 +15,7 @@
 .footer .demo { margin-block-start: .5rem; font-size: var(--small); font-weight: 500; text-wrap: balance; }
 @media (min-width: 60rem) {
   .footer { grid-template-columns: auto auto 1fr; align-items: baseline; gap: 0 2.5rem; padding: calc(var(--lap) + .5rem) var(--edge) 2rem; font-size: var(--small); }
-  .footer .name, .footer .name:lang(ar) { grid-column: 1 / -1; margin-block: 0 2.75rem; font-size: 23.5vw; }
+  .footer .name, .footer .name:lang(ar) { grid-column: 1 / -1; margin-block: 0 2.75rem; }
   .footer .name:lang(ar) { margin-block: 1.5rem 2.25rem; font-size: 25vw; }
   .footer .demo { margin: 0; text-align: end; }
 }

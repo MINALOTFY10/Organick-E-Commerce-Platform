@@ -2,11 +2,11 @@
 /* We keep the pressed strip in place ourselves. The browser must not do it a second time */
 .section ul { display: flex; flex-direction: column; overflow-anchor: none; }
 /* The grow numbers only work when they stand side by side. They are here so nothing moves when a tablet is turned */
-.section li { --under: 0px; flex-grow: 1; height: calc(5.75rem + var(--under)); }
+.section li { --row: 3.4vw; --over: var(--row); --under: var(--row); --top: calc(var(--row) / 2); flex-grow: 1; height: calc(5.25rem + var(--over) + var(--under)); margin-block-start: calc(-1 * var(--over)); }
+.section li:first-child { --over: 0px; }
 .section li[data-open] { flex-grow: 5.4; height: calc(max(156vw, 33rem) + var(--under)); }
-/* So much of it is under the next section */
+/* --over is the room for its tear, --under is how much of it is under the next one */
 .section li:last-child { --under: var(--lap); }
-.section li + li { box-shadow: 0 -2px 0 #fff; }
 
 .poster, .wide, .tall, .strip { position: absolute; inset: 0; }
 .wide { display: none; }
@@ -22,25 +22,26 @@
 .strip .ink { inset-block-end: calc(-1 * var(--under)); background: var(--ground); }
 .ink img { opacity: var(--fold); }
 .peek { position: absolute; inset-block: 0 calc(-1 * var(--under)); inset-inline: 62% 0; }
-.name { position: absolute; inset-inline-start: var(--edge); inset-block: 0; display: grid; align-content: center; color: var(--name); font-family: var(--font-rakkas), serif; font-size: min(1.9rem, 7.9vw); line-height: 1; }
+.name { position: absolute; inset-inline-start: var(--edge); inset-block: var(--over) 0; display: grid; align-content: center; color: var(--name); font-family: var(--font-rakkas), serif; font-size: min(1.9rem, 7.9vw); line-height: 1; }
 
 .words { --big: 17vw; position: absolute; inset-inline: var(--edge); inset-block-end: calc(1.25rem + var(--under)); }
 .words:lang(ar) { --big: 18vw; }
-.words h3 { margin-block-end: .16em; }
+.words h3 { margin-block-end: .26em; }
+.words:lang(ar) h3 { margin-block-end: .16em; }
 .sticker { inset-inline-end: 1rem; inset-block-start: 9vw; }
 /* Low on the glass, so the cap and the cloth stay in sight */
 .sticker[data-maker="nagy"] { inset-block-start: 55vw; }
 
 @media (max-width: 59.99rem) {
-  /* Stacked strips lie edge to edge: no torn side */
-  .section li > :has(> .strip) { clip-path: none !important; }
-  .section li > :not(:has(> .strip), .sticker) { display: none; }
+  /* Stacked strips are torn along the top, not along the side */
+  .section li > :has(> .strip) { clip-path: polygon(var(--row-ink)) !important; }
+  .section li > :not(:has(> .strip), .sticker) > * { clip-path: polygon(var(--row-sheet)) !important; }
+  .section li:first-child > :has(> .strip) { clip-path: none !important; }
 }
 
 @media (min-width: 60rem) {
   .section ul { flex-direction: row; height: calc(44vw + var(--lap)); }
-  .section li, .section li[data-open] { --under: var(--lap); flex-basis: 0; height: auto; margin-inline-start: -14px; transition: flex-grow .55s cubic-bezier(.5, 0, .2, 1); }
-  .section li + li { box-shadow: none; }
+  .section li, .section li[data-open] { --over: 0px; --under: var(--lap); flex-basis: 0; height: auto; margin-block-start: 0; margin-inline-start: -14px; transition: flex-grow .55s cubic-bezier(.5, 0, .2, 1); }
   /* The first one begins outside the screen, so its torn side does not show */
   .section li:first-child { margin-inline-start: -28px; }
   .wide { display: block; }
@@ -59,7 +60,7 @@
   .words { --big: 6.6vw; inset-block: 0; inset-inline: min(4.6rem, 4.8vw) auto; display: grid; align-content: center; width: 21vw; }
   .words:lang(ar) { --big: 8vw; }
   li:first-child .words { inset-inline-start: calc(var(--edge) + 28px); }
-  .words h3 { margin-block-end: 1.2vw; }
+  .words h3, .words:lang(ar) h3 { margin-block-end: 1.2vw; }
   .section .sticker { --size: 9vw; inset-inline-end: 2vw; inset-block: auto calc(var(--under) + .6vw); }
 }
 @media (prefers-reduced-motion: reduce) { .section li, .poster, .strip > *, .peek img { transition: none !important; } }

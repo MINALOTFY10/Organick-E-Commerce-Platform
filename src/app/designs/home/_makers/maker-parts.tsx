@@ -44,7 +44,7 @@ export function Words({ story, className }: { story: Story; className: string })
   const { t, copy } = useShop();
   const { name, place, craft } = MAKERS[story.maker];
   return (
-    <div className={`${s.words} ${className}`}>
+    <div className={`${s.words} ${className}`} data-maker={story.maker}>
       <h3>{t(name)}</h3>
       <p>{t(story.line)}</p>
       <p className={s.place}>{t(craft)}{copy.comma}{t(place)}</p>

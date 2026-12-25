@@ -9,7 +9,8 @@
 .names { display: grid; justify-items: start; padding-block: .5rem .25rem; }
 .names label { position: relative; display: flex; align-items: baseline; gap: .15em; font-family: var(--font-rakkas), serif; font-size: 20vw; line-height: .98; color: #98a4f7; white-space: nowrap; cursor: pointer; transition: color .2s, opacity .3s; }
 :lang(ar) .names label { font-size: 23vw; line-height: 1.12; }
-:lang(ar) .names { padding-block-start: 1rem; }
+/* The high letters of the first name stay clear of the line above it */
+:lang(ar) .names { padding-block-start: 4.2vw; }
 .names label:hover { color: #fff; }
 .names label:has(:checked) { color: var(--pink); }
 .names input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -40,8 +41,9 @@
   .maker h1 { font-size: calc(var(--size) * .27); }
   .names label, :lang(ar) .names label { font-size: var(--size); }
   :lang(ar) .names label { font-size: calc(var(--size) * 1.02); line-height: 1.08; }
-  .names small { font-size: 1.5rem; }
-  .note { font-size: 1.25rem; }
+  :lang(ar) .names { padding-block-start: calc(var(--size) * .19); }
+  .names small { font-size: max(1.5rem, calc(var(--size) * .165)); }
+  .note { font-size: max(1.25rem, var(--small)); }
   .maker[data-folded] .star { inset-inline-end: calc(74vw - var(--edge) - var(--star-size) / 2); inset-block-start: calc(50% - var(--star-size) / 2); }
 }
 @media (prefers-reduced-motion: reduce) { .star, .names label { transition: none; } }

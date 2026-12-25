@@ -25,8 +25,8 @@
 .words { --big: 16vw; --line: clamp(1rem, 4.6vw, var(--lead)); position: relative; margin-block-start: 1rem; }
 .words:lang(ar) { --big: 17vw; }
 .words h3 { margin-block-end: .16em; }
-/* On the lower corner of the photo, above the name */
-.sticker { inset-inline-end: 1rem; inset-block-start: calc(90.7vw - 7.8rem); }
+/* On the lower corner of the photo, above the name, and clear of the next poster that lies 3vw over this one */
+.sticker { inset-inline-end: calc(3vw + .35rem); inset-block-start: calc(90.7vw - 7.8rem); }
 /* Pink would disappear on pink paper, so there it is blue, like in orange season */
 .wall :is([data-tone="tint"], [data-tone="pink"]) > .sticker { background: var(--blue); color: #fff; }
 

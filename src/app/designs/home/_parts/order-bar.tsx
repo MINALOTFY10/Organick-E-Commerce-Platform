@@ -1,8 +1,12 @@
 "use client";
 
 import { useShop } from "../../_shared/shop-provider";
+import { Ink } from "../_paper/ink";
+import { tornTop } from "../_paper/torn";
 import { useOrder } from "./order-provider";
 import s from "./order-bar.module.css";
+
+const EDGES = { "--sheet": tornTop(0.3, 61), "--ink": tornTop(0.3, 83, 0.45) } as React.CSSProperties;
 
 /** Shows what the order costs so far. It appears with the first item. */
 export function OrderBar() {
@@ -12,6 +16,10 @@ export function OrderBar() {
   const ar = lang === "ar";
   return (
     <aside className={s.bar} aria-label={ar ? "طلبك" : "Your order"} role="status">
+      <div className={s.sheet} style={EDGES} aria-hidden>
+        <div className={s.lift}><div className={s.white} /></div>
+        <Ink className={s.paper} eager />
+      </div>
       <b className={s.count}>{number(count)}</b>
       <p>
         <strong>{price(subtotal)}</strong>{" "}

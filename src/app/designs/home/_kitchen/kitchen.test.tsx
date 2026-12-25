@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { findProduct } from "../../_shared/catalog";
 import { ShopProvider } from "../../_shared/shop-provider";
 import { BREAD, ORANGES } from "../_banner/posters";
+import { JOIN, SHEET_RIM, tornSheet } from "../_paper/torn";
 import { OrderProvider } from "../_parts/order-provider";
 import { isKitchenDesign, KITCHEN_DESIGNS, type KitchenDesign } from "./designs";
 import { FOODS, foodOf, type FoodSlug } from "./foods";
@@ -59,11 +60,33 @@ it("leaves no hole in a row of crates, on a wide screen and on a phone", () => {
   expect(fills(2, CRATES.map(({ half }) => (half ? 1 : 2)))).toBe(0);
 });
 
-it("begins a row of crates where words.module.css says so, because the names there keep the margin of the page", () => {
-  const starts = (row: number, sizes: number[]) => sizes.map((_, at) => at + 1).filter((at) => sizes.slice(0, at - 1).reduce((sum, size) => sum + size, 0) % row === 0);
-  // On a wide screen the first and every third crate. On a phone all but every third.
-  expect(starts(12, CRATES.map(({ columns }) => columns))).toEqual([1, 3, 6, 9]);
-  expect(starts(2, CRATES.map(({ half }) => (half ? 1 : 2)))).toEqual([1, 2, 4, 5, 7, 8, 10]);
+/** Which places in a grid of `row` columns stand at the start and at the end of a row. The first place is 1. */
+const sidesOf = (row: number, sizes: number[]) => {
+  const ends = sizes.map((_, at) => at + 1).filter((at) => sizes.slice(0, at).reduce((sum, size) => sum + size, 0) % row === 0);
+  return { starts: [1, ...ends.slice(0, -1).map((at) => at + 1)], ends };
+};
+
+it("knows which crates stand at the side of the page, because words.module.css counts them", () => {
+  expect(sidesOf(12, CRATES.map(({ columns }) => columns))).toEqual({ starts: [1, 3, 6, 9], ends: [2, 5, 8, 10] });
+  // On a phone all but every third begin a row, and all but the one before it end a row
+  expect(sidesOf(2, CRATES.map(({ half }) => (half ? 1 : 2)))).toEqual({ starts: [1, 2, 4, 5, 7, 8, 10], ends: [1, 3, 4, 6, 7, 9, 10] });
+});
+
+it("knows which sheets stand at the side of the page, because sheets.module.css counts them", () => {
+  // The title is the first place, so the first sheet is the second place
+  expect(sidesOf(12, [4, ...SHEETS.map(({ beside }) => (beside ? 5 : 3))])).toEqual({ starts: [1, 4, 8], ends: [3, 7, 11] });
+  expect(sidesOf(2, [2, ...SHEETS.map(({ beside }, at) => (beside || at === SHEETS.length - 1 ? 2 : 1))])).toEqual({ starts: [1, 2, 3, 5, 7, 9, 11], ends: [1, 2, 4, 6, 8, 10, 11] });
+});
+
+it("lets nothing show between two sheets, and no torn side at the side of the page", () => {
+  /** How far each point is from the nearest side of its box, in pixels. */
+  const insets = (edge: string) => [...edge.matchAll(/(?<![-\d.])(\d+\.\d)px(?!,)/g)].map(([, inset]) => Number(inset));
+  const [join, out] = [JOIN["--join"], JOIN["--out"]].map(parseFloat);
+  for (const seed of [2, ...CRATES.map((_, at) => at + 3)]) {
+    expect(insets(tornSheet(seed)).length).toBeGreaterThan(100);
+    expect(Math.max(...insets(tornSheet(seed)))).toBeLessThanOrEqual(join);
+    expect(Math.max(...insets(tornSheet(seed + 28, SHEET_RIM)))).toBeLessThanOrEqual(join + out);
+  }
 });
 
 it("shows the photo of the name you press in the list", () => {

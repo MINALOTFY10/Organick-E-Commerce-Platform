@@ -23,7 +23,7 @@ interface Place {
 
 /** The paper lies under the photo. */
 const TALL: Record<MakerId, Place> = {
-  samir: { wide: 212, from: [0.49, 0.925], to: [0.5, 0.61], tear: 0.5, slope: 3 },
+  samir: { wide: 212, from: [0.49, 0.925], to: [0.5, 0.575], tear: 0.475, slope: 3 },
   hoda: { wide: 178, from: [0.455, 0.6], to: [0.5, 0.52], tear: 0.38, slope: -5 },
   nagy: { wide: 194, from: [0.566, 0.93], to: [0.5, 0.62], tear: 0.5, slope: 3 },
   warda: { wide: 250, from: [0.6, 0.95], to: [0.5, 0.56], tear: 0.36, slope: 3 },

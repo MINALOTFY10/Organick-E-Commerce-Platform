@@ -3,7 +3,7 @@ import { useShop } from "../../_shared/shop-provider";
 import { MAKERS } from "../../boards/_shared/makers";
 import { Ink } from "../_paper/ink";
 import { laidEdges } from "../_paper/laid";
-import { tornBeside, tornOver, tornSheet } from "../_paper/torn";
+import { JOIN, SHEET_RIM, tornBeside, tornOver, tornSheet } from "../_paper/torn";
 import { Stepper } from "../_parts/stepper";
 import { FoodPhoto, viewOf, type View } from "./food-photo";
 import { foodOf, type FoodSlug } from "./foods";
@@ -49,7 +49,7 @@ function Torn({ seed, children }: { seed: number; children: React.ReactNode }) {
   return (
     <>
       <div className={s.lift}><div className={s.white} style={{ clipPath: `polygon(${tornSheet(seed)})` }} /></div>
-      <div className={s.inside} style={{ clipPath: `polygon(${tornSheet(seed + 28, 3)})` }}>{children}</div>
+      <div className={s.inside} style={{ clipPath: `polygon(${tornSheet(seed + 28, SHEET_RIM)})` }}>{children}</div>
     </>
   );
 }
@@ -83,7 +83,7 @@ function SheetOf({ sheet, seed }: { sheet: Sheet; seed: number }) {
 /** Ten sheets of coloured paper. The food rises over the torn edge. */
 export function Sheets() {
   return (
-    <section className={s.sheets} style={laidEdges(19, 1) as React.CSSProperties}>
+    <section className={s.sheets} style={{ ...laidEdges(19, 1), ...JOIN } as React.CSSProperties}>
       <div className={s.lift}><div className={s.white} /></div>
       <div className={s.all}>
         <div className={s.title} data-tone="pink"><Torn seed={2}><Ink className={s.ink} sizes="40rem" /><Title /></Torn></div>

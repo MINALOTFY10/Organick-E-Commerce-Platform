@@ -1,4 +1,4 @@
-/* The deep blue shows between the torn crates. The section lies over the oranges, and the bread lies over it. */
+/* The section lies over the oranges, and the bread lies over it. Every crate lies a little over the one before it. */
 .words { position: relative; z-index: 1; background: linear-gradient(transparent calc(1.5 * var(--lap)), var(--deep) 0); overflow-x: clip; }
 .lift, .white, .crate, .scene { position: absolute; inset: 0; }
 .lift { filter: var(--lift-small); }
@@ -8,57 +8,66 @@
 .title { --top: calc(var(--lap) / 2); --bottom: calc(100% - var(--lap) / 2); position: relative; z-index: 2; margin-block: calc(-1 * var(--lap)); }
 .title .lift { filter: var(--lift); }
 .title h2 { position: relative; padding: calc(var(--top) + 2rem) var(--edge) calc(var(--top) + 1.25rem); font-size: var(--strip); line-height: .95; }
-.title h2:lang(ar) { padding-block: calc(var(--top) + 2.75rem) calc(var(--top) + 2rem); line-height: 1.2; }
+.title h2:lang(ar) { padding-block: calc(var(--top) + 2.75rem) calc(var(--top) + .56em); line-height: 1.2; }
 .pink { background: var(--pink); }
 .pink img { opacity: .6; }
 
 .words ul { display: grid; grid-template-columns: 1fr 1fr; }
-/* --over is how much of a crate is under the title, with some room for the waves of the tear. --under is how much is under the bread. The crate is higher by that, so you see as much of it as of the others. */
-.words li { --star-size: 5rem; --tall: 62vw; --over: 0px; --under: 0px; --label: 1.125rem; position: relative; grid-column: span 2; height: calc(var(--tall) + var(--over) + var(--under)); margin: -5px; }
-.words li[data-half] { --tall: 68vw; --label: .75rem; grid-column: span 1; }
+/* --over is how much of a crate is under the title, with some room for the waves of the tear. --under is how much is under the bread. The crate is higher by that, so you see as much of it as of the others.
+   --start and --end are how much of its sides is not in sight. --label and --price are the room beside the maker's name and beside the star. */
+.words li { --star-size: 5rem; --tall: 63vw; --over: 0px; --under: 0px; --start: var(--join); --end: var(--join); --label: 1.125rem; --price: .625rem; position: relative; grid-column: span 2; height: calc(var(--tall) + var(--over) + var(--under)); margin: calc(-1 * var(--join)); margin-inline: calc(-1 * var(--start)) calc(-1 * var(--end)); }
+.words li[data-half] { --tall: 72vw; --label: .75rem; grid-column: span 1; }
 .words li:first-child { --over: calc(.65 * var(--lap)); }
 .words li:last-child { --under: calc(var(--lap) / 2); }
-.crate { container-type: size; }
+/* While a photo loads, its name can already be read */
+.crate { container-type: size; background: var(--deep); }
+[data-blue] .crate { background: var(--tint); }
 .scene { pointer-events: none; }
 .scene:dir(rtl) { transform: scaleX(-1); }
 
-/* The foot of the last line stands at --line of the photo, which is placed as in food-photo.module.css */
-.crate h3 { --w: calc(max(100cqw, 100cqh * var(--ratio)) * var(--zoom)); --h: calc(var(--w) / var(--ratio)); position: absolute; inset-inline: 0; top: calc(clamp(100cqh - var(--h), var(--at-y) * 100cqh - var(--y) * var(--h), 0px) + var(--line) * var(--h)); translate: 0 calc(-100% + var(--size) * .1cqw); color: #fff; font-size: calc(var(--size) * 1cqw); line-height: .86; text-align: center; filter: drop-shadow(0 .06em .12em #070b2e99); }
+/* The foot of the last line stands at --line of the photo, which is placed as in food-photo.module.css. --seen is one hundredth of the width that is in sight */
+.crate h3 { --seen: calc((100cqw - var(--start) - var(--end)) / 100); --w: calc(max(100cqw, 100cqh * var(--ratio)) * var(--zoom)); --h: calc(var(--w) / var(--ratio)); position: absolute; inset-inline: var(--start) var(--end); top: calc(clamp(100cqh - var(--h), var(--at-y) * 100cqh - var(--y) * var(--h), 0px) + var(--line) * var(--h)); translate: 0 calc(-100% + var(--size) * .1 * var(--seen)); color: #fff; font-size: calc(var(--size) * var(--seen)); line-height: .86; text-align: center; filter: drop-shadow(0 .06em .12em #070b2e99); }
 .crate h3:lang(ar) { line-height: 1.08; }
 .crate h3 span { display: block; white-space: nowrap; }
 [data-blue] .crate h3 { color: var(--blue); filter: none; }
 
-.crate p { position: absolute; inset-block-start: calc(1rem + var(--over)); inset-inline-start: var(--label); padding: .1rem .7rem; background: var(--pink); color: var(--deep); font-size: .9375rem; font-weight: 700; rotate: -2deg; }
-.price { position: absolute; z-index: 1; inset-block-start: calc(.75rem + var(--over)); inset-inline-end: .75rem; }
-[data-low] .price { inset-block: auto .75rem; }
-[data-low] .crate p { inset-block: auto 1rem; }
+.crate p { position: absolute; inset-block-start: calc(1rem + var(--join) + var(--over)); inset-inline-start: calc(var(--start) + var(--label)); padding: .1rem .7rem; background: var(--pink); color: var(--deep); font-size: .9375rem; font-weight: 700; rotate: -2deg; }
+.price { position: absolute; z-index: 1; inset-block-start: calc(.75rem + var(--join) + var(--over)); inset-inline-end: calc(var(--end) + var(--price)); }
+[data-low] .price { inset-block: auto calc(.75rem + var(--join)); }
+[data-low] .crate p { inset-block: auto calc(1rem + var(--join)); }
 
 @media (max-width: 59.99rem) {
   /* Two in a row: the minus stands over or under the star, so the maker's name keeps its place */
   .words li[data-half] { --star-size: 4.5rem; --direction: column-reverse; --less-side: 0; --less-block: -.3rem; }
   .words li[data-half][data-low] { --direction: column; }
-  [data-half] .price { inset-block-start: .5rem; inset-inline-end: .5rem; }
-  [data-half][data-low] .price { inset-block: auto .5rem; }
+  [data-half] .price { inset-block-start: calc(.5rem + var(--join)); }
+  [data-half][data-low] .price { inset-block: auto calc(.5rem + var(--join)); }
   [data-half] .crate p { padding-inline: .5rem; font-size: .875rem; }
-  /* At the side of the page the maker's name begins where all words begin. Every third crate has another one before it. */
-  .words li:not(:nth-child(3n)) { --label: calc(var(--edge) + 5px); }
+  /* At the side of the page the maker's name begins where all words begin. Every third crate has another one before it, and the one before that has another one after it. */
+  .words li:not(:nth-child(3n)) { --start: calc(var(--join) + var(--out)); --label: var(--edge); }
+  .words li:not(:nth-child(3n + 2)) { --end: calc(var(--join) + var(--out)); }
 }
 @media (max-width: 22.5rem) {
-  .words li[data-half] { --star-size: 4.25rem; --label: .5rem; }
+  .words li[data-half] { --star-size: 4.25rem; --label: .5rem; --price: .25rem; }
   [data-half] .crate p { padding-inline: .35rem; font-size: .75rem; }
 }
 @media (min-width: 60rem) {
   .title h2 { padding-block: calc(var(--top) + 3vw) calc(var(--top) + 1.8vw); }
-  .title h2:lang(ar) { padding-block: calc(var(--top) + 2.8vw) calc(var(--top) + 2.7vw); }
+  .title h2:lang(ar) { padding-block: calc(var(--top) + 2.8vw) calc(var(--top) + .56em); }
   .words ul { grid-template-columns: repeat(12, 1fr); }
-  .words li, .words li[data-half] { --star-size: 7.4vw; --tall: 32vw; --label: 1.8vw; grid-column: span var(--columns); }
+  .words li, .words li[data-half] { --star-size: 7.4vw; --tall: 33vw; --label: 1.6vw; --price: 1vw; grid-column: span var(--columns); }
   .words li[data-low] { --star-size: 6.4vw; }
   .words li:nth-child(2) { --over: calc(.65 * var(--lap)); }
   .words li:nth-last-child(2) { --under: calc(var(--lap) / 2); }
-  .price { inset-block-start: calc(1vw + var(--over)); inset-inline-end: 1.2vw; }
-  .crate p { inset-block-start: calc(1.6vw + var(--over)); font-size: max(.9375rem, 1.1vw); }
-  [data-low] .price { inset-block: auto .9vw; inset-inline-end: .9vw; }
-  [data-low] .crate p { inset-block: auto 1.6vw; }
+  .words li:is(:first-child, :nth-child(3n)) { --start: calc(var(--join) + var(--out)); }
+  .words li:is(:last-child, :nth-child(3n + 2)) { --end: calc(var(--join) + var(--out)); }
+  .price { inset-block-start: calc(1vw + var(--join) + var(--over)); }
+  .crate p { inset-block-start: calc(1.6vw + var(--join) + var(--over)); font-size: max(.9375rem, 1.1vw); }
+  [data-low] .price { inset-block: auto calc(.8vw + var(--join)); }
+  [data-low] .crate p { inset-block: auto calc(1.5vw + var(--join)); }
 }
-/* The first crate of each row, once a small crate has room for the name, the minus and the star */
-@media (min-width: 75rem) { .words li:is(:first-child, :nth-child(3n)) { --label: calc(var(--edge) + 5px); } }
+/* The names and the stars at the side of the page keep its margin, once a small crate has room for the name, the minus and the star */
+@media (min-width: 75rem) {
+  .words li:is(:first-child, :nth-child(3n)) { --label: var(--edge); }
+  .words li:is(:last-child, :nth-child(3n + 2)) { --price: var(--edge); }
+}

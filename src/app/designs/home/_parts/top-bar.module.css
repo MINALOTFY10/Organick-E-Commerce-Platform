@@ -1,6 +1,10 @@
-.bar { position: sticky; inset-block-start: 0; z-index: 5; display: flex; align-items: center; gap: .5rem; min-height: 4rem; padding-inline: var(--edge); background: var(--pink); }
-/* The same folded paper as the sheets below */
-.paper { z-index: -1; background: var(--pink); }
+.bar { position: sticky; inset-block-start: 0; z-index: 5; display: flex; align-items: center; gap: .5rem; min-height: 4rem; padding-inline: var(--edge); }
+/* The same folded paper as the sheets below. It is torn along its foot, and the tear hangs under the bar */
+.sheet { --foot: calc(.3rem + .7vw); --top: -9vw; --bottom: calc(100% - .55 * var(--foot)); position: absolute; z-index: -1; inset: 0 0 calc(-1 * var(--foot)); pointer-events: none; }
+.lift, .white { position: absolute; inset: 0; }
+.lift { filter: var(--lift-small); }
+.white { background: #fff; clip-path: polygon(var(--sheet)); }
+.paper { background: var(--pink); clip-path: polygon(var(--ink)); }
 .paper img { opacity: .6; }
 .logo { margin-inline-end: auto; font-family: var(--font-rakkas), serif; font-size: 1.875rem; line-height: 1.5; }
 .area, .lang { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; padding-inline: 1rem; border-radius: 2rem; font-weight: 700; transition: background .2s; }
@@ -9,7 +13,8 @@
 .area span { overflow: hidden; text-overflow: ellipsis; }
 .area:hover { background: var(--blush); }
 .area small { font-size: .9375rem; font-weight: 500; }
-.lang { padding-inline: .75rem; }
+/* The word ends at the margin of the page, its button goes past it */
+.lang { padding-inline: .75rem; margin-inline-end: -.75rem; }
 .lang:hover { background: var(--tint); }
 @media (max-width: 32rem) { .area small { display: none; } }
 @media (min-width: 60rem) { .bar { min-height: 4.5rem; } .logo { font-size: 2.5rem; } }

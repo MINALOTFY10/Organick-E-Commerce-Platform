@@ -3,6 +3,8 @@
 .answer:lang(ar) { --most: 29vw; --line: 1.08; inset-block-start: calc(var(--lap) + 1.75rem + 5.5vw); height: 59vw; }
 .name { font-size: min(var(--most), calc(var(--wide) / var(--letters))); line-height: var(--line); white-space: nowrap; }
 .time { font-size: calc(var(--wide) / 5.65); line-height: 1; white-space: nowrap; }
+/* The large Latin letters begin a little inside their box */
+.name:lang(en) { margin-inline-start: -.025em; }
 /* The hamza under a name such as إمبابة must not touch the line below it */
 .time:lang(ar) { padding-block-start: .23em; font-size: calc(var(--wide) / 4.2); line-height: 1.2; }
 

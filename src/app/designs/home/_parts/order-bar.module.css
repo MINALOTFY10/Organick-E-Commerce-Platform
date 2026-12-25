@@ -1,11 +1,18 @@
-.bar { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 6; display: flex; align-items: center; gap: .75rem; min-height: 3.75rem; padding: .5rem var(--edge); background: var(--deep); color: #fff; animation: rise .35s cubic-bezier(.2, 1.2, .4, 1); }
+.bar { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 6; display: flex; align-items: center; gap: .75rem; min-height: 3.75rem; padding: .5rem var(--edge); color: #fff; animation: rise .35s cubic-bezier(.2, 1.2, .4, 1); }
+/* A sheet of the same paper. Its torn top stands a little above the bar */
+.sheet { --rise: calc(.3rem + .7vw); --top: calc(.5 * var(--rise)); position: absolute; z-index: -1; inset: calc(-1 * var(--rise)) 0 0; pointer-events: none; }
+.lift, .white { position: absolute; inset: 0; }
+.lift { filter: var(--lift-small); }
+.white { background: #fff; clip-path: polygon(var(--sheet)); }
+.paper { background: var(--deep); clip-path: polygon(var(--ink)); }
 .count { display: grid; place-items: center; min-width: 2.25rem; height: 2.25rem; padding-inline: .5rem; border-radius: 2rem; background: var(--pink); color: var(--deep); font-weight: 800; }
 .bar p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .625rem; }
 .bar strong { font-weight: 800; font-size: 1.25rem; }
 @keyframes rise { from { translate: 0 100%; } }
 @media (min-width: 60rem) {
   /* On a wide screen it sits in the top bar, so it never covers a button */
-  .bar { inset-inline: 15rem auto; inset-block: .625rem auto; min-height: 3.25rem; padding-inline: .5rem 1.5rem; border-radius: 3rem; animation-name: fall; }
+  .bar { inset-inline: 15rem auto; inset-block: .625rem auto; min-height: 3.25rem; padding-inline: .5rem 1.5rem; border-radius: 3rem; background: var(--deep); animation-name: fall; }
+  .sheet { display: none; }
 }
 @keyframes fall { from { translate: 0 -150%; } }
 @media (prefers-reduced-motion: reduce) { .bar { animation: none; } }

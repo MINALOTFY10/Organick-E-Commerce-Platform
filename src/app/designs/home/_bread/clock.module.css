@@ -25,7 +25,8 @@
 
 .clock .title { position: relative; margin-inline-start: -.02em; color: var(--big); font-size: 26.5vw; line-height: .86; }
 .clock .title:lang(ar) { font-size: 30vw; line-height: .9; }
-.clock .words { margin-block-start: 99vw; }
+.clock .words { margin-block-start: 103vw; }
+.clock:lang(ar) .words { margin-block-start: 101vw; }
 .clock .star { left: calc(var(--x) + var(--right) * var(--reach) - var(--press) / 2); top: calc(var(--y) + var(--down) * var(--reach) - var(--press) / 2); }
 
 @media (min-width: 60rem) {
@@ -34,6 +35,6 @@
   .clock:lang(ar) { --x: 28.5vw; --number: 6.2vw; }
   .clock .title, .clock .title:lang(ar) { width: min-content; font-size: 14.4vw; line-height: .83; }
   .clock .title:lang(ar) { padding-block-start: 2.9vw; font-size: 13.4vw; }
-  .clock .words { width: 38vw; margin-block-start: 2.8vw; }
+  .clock .words, .clock:lang(ar) .words { width: 38vw; margin-block-start: 2.8vw; }
 }
 @media (prefers-reduced-motion: reduce) { .hand { transition: none; } }

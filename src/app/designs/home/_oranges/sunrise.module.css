@@ -25,8 +25,8 @@
   .sun { --wide: 46vw; }
   .sunrise .title, .sunrise .title:lang(ar) { width: auto; font-size: 15.6vw; line-height: 1; white-space: nowrap; }
   .sunrise .title:lang(ar) { margin-block-start: 0; padding-block-start: 1.6vw; font-size: 16vw; }
-  .sunrise .words { position: absolute; inset-block-start: calc(21vw + var(--down)); width: 19vw; margin: 0; }
-  .sunrise .words:lang(ar) { inset-block-start: calc(23vw + var(--down)); }
+  .sunrise .words { position: absolute; inset-block-start: calc(21vw + var(--down)); width: 23vw; margin: 0; }
+  .sunrise .words:lang(ar) { inset-block-start: calc(22vw + var(--down)); }
   .sunrise .star { inset-block: calc(19vw + var(--down)) auto; }
 }
 @media (prefers-reduced-motion: reduce) { .sun { transition: none; } }

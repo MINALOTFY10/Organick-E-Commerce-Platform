@@ -22,8 +22,11 @@
 .title .ink { background: var(--pink); }
 .title .ink img { opacity: .6; }
 
-.words h3 { color: var(--name); font-size: var(--big); line-height: .88; text-wrap: balance; }
-.words:lang(ar) h3 { line-height: 1.12; }
+/* Every name is two lines, "Nagy Dairy" too */
+.words h3 { max-width: 4.4em; color: var(--name); font-size: var(--big); line-height: .88; text-wrap: balance; }
+/* The tail of the g must not run into the dot of the i below it */
+.words[data-maker="nagy"] h3 { line-height: 1.02; }
+.words:lang(ar) h3 { max-width: none; line-height: 1.12; }
 /* Five narrow posters in a row need smaller words. They say so in --line */
 .words p { font-size: var(--line, var(--lead)); font-weight: 700; line-height: 1.35; text-wrap: balance; }
 .words .place { margin-block-start: .375rem; font-size: min(var(--small), var(--line, var(--small))); font-weight: 500; }
@@ -38,7 +41,7 @@
   .heading { padding-block-start: calc(var(--lap) + 1.1vw); }
   .heading:lang(ar) { padding-block-start: calc(var(--lap) + 1.5vw); }
   .title { --below: 3.8vw; }
-  .title:lang(ar) { --below: 3.4vw; }
+  .title:lang(ar) { --below: 3.9vw; }
   /* Every Arabic name is two words, one above the other */
   .words:lang(ar) h3 { width: min-content; }
 }

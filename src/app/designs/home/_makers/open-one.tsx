@@ -4,11 +4,17 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { useShop } from "../../_shared/shop-provider";
 import { MAKERS, type MakerId } from "../../boards/_shared/makers";
 import { Ink } from "../_paper/ink";
-import { tornFoot } from "../_paper/torn";
+import { SEAM, tornFoot, tornTop } from "../_paper/torn";
 import { MakerScene } from "./maker-scene";
 import { Closeup, type MakersProps, Sticker, TitleSheet, tone, TornSheet, Words } from "./maker-parts";
 import { STORIES } from "./stories";
 import s from "./open-one.module.css";
+
+/** On a phone the strips are stacked. Each one is torn along its top and lies over the one before it. The tears lean to one side and then to the other. */
+const rowEdges = (at: number) => {
+  const lean = at % 2 ? 0.4 : -0.4;
+  return { "--row-sheet": tornTop(lean, 53 + at * 13), "--row-ink": tornTop(lean, 77 + at * 13, SEAM.rim) } as React.CSSProperties;
+};
 
 /** One maker opens wide, the others are strips. Press a strip to open it. */
 export function OpenOne({ mine }: MakersProps) {
@@ -35,7 +41,7 @@ export function OpenOne({ mine }: MakersProps) {
             setOpen(story.maker);
           };
           return (
-            <li key={story.maker} {...tone(story.tone)} data-open={isOpen || undefined}>
+            <li key={story.maker} {...tone(story.tone)} data-open={isOpen || undefined} style={rowEdges(at)}>
               <TornSheet seed={13 + at * 29}>
                 <div id={id} className={s.poster} inert={!isOpen}>
                   <div className={s.wide}><MakerScene story={story} shape="wide" seed={seed} /></div>

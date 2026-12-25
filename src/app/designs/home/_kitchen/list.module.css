@@ -31,8 +31,9 @@
 .list h3 .mark { position: absolute; inset: -.07em 0 -.1em; background: var(--blue); opacity: 0; }
 .list li[data-shown] h3 button { color: #fff; }
 .list li[data-shown] .mark { opacity: 1; }
-.list p { grid-row: 2; grid-column: 1; margin-block: -.35rem .5rem; color: var(--deep); font-size: .9375rem; line-height: 1.25; }
-.list p:lang(ar) { margin-block: 0 .5rem; }
+/* The blue mark is higher than its name, and it grows with it. The price stays clear of it */
+.list p { grid-row: 2; grid-column: 1; margin-block: calc(2.7vw - .55rem) .5rem; color: var(--deep); font-size: .9375rem; line-height: 1.25; }
+.list p:lang(ar) { margin-block: calc(2vw - .25rem) .5rem; }
 .list p b { font-weight: 800; }
 .list li > :last-child { grid-row: 1 / span 2; grid-column: 2; }
 
