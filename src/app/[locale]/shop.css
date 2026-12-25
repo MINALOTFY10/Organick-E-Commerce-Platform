@@ -1,0 +1,5 @@
+/* The new shop. The old pages keep globals.css until they are replaced. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+
+body { position: relative; width: 100%; overflow-x: hidden; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }

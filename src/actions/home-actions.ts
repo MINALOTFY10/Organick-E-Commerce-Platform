@@ -1,10 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { type BreadDesign, isBreadDesign } from "@/app/designs/home/_bread/designs";
-import { isKitchenDesign, type KitchenDesign } from "@/app/designs/home/_kitchen/designs";
-import { isMakersDesign, type MakersDesign } from "@/app/designs/home/_makers/designs";
-import { isOrangesDesign, type OrangesDesign } from "@/app/designs/home/_oranges/designs";
+import { type BreadDesign, isBreadDesign } from "@/app/[locale]/_home/bread/designs";
+import { isKitchenDesign, type KitchenDesign } from "@/app/[locale]/_home/kitchen/designs";
+import { isMakersDesign, type MakersDesign } from "@/app/[locale]/_home/makers/designs";
+import { isOrangesDesign, type OrangesDesign } from "@/app/[locale]/_home/oranges/designs";
 import { withAdmin } from "@/lib/action-auth";
 import { actionFailure } from "@/lib/api/action-failure";
 import { body } from "@/lib/api/body";

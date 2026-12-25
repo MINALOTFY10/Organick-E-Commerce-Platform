@@ -1,0 +1,19 @@
+{
+  "shop": {
+    "brand": "Organick",
+    "comma": ", ",
+    "deliverTo": "Deliver to",
+    "hours": "Open 8 AM to midnight",
+    "minutes": "min",
+    "otherLang": "العربية",
+    "addToBasket": "Add to basket",
+    "more": "One more",
+    "less": "One less",
+    "skip": "Go to the content"
+  },
+  "page": {
+    "name": "Organick",
+    "title": "Organick, breakfast wrapped your way",
+    "description": "Breakfast, bread and fruit from makers in Cairo, wrapped and at your door while it is warm."
+  }
+}

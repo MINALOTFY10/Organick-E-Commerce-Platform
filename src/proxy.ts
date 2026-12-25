@@ -5,18 +5,31 @@
  *    write cookies while they render.
  * 2. Sends signed-out visitors away from private pages. This is a convenience:
  *    the pages, actions and the API check permissions themselves.
+ * 3. Gives every page of the new shop a language in its address: /en or /ar.
  */
 
+import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
+import { routing } from "@/i18n/routing";
 import { clientHeaders } from "@/lib/session/client-headers";
 import { ACCESS_COOKIE, REFRESH_COOKIE, sessionCookies } from "@/lib/session/cookies";
 import { refreshSession, type RefreshOutcome } from "@/lib/session/refresh";
 
-const PRIVATE_PREFIXES = ["/account", "/admin", "/checkout", "/profile"];
+const PRIVATE_PAGES = ["/account", "/admin", "/checkout", "/profile"];
 
-function isPrivate(pathname: string): boolean {
-  return PRIVATE_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
-}
+/** Pages from before the new design. They are in English only and have no language in their address. */
+const OLD_PAGES = [
+  "/about", "/account", "/admin", "/blog", "/checkout", "/contact", "/designs", "/forgot-password", "/login", "/products", "/profile",
+  "/register", "/reset-password", "/service", "/thankyou", "/unauthorized", "/verify-email",
+];
+
+const isUnder = (pathname: string, pages: string[]) => pages.some((page) => pathname === page || pathname.startsWith(`${page}/`));
+
+/** The pages of the new shop. `/robots.txt` and other files have a dot, and the API routes are not pages. */
+const hasLanguage = (pathname: string) => !isUnder(pathname, ["/api", ...OLD_PAGES]) && !pathname.includes(".");
+
+/** Adds the language to an address without one, and tells the page which language it is. */
+const handleLanguage = createMiddleware(routing);
 
 export async function proxy(request: NextRequest) {
   const refreshToken = request.cookies.get(REFRESH_COOKIE)?.value;
@@ -35,10 +48,12 @@ export async function proxy(request: NextRequest) {
 
   const { pathname, search } = request.nextUrl;
   let response: NextResponse;
-  if (isPrivate(pathname) && !request.cookies.has(ACCESS_COOKIE)) {
+  if (isUnder(pathname, PRIVATE_PAGES) && !request.cookies.has(ACCESS_COOKIE)) {
     const login = new URL("/login", request.url);
     login.searchParams.set("callbackUrl", pathname + search);
     response = NextResponse.redirect(login);
+  } else if (hasLanguage(pathname)) {
+    response = handleLanguage(request);
   } else {
     response = NextResponse.next({ request: { headers: request.headers } });
   }

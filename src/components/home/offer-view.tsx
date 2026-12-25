@@ -5,7 +5,7 @@ import { Product } from "@/types/product";
 import OfferTaglineImg from "@/../public/img/Offer.png";
 
 import SecondaryButton from "@/components/ui/secondary-button";
-import ProductsGrid from "@/app/products/_components/product-grid";
+import ProductsGrid from "@/app/(old)/products/_components/product-grid";
 
 interface OfferSectionProps {
   products: Product[];

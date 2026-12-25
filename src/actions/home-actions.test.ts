@@ -1,9 +1,9 @@
 import { revalidatePath } from "next/cache";
 import { beforeEach, expect, it, vi } from "vitest";
-import type { BreadDesign } from "@/app/designs/home/_bread/designs";
-import type { KitchenDesign } from "@/app/designs/home/_kitchen/designs";
-import type { MakersDesign } from "@/app/designs/home/_makers/designs";
-import type { OrangesDesign } from "@/app/designs/home/_oranges/designs";
+import type { BreadDesign } from "@/app/[locale]/_home/bread/designs";
+import type { KitchenDesign } from "@/app/[locale]/_home/kitchen/designs";
+import type { MakersDesign } from "@/app/[locale]/_home/makers/designs";
+import type { OrangesDesign } from "@/app/[locale]/_home/oranges/designs";
 import { ApiError } from "@/lib/api/client";
 import { requireAdmin } from "@/lib/auth-utils";
 import { authedSend } from "@/lib/session/authed-send";

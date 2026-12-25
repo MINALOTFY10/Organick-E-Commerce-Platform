@@ -9,6 +9,8 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./vitest.setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
+    // next-intl imports Next.js without file endings, which Node does not find on its own
+    server: { deps: { inline: ["next-intl"] } },
   },
   resolve: {
     alias: {

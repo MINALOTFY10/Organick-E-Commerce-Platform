@@ -1,9 +1,9 @@
 /** What the admin chose for the home page. */
 
-import { type BreadDesign, DEFAULT_BREAD_DESIGN, isBreadDesign } from "@/app/designs/home/_bread/designs";
-import { DEFAULT_KITCHEN_DESIGN, isKitchenDesign, type KitchenDesign } from "@/app/designs/home/_kitchen/designs";
-import { DEFAULT_MAKERS_DESIGN, isMakersDesign, type MakersDesign } from "@/app/designs/home/_makers/designs";
-import { DEFAULT_ORANGES_DESIGN, isOrangesDesign, type OrangesDesign } from "@/app/designs/home/_oranges/designs";
+import { type BreadDesign, DEFAULT_BREAD_DESIGN, isBreadDesign } from "@/app/[locale]/_home/bread/designs";
+import { DEFAULT_KITCHEN_DESIGN, isKitchenDesign, type KitchenDesign } from "@/app/[locale]/_home/kitchen/designs";
+import { DEFAULT_MAKERS_DESIGN, isMakersDesign, type MakersDesign } from "@/app/[locale]/_home/makers/designs";
+import { DEFAULT_ORANGES_DESIGN, isOrangesDesign, type OrangesDesign } from "@/app/[locale]/_home/oranges/designs";
 import { apiGet } from "./client";
 
 export interface HomeDesigns {

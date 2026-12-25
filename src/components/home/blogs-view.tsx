@@ -1,7 +1,7 @@
 import NewTaglineImg from "@/../public/img/news-tagline.png";
 import Image from "next/image";
 import TransparentButton from "@/components/ui/transparent-button";
-import BlogList from "@/app/blog/_components/blog-list";
+import BlogList from "@/app/(old)/blog/_components/blog-list";
 import Blog from "@/types/blog";
 import Link from "next/link";
 
