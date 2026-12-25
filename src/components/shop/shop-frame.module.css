@@ -28,7 +28,7 @@
 .frame:lang(ar) { --strip: 15vw; }
 .frame[data-order] { --bar: 3.75rem; }
 .frame h1, .frame h2, .frame h3 { font-family: var(--font-rakkas), serif; font-weight: 400; text-wrap: balance; }
-.frame button { cursor: pointer; }
+@layer base { .frame button { cursor: pointer; } }
 /* What a link or the keyboard goes to stays clear of the top bar and the order bar */
 .frame :is(h2, a, button) { scroll-margin-block: 5.5rem; }
 .frame :focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
@@ -39,4 +39,4 @@
 }
 /* For the keyboard: jumps over the top bar. It shows only while it has the focus */
 .skip { position: fixed; z-index: 10; inset-block-start: .5rem; inset-inline-start: var(--edge); padding: .625rem 1.25rem; border-radius: 2rem; background: var(--blue); color: #fff; font-weight: 700; }
-.skip:not(:focus) { translate: 0 -5rem; }
+.skip:not(:focus) { opacity: 0; pointer-events: none; }

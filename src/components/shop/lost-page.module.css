@@ -1,0 +1,7 @@
+.lost { --title: 24vw; --title-ar: 25vw; --title-wide: 12.6; --title-wide-ar: 13.5; }
+
+/* The middle of the loaf is at 49.3% and 54.1% of the photo, and the loaf is 88.5% of its width */
+.loaf { position: absolute; width: 113%; aspect-ratio: 2 / 3; left: -5.7%; top: -41.7%; filter: drop-shadow(.5rem 1.2rem 1.1rem #070b2e80); }
+.loaf > div { position: absolute; inset: 0; }
+.white { height: 100%; background: #fff; }
+.photo img { display: block; width: 100%; max-width: none; height: auto; filter: sepia(.12) saturate(1.2) brightness(1.08); }

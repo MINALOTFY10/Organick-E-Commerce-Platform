@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { signUpAction } from "@/actions/auth-actions";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { User, Mail, Lock, ArrowRight, Loader2, Sprout } from "lucide-react";
@@ -166,9 +167,9 @@ export default function RegisterPage() {
 
             <div className="text-center mt-4">
               <span className="text-gray-500 text-sm">Already have an account? </span>
-              <a href="/login" className="font-bold text-(--primary-color) hover:text-(--primary-color)/80 transition-colors text-sm">
+              <Link href="/login" className="font-bold text-(--primary-color) hover:text-(--primary-color)/80 transition-colors text-sm">
                 Sign in here
-              </a>
+              </Link>
             </div>
           </form>
         </motion.div>

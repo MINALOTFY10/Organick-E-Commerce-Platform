@@ -2,6 +2,7 @@
 
 import { Suspense, useState } from "react";
 import { signInAction } from "@/actions/auth-actions";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Lock, ArrowRight, Loader2, Leaf, CheckCircle2 } from "lucide-react";
@@ -150,9 +151,9 @@ function LoginForm() {
             <div className="flex items-center justify-between">
               <div className="text-sm">{/* Optional: Add 'Remember me' checkbox here if needed */}</div>
               <div className="text-sm">
-                <a href="/forgot-password" className="font-medium text-(--secondary-color) hover:text-(--secondary-color)/80 transition-colors">
+                <Link href="/forgot-password" className="font-medium text-(--secondary-color) hover:text-(--secondary-color)/80 transition-colors">
                   Forgot password?
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -173,9 +174,9 @@ function LoginForm() {
 
             <div className="text-center mt-4">
               <span className="text-gray-500 text-sm">Don&apos;t have an account? </span>
-              <a href="/register" className="font-bold text-(--primary-color) hover:text-(--primary-color)/80 transition-colors text-sm">
+              <Link href="/register" className="font-bold text-(--primary-color) hover:text-(--primary-color)/80 transition-colors text-sm">
                 Sign up for free
-              </a>
+              </Link>
             </div>
           </form>
         </motion.div>

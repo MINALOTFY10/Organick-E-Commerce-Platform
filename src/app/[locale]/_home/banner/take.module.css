@@ -1,4 +1,4 @@
-/* The banner gives the colours: --ground, --on, --star-ink and --star-text */
+/* The banner gives the colours: --ground, --on, --star-ink and --star-text, and --star-focus when its ground is --deep */
 .words { position: relative; }
 .words > p { max-width: 26ch; text-wrap: balance; font-size: var(--lead); font-weight: 700; line-height: 1.4; }
 .note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; min-height: 3rem; font-weight: 700; }
@@ -14,7 +14,7 @@
 .star:hover { rotate: -4deg; }
 .star[data-taken] { background: var(--star-ink); color: var(--star-text); }
 /* The star shape would cut an outline off, so focus changes the colour */
-.star.star:focus-visible { background: var(--deep); color: #fff; }
+.star.star:focus-visible { background: var(--star-focus, var(--deep)); color: #fff; }
 
 @media (min-width: 60rem) {
   .words > p { max-width: 30ch; }

@@ -1,0 +1,10 @@
+.broken { --title: 20vw; --title-ar: 25vw; --title-wide: 10.8; --title-wide-ar: 13; }
+
+/* The pan and its handles are 639 high in a photo 1250 wide, with their middle at 48.5% and 47.8%. */
+.pan { position: absolute; width: 195.6%; left: -44.9%; top: -12.4%; filter: drop-shadow(.5rem 1.2rem 1.1rem #070b2e80); }
+.pan img { display: block; width: 100%; max-width: none; height: auto; }
+
+@media (min-width: 60rem) {
+  /* The star stands lower here. The pan is turned, so that its handle does not lie under the star */
+  .pan img { rotate: 82deg; transform-origin: 48.5% 47.8%; }
+}

@@ -1,6 +1,6 @@
 .scene { position: absolute; inset: 0; pointer-events: none; }
 .scene:dir(rtl) { transform: scaleX(-1); }
-.one { --ground: var(--deep); --on: #fff; --star-ink: var(--pink); --star-text: var(--deep); position: relative; overflow: clip; padding: calc(2.25rem + 1vw) var(--edge) 112vw; background: var(--deep); color: #fff; }
+.one { --ground: var(--deep); --on: #fff; --star-ink: var(--pink); --star-text: var(--deep); --star-focus: var(--blue); position: relative; overflow: clip; padding: calc(2.25rem + 1vw) var(--edge) 112vw; background: var(--deep); color: #fff; }
 .night { background: var(--deep); }
 .one .title { position: relative; width: min-content; margin-inline-start: -.02em; color: var(--pink); font-size: 29vw; line-height: .86; }
 .one .title:lang(ar) { margin-block-start: -6.7vw; font-size: 32vw; line-height: 1; }

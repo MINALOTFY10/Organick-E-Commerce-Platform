@@ -25,13 +25,31 @@ const OLD_PAGES = [
 
 const isUnder = (pathname: string, pages: string[]) => pages.some((page) => pathname === page || pathname.startsWith(`${page}/`));
 
-/** The pages of the new shop. `/robots.txt` and other files have a dot, and the API routes are not pages. */
-const hasLanguage = (pathname: string) => !isUnder(pathname, ["/api", ...OLD_PAGES]) && !pathname.includes(".");
+/** The pages of the new shop. `/robots.txt` and other files have a dot, and `/api` and `/_next` are not pages. */
+const hasLanguage = (pathname: string) => !isUnder(pathname, ["/api", "/_next", ...OLD_PAGES]) && !pathname.includes(".");
+
+/** An Arabic address that was cut in the middle of a letter, such as /ar/%D8, cannot be read. */
+const isReadable = (pathname: string) => {
+  try {
+    decodeURIComponent(pathname);
+    return true;
+  } catch {
+    return false;
+  }
+};
 
 /** Adds the language to an address without one, and tells the page which language it is. */
 const handleLanguage = createMiddleware(routing);
 
 export async function proxy(request: NextRequest) {
+  // Next.js answers "500 server error" to it. With its percent signs as normal text the visitor gets the not-found page.
+  // Two slashes at the start would send the visitor to another site
+  if (!isReadable(request.nextUrl.pathname)) {
+    const readable = request.nextUrl.clone();
+    readable.pathname = readable.pathname.replaceAll("%", "%25").replace(/^\/+/, "/");
+    return NextResponse.redirect(readable);
+  }
+
   const refreshToken = request.cookies.get(REFRESH_COOKIE)?.value;
 
   let outcome: RefreshOutcome | null = null;

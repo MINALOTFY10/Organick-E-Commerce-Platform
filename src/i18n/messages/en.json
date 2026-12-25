@@ -15,5 +15,11 @@
     "name": "Organick",
     "title": "Organick, breakfast wrapped your way",
     "description": "Breakfast, bread and fruit from makers in Cairo, wrapped and at your door while it is warm."
+  },
+  "form": {
+    "optional": "optional",
+    "busy": "One moment",
+    "showPassword": "Show the password",
+    "hidePassword": "Hide the password"
   }
 }

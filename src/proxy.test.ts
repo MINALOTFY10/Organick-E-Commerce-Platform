@@ -46,8 +46,26 @@ describe("pages that have no language yet", () => {
     expect(goesTo(await visit(path, { "accept-language": "ar" }))).toBeNull();
   });
 
-  it.each(["/api/categories", "/robots.txt", "/sitemap.xml"])("%s is not a page", async (path) => {
+  it.each(["/api/categories", "/robots.txt", "/sitemap.xml", "/_next/something"])("%s is not a page", async (path) => {
     expect(goesTo(await visit(path, { "accept-language": "ar" }))).toBeNull();
+  });
+});
+
+describe("an address that was cut or typed wrong", () => {
+  it.each([
+    ["/%", "/%25"],
+    ["/ar/%D8", "/ar/%25D8"],
+    ["/en/50%?makers=Street", "/en/50%25?makers=Street"],
+    ["/products/%E0%A4%A", "/products/%25E0%25A4%25A"],
+  ])("%s goes to %s, which Next.js can read", async (path, readable) => {
+    expect(goesTo(await visit(path))).toBe(readable);
+    expect(goesTo(await visit(readable))).not.toBe(readable);
+  });
+
+  it.each(["//evil.example/%", "/en//evil.example/%", "//evil", "/en//evil", "/EN//evil", "/%5Cevil", "/%2F%2Fevil"])("%s never leaves the shop", async (path) => {
+    const next = goesTo(await visit(path));
+    if (next) expect(next).toMatch(/^\/[^/\\]/);
+    expect(new URL((await visit(path)).headers.get("location") ?? HOST).origin).toBe(HOST);
   });
 });
 

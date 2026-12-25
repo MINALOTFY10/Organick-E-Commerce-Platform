@@ -1,6 +1,6 @@
 /**
  * Makes cairo.ts, the drawing behind the delivery map. Run it again only to add areas:
- *   node src/app/designs/home/_map/build-map.mjs
+ *   node src/components/map/build-map.mjs
  * Data: OpenStreetMap contributors, ODbL (https://www.openstreetmap.org/copyright), read through the Overpass API.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";

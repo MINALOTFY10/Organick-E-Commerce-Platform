@@ -1,0 +1,25 @@
+.ground { position: relative; isolation: isolate; padding: calc(var(--lap) + 2.5rem) var(--edge) calc(var(--lap) + 4rem); overflow-x: clip; }
+.ground[data-ground="pink"] { padding-block-start: 5rem; }
+.ground[data-ground="blue"] { color: #fff; }
+.ground[data-ground="white"] { background: #fff; }
+.ink { position: absolute; z-index: -1; inset: 0; background: var(--pink); }
+.ground[data-ground="blue"] > .ink { background: var(--blue); }
+.inside { display: grid; gap: 2.25rem; }
+.inside :is(h1, h2) { font-size: clamp(3rem, 15vw, 5rem); line-height: 1; }
+.inside :is(h1, h2):lang(ar) { line-height: 1.25; }
+.ground[data-ground="blue"] h2 { color: var(--pink); }
+.form { display: grid; gap: 1.75rem; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+.messages { display: grid; gap: 1.25rem; }
+/* Only for choosing: which of the three looks is on the page */
+.looks { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-weight: 700; }
+.looks a { display: grid; align-items: center; min-height: 2.75rem; border-block-end: 3px solid transparent; }
+.looks a[aria-current] { border-color: currentcolor; }
+@media (min-width: 60rem) {
+  .ground { padding-block: calc(var(--lap) + 2vw) calc(var(--lap) + 5vw); }
+  .ground[data-ground="pink"] { padding-block-start: 5.5rem; }
+  .inside { gap: 2.5vw; }
+  .inside :is(h1, h2) { font-size: 8vw; }
+  .form, .messages { grid-template-columns: 1fr 1fr; gap: 2rem 3rem; align-items: start; width: 100%; max-width: 72rem; }
+  .wide { grid-column: 1 / -1; }
+}

@@ -331,9 +331,9 @@ export default function ProductDetailsView({ product, relatedProducts, reviews, 
                 <Star className="w-5 h-5 text-gray-300" />
                 <p className="text-sm">
                   Please{" "}
-                  <a href="/login" className="text-[#2D5356] font-semibold hover:underline">
+                  <Link href="/login" className="text-[#2D5356] font-semibold hover:underline">
                     log in
-                  </a>{" "}
+                  </Link>{" "}
                   to write a review.
                 </p>
               </div>

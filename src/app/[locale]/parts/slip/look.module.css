@@ -1,0 +1,168 @@
+/* The form is printed on the wrapping paper, like the order slip of a bakery. We print in one ink, and the visitor writes in another.
+   --ink prints, --paper is bare paper, --pen is what somebody wrote, --alarm needs work, --wash is the light tint under a place to write. */
+.button, .field, .message { --ink: var(--blue); --paper: #fff; --pen: var(--deep); --alarm: var(--deep); --on-alarm: #fff; --wash: var(--blush); --clean: #fff; }
+:global([data-ground="white"]) :is(.button, .field, .message) { --wash: color-mix(in srgb, var(--tint) 45%, #fff); --clean: var(--blush); }
+:global([data-ground="pink"]) :is(.button, .field, .message) { --paper: var(--pink); --on-alarm: var(--blush); --wash: #ffffff66; }
+:global([data-ground="blue"]) :is(.button, .field, .message) { --ink: var(--pink); --paper: var(--blue); --pen: #fff; --alarm: #fff; --on-alarm: var(--deep); --wash: #ffffff24; --clean: var(--deep); }
+
+/* Marks of a broad reed pen */
+.choice, .message { --ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M61.0 16.2C66.5 15.5 80.8 13.0 93.9 12.0C107.0 11.0 122.4 10.5 139.6 10.3C156.8 10.1 181.3 10.2 197.1 10.7C212.8 11.3 223.3 12.1 234.0 13.6C244.7 15.0 253.8 16.9 261.3 19.5C268.9 22.2 274.9 25.3 279.1 29.3C283.3 33.4 285.8 38.4 286.6 43.9C287.3 49.4 286.3 57.3 283.5 62.3C280.7 67.2 276.1 70.5 269.9 73.7C263.7 76.8 255.7 79.3 246.1 81.2C236.5 83.2 225.8 84.5 212.3 85.5C198.8 86.5 182.9 86.9 165.2 87.1C147.4 87.3 122.1 87.2 105.9 86.6C89.6 86.0 78.8 85.1 67.8 83.5C56.7 82.0 47.3 80.0 39.6 77.3C31.8 74.5 25.6 71.3 21.3 67.1C16.9 62.9 14.3 57.8 13.5 52.1C12.7 46.5 13.7 38.4 16.6 33.3C19.4 28.2 24.1 24.8 30.5 21.6C36.9 18.4 45.5 16.1 55.0 13.9C64.5 11.6 73.8 9.7 87.5 8.2C101.3 6.6 129.0 5.1 137.3 4.5L134.5 7.0C126.2 7.7 98.5 9.1 84.7 10.8C70.9 12.4 61.4 14.4 51.8 16.8C42.2 19.1 33.5 21.4 27.0 24.8C20.5 28.1 15.7 31.6 12.7 36.8C9.8 41.9 8.6 50.1 9.3 55.9C10.0 61.6 12.5 66.9 16.8 71.1C21.1 75.4 27.2 78.7 34.9 81.5C42.6 84.3 51.9 86.3 62.9 87.9C73.9 89.5 84.6 90.5 100.8 91.1C117.0 91.7 142.3 91.9 160.0 91.8C177.7 91.6 193.6 91.1 207.1 90.2C220.6 89.2 231.3 87.9 240.9 85.9C250.5 84.0 258.5 81.5 264.8 78.3C271.0 75.1 275.7 71.8 278.5 66.8C281.3 61.8 282.4 53.9 281.7 48.3C281.0 42.8 278.5 37.7 274.4 33.6C270.2 29.4 264.3 26.3 256.9 23.5C249.5 20.8 240.4 18.9 229.8 17.3C219.2 15.8 208.8 14.9 193.2 14.2C177.6 13.6 153.1 13.4 136.0 13.5C119.0 13.6 103.7 14.0 90.7 14.9C77.7 15.8 63.6 18.1 58.2 18.8z' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); }
+.dot, .message { --yes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M3 24.5 11.5 19C14.6 22 17 26 18.7 30.5 24 19.5 32 9.8 43 2.5 34.5 13.5 27 26 21.6 40.5L13 41C10.8 34.5 7.5 29 3 24.5z' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.field { --zigzag: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12'%3E%3Cpath d='M-9 2 0 10 9 2l9 8 9-8' fill='none' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E"); --saw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='16'%3E%3Cpath d='M0 0h18v6L9 16 0 6z'/%3E%3C/svg%3E"); }
+
+/* On pink paper the big words are really printed: the ink mixes with the paper, so the folds show through it and stay as easy to read. #2053ff on the pink is the blue of the titles */
+:global([data-ground="pink"]) :is(.name, .choice) { --ink: #2053ff; mix-blend-mode: multiply; }
+
+/* ---- Buttons ---- */
+.button { min-height: 3.75rem; padding: .5rem 1.75rem; color: var(--ink); font-family: var(--font-rakkas), serif; font-size: 1.75rem; font-weight: 400; line-height: 1.1; }
+.button.button:focus-visible { outline: 4px solid var(--pen); outline-offset: 5px; }
+.button:lang(ar) { font-size: 2rem; line-height: 1.3; }
+.button :is(.back, .front) { inset-inline: -3px; }
+.button:active { scale: .98; }
+
+/* A solid block of ink */
+.button[data-kind="main"] { min-height: 5rem; min-width: min(100%, 26rem); padding-inline: 1rem; color: var(--paper); font-size: 2.25rem; }
+.button[data-kind="main"]:lang(ar) { font-size: 2.625rem; }
+.button[data-kind="main"] .back { background: var(--ink); clip-path: polygon(var(--block)); }
+.button[data-kind="main"]:hover:not([data-busy], :disabled) .back { background: var(--pen); }
+/* The same print, but its bare words stay light in a dark fold. Mixed with the paper these are the blue of the titles, the dark ink and pink */
+:global([data-ground="pink"]) .button[data-kind="main"] { --ink: #102996; --pen: #090f41; --paper: #ffa0aa; mix-blend-mode: hard-light; }
+
+/* Only the rim of a block. It fills with ink under the mouse */
+.button[data-kind="second"] .back { background: var(--ink); clip-path: polygon(var(--rim)); }
+.button[data-kind="second"] .front { background: var(--ink); clip-path: polygon(var(--block)); opacity: 0; }
+.button[data-kind="second"]:hover:not([data-busy], :disabled) { color: var(--paper); }
+.button[data-kind="second"]:hover:not([data-busy], :disabled) .front { opacity: 1; }
+
+/* Underlined words */
+.button[data-kind="quiet"] { padding-inline: .25rem; color: var(--pen); font-family: inherit; font-size: 1.125rem; font-weight: 700; line-height: 1.4; }
+.button[data-kind="quiet"] .label { padding-block-end: .25rem; background: linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 3px no-repeat; }
+.button[data-kind="quiet"]:hover .label { background-size: 100% 7px; }
+
+/* Teeth mean: take care. They are also under a wrong answer and on bad news */
+.button[data-kind="danger"] { padding-inline: 2.25rem; color: var(--on-alarm); }
+.button[data-kind="danger"] .back, .message[data-kind="bad"] .back {
+  background: var(--alarm);
+  mask: conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg) 0 50% / 51% 12px repeat-y, conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) 100% 50% / 51% 12px repeat-y;
+}
+.button[data-kind="danger"]:hover:not([data-busy], :disabled) { color: var(--paper); }
+.button[data-kind="danger"]:hover:not([data-busy], :disabled) .back { background: var(--ink); }
+
+/* The waiting words take the place of the others, so the button keeps its size. A line is written under them */
+.button[data-busy] { display: inline-grid; }
+.button[data-busy] :is(.label, .busy) { grid-area: 1 / 1; }
+.button[data-busy] .label { opacity: 0; }
+.button[data-busy] .front { inset: auto 2rem .875rem; height: 5px; background: currentcolor; clip-path: none; opacity: 1; }
+
+/* A stamp with no ink left */
+.button:disabled { color: var(--pen); mix-blend-mode: normal; scale: none; }
+.button:disabled .back { background: repeating-linear-gradient(1.5deg, var(--ink) 0 4px, #0000 4px 5px, var(--ink) 5px 7px, #0000 7px 10px); opacity: .28; }
+
+/* ---- Lines to write on ---- */
+/* A long input is not wider than its field */
+.field { grid-template-columns: minmax(0, 1fr); gap: .375rem 1.5rem; }
+.name { color: var(--ink); font-family: var(--font-rakkas), serif; font-size: 1.875rem; line-height: 1.1; }
+.name:lang(ar) { font-size: 2.25rem; line-height: 1.35; }
+.name small { margin-inline-start: .25rem; font-family: var(--font-tajawal), sans-serif; font-size: 1rem; font-weight: 500; color: var(--pen); }
+.box .back { inset-inline: 5px; background: var(--wash); clip-path: polygon(var(--block)); }
+.box .front { inset: auto 0 0; height: 6px; background: var(--ink); clip-path: polygon(var(--rule)); }
+.input { min-height: 3.75rem; padding: 1.125rem 1rem .375rem; color: var(--pen); font-size: 1.375rem; font-weight: 700; line-height: 1.5; caret-color: var(--ink); }
+.input:focus { outline: none; }
+.input::placeholder { color: var(--pen); opacity: .8; font-weight: 500; }
+.input:has(option[value=""]:checked) { font-weight: 500; }
+.input option { background: #fff; color: var(--deep); font-weight: 500; }
+/* The browser paints a filled answer yellow or blue. Here only the letters are painted */
+.input:autofill { background-clip: text; -webkit-text-fill-color: var(--pen); }
+/* Ruled lines, and the slip grows while you write */
+textarea.input { --line: 2.75rem; min-height: calc(3 * var(--line) + .375rem); padding-block: .375rem 0; line-height: var(--line); background: linear-gradient(#0000 calc(100% - 2px), var(--ink) 0) 7px 0 / calc(100% - 14px) var(--line) repeat-y local; }
+.box:has(textarea) .front { height: 8px; }
+@supports (field-sizing: content) { textarea.input { field-sizing: content; resize: none; } }
+.side { color: var(--ink); }
+.side svg { width: 2rem; height: 2rem; stroke-width: 2.75; }
+.side.side button:focus-visible { outline: 4px solid var(--pen); outline-offset: -4px; }
+.box:hover .front { height: 9px; }
+.box:has(.input:focus) .front { height: 13px; background: var(--pen); }
+.box:has(.input:focus) .back { background: var(--clean); }
+.box:has(.input:disabled) { opacity: .6; }
+.hint, .error { text-wrap: balance; }
+.hint { color: var(--pen); }
+.error { justify-self: start; padding: .5rem 1rem .375rem; background: var(--alarm); color: var(--on-alarm); clip-path: polygon(0 3px, 60% 0, 100% 2px, calc(100% - 3px) 100%, 45% calc(100% - 2px), 3px 100%); }
+.error svg { stroke-width: 2.75; }
+.field[data-wrong] .box .front { inset-block-end: -4px; height: 12px; background: var(--alarm); clip-path: none; mask: var(--zigzag) 0 0 / 18px 12px round; }
+.field[data-wrong] .box:has(.input:focus) .back { inset-block-end: 6px; }
+.field[data-wrong] .box:has(.input:focus) .front { height: 16px; mask: var(--saw) 0 0 / 18px 16px round; }
+
+/* ---- A circle around the answer ---- */
+fieldset.field > .name { float: inline-start; }
+.choices { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-inline-start: -.75rem; }
+.choice { gap: .875rem; padding-block: 1.125rem; padding-inline: 1.375rem 2.25rem; color: var(--pen); }
+.choice b { color: var(--ink); font-family: var(--font-rakkas), serif; font-size: 2.125rem; font-weight: 400; line-height: 1; }
+.choice b:lang(ar) { font-size: 2.375rem; line-height: 1.25; }
+.choice small { font-size: 1rem; line-height: 1.3; }
+.choice .front { background: var(--ink); opacity: 0; scale: 1.08; mask: var(--ring) 0 0 / 100% 100% no-repeat; }
+.choice:hover:not(:has(:disabled)) .front { opacity: .3; scale: 1; }
+.choice.choice:has(:checked) .front { opacity: 1; scale: 1; }
+.choice:has(:disabled) { opacity: .6; text-decoration: line-through 3px; }
+.dot { direction: ltr; width: 1.875rem; height: 1.875rem; border: 3px solid var(--ink); }
+.dot::before { content: ""; display: block; width: 100%; height: 100%; background: var(--ink); scale: 0; }
+.dot:checked::before { scale: 1; }
+.dot.dot:focus-visible { outline: 4px solid var(--pen); outline-offset: 3px; }
+.dot[type="radio"] { border-radius: 50%; }
+/* The dot of an Arabic letter, as a reed pen makes it */
+.dot[type="radio"]::before { clip-path: polygon(50% 2%, 98% 50%, 50% 98%, 2% 50%); }
+.dot[type="checkbox"]::before { width: 2.75rem; height: 2.75rem; margin: -.875rem 0 0 -.375rem; background: var(--pen); mask: var(--yes) 0 0 / 100% 100%; }
+.tick { gap: 1rem; font-size: 1.25rem; font-weight: 700; color: var(--pen); }
+.field[data-wrong] .dot { border-color: var(--alarm); border-width: 5px; }
+.field[data-wrong] .choices::after { content: ""; flex-basis: 100%; height: 12px; margin-inline-start: .75rem; background: var(--alarm); mask: var(--zigzag) 0 0 / 18px 12px round; }
+
+/* ---- News ---- */
+.message { align-items: center; color: var(--pen); }
+.message b { display: block; font-family: var(--font-rakkas), serif; font-size: 1.875rem; font-weight: 400; line-height: 1.1; text-wrap: balance; }
+.message b:lang(ar) { font-size: 2.125rem; line-height: 1.35; }
+.message svg { width: 2.25rem; height: 2.25rem; stroke-width: 2.5; }
+/* Good news has a circle around it, like a chosen answer */
+.message[data-kind="good"] { width: fit-content; padding-block: 1.75rem; padding-inline: 2rem 3rem; }
+.message[data-kind="good"] b { color: var(--ink); }
+.message[data-kind="good"] svg { background: var(--pen); mask: var(--yes) 0 0 / 100% 100%; }
+.message[data-kind="good"] svg * { display: none; }
+.message[data-kind="good"] .front { background: var(--ink); mask: var(--ring) 0 0 / 100% 100% no-repeat; }
+.message[data-kind="bad"] { padding: 1.25rem 1.75rem; color: var(--on-alarm); }
+/* A notice between two printed lines */
+.message[data-kind="info"] { padding-inline: 0; }
+.message[data-kind="info"] :is(.back, .front) { height: 5px; background: var(--ink); clip-path: polygon(var(--rule)); }
+.message[data-kind="info"] .front { inset-block: auto 0; }
+
+@media (min-width: 60rem) {
+  .button[data-kind="main"] { min-height: 6rem; font-size: 2.75rem; }
+  .button[data-kind="main"]:lang(ar) { font-size: 3.125rem; }
+  /* The word and its line stand side by side, as on paper */
+  .field { grid-column: 1 / -1; grid-template-columns: fit-content(60%) minmax(0, 1fr); align-items: start; }
+  .field > :is(.hint, .error) { grid-column: 2; }
+  .field > :is(.name, .box, .choices), .input, .words { align-self: baseline; }
+  .field:has(textarea) > .name { align-self: start; }
+  .field > .tick { grid-column: 1 / -1; }
+  .name { font-size: clamp(2.5rem, 3.4vw, 3.5rem); line-height: 1; }
+  .name:lang(ar) { font-size: clamp(2.75rem, 3.7vw, 3.75rem); line-height: 1.3; }
+  .input { min-height: 4rem; font-size: 1.5rem; }
+  textarea.input { --line: 3rem; }
+  .choices { margin-inline-start: 0; }
+  .choice b { font-size: clamp(2.25rem, 2.9vw, 3rem); }
+  .choice b:lang(ar) { font-size: clamp(2.5rem, 3.1vw, 3.25rem); }
+  .message b { font-size: 2.125rem; }
+  .message b:lang(ar) { font-size: 2.375rem; }
+  .message[data-kind="good"] { padding-inline: 2.5rem 4.5rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button, .dot::before { transition: scale .12s; }
+  .label { transition: background-size .15s; }
+  .back, .front { transition: background .15s, height .15s, opacity .15s, scale .15s; }
+  .button[data-busy] .front { transform-origin: 0 0; animation: write 1.2s infinite; }
+  .button[data-busy]:lang(ar) .front { transform-origin: 100% 0; }
+}
+@keyframes write { from { scale: 0 1; } 80%, to { scale: 1; } }
+/* Windows with high contrast takes our ink away, so there it gets real borders */
+@media (forced-colors: active) {
+  .button { border: 3px solid; }
+  .box { border-block-end: 4px solid; }
+  .dot::before, .choice .front { background: Highlight; }
+}

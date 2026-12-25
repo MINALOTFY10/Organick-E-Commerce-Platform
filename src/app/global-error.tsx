@@ -1,65 +1,32 @@
 "use client";
 
-// global-error.tsx replaces the ENTIRE root layout (including nav/footer)
-// when an error occurs inside the root layout itself.
-// It must supply its own <html> and <body> tags.
-// See: https://nextjs.org/docs/app/api-reference/file-conventions/error#global-errorjs
+import { Rakkas, Tajawal } from "next/font/google";
+import { useSyncExternalStore } from "react";
+import { BrokenPage, type BrokenProps, SAY } from "@/components/shop/broken-page";
+import { HOME, linkClass } from "@/components/shop/lost-sheet";
+import frame from "@/components/shop/shop-frame.module.css";
+import "./[locale]/shop.css";
 
-import Image from "next/image";
-import Link from "next/link";
-import { useEffect } from "react";
-import { Geist } from "next/font/google";
-import PrimaryButton from "@/components/ui/primary-button";
-import TransparentButton from "@/components/ui/transparent-button";
-import ErrorImg from "@/../public/img/not-found.png";
-import "./globals.css";
+const rakkas = Rakkas({ subsets: ["latin", "arabic"], weight: "400", variable: "--font-rakkas" });
+const tajawal = Tajawal({ subsets: ["latin", "arabic"], weight: ["500", "700", "800"], variable: "--font-tajawal" });
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const never = () => () => {};
+const langOfAddress = () => (window.location.pathname.split("/")[1] === "ar" ? "ar" : "en");
 
-export default function GlobalError({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
-  useEffect(() => {
-    console.error(error);
-  }, [error]);
-
+/**
+ * A layout itself broke, so this page takes the place of everything, also of <html>.
+ * The language comes from the address, and the link home is a plain one: it loads the shop from the start.
+ */
+export default function GlobalError(props: BrokenProps) {
+  const lang = useSyncExternalStore(never, langOfAddress, () => "en" as const);
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} antialiased`}>
-        <section className="relative w-full min-h-screen">
-          <Image
-            src={ErrorImg}
-            alt="System error illustration"
-            fill
-            priority
-            className="object-cover object-top-left"
-          />
-
-          <div className="relative z-10 flex min-h-screen items-center justify-center md:justify-end md:pr-[8%]">
-            <div className="mx-4 w-full max-w-xs rounded-2xl bg-white/60 px-6 py-8 text-center backdrop-blur-sm sm:max-w-sm md:max-w-md md:bg-transparent md:backdrop-blur-none md:px-0 md:py-0">
-              <span className="block select-none font-black leading-none text-[#8FA8A8]/40 text-[clamp(4rem,10vw,9rem)]">
-                500
-              </span>
-              <h1 className="mt-2 font-bold leading-tight text-(--primary-color) text-[clamp(1.4rem,3.5vw,3rem)]">
-                Unexpected Error
-              </h1>
-              <p className="mt-3 font-semibold text-[#757a7c] text-[clamp(0.8rem,1.1vw,1rem)]">
-                We&apos;ve encountered an internal server issue. Our team has been notified,
-                but you can try refreshing the page or returning home.
-              </p>
-              <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <TransparentButton onClick={() => reset()}>Try Again</TransparentButton>
-                <Link href="/">
-                  <PrimaryButton>Return Home</PrimaryButton>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+    <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className={`${rakkas.variable} ${tajawal.variable}`}>
+      <body suppressHydrationWarning>
+        <title>{SAY.title[lang]}</title>
+        {/* No top bar and no footer: the sheet is the whole screen, and nothing lies over its foot */}
+        <main className={frame.frame} style={{ "--screen": "100svh", "--lap": "0rem" } as React.CSSProperties}>
+          <BrokenPage {...props} lang={lang}><a href={`/${lang}`} className={linkClass}>{HOME[lang]}</a></BrokenPage>
+        </main>
       </body>
     </html>
   );

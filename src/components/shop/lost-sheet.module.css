@@ -1,0 +1,35 @@
+/* The last half --lap lies under the footer. --screen is the height that the sheet has to fill: a page without a top bar and a footer sets it to 100svh. */
+.lost { --ground: var(--deep); --on: #fff; --big: var(--pink); --star-ink: var(--pink); --star-text: var(--deep); --focus: var(--blue); --on-focus: #fff; position: relative; isolation: isolate; overflow: clip; display: grid; align-content: space-evenly; gap: 1.75rem; min-height: var(--screen, auto); padding: calc(1.75rem + 1vw) var(--edge) calc(var(--lap) / 2 + 1.75rem); background: var(--ground); color: var(--on); }
+.lost[data-ink="pink"] { --ground: var(--pink); --on: var(--blue); --big: var(--blue); --star-ink: var(--blue); --star-text: #fff; --focus: #fff; --on-focus: var(--blue); }
+.paper { z-index: -1; background: var(--ground); }
+.lost[data-ink="pink"] .paper img { opacity: .6; }
+
+.words h1 { width: min-content; margin-block-end: max(1.5rem, 7.2vw); margin-inline-start: -.02em; color: var(--big); font-size: var(--title); line-height: .84; }
+.words h1:lang(ar) { margin-block: .5rem .75rem; font-size: var(--title-ar); line-height: 1.25; }
+.words p { max-width: 30ch; text-wrap: balance; font-size: var(--lead); font-weight: 700; line-height: 1.4; }
+.words .small { font-size: var(--small); font-weight: 500; }
+.link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: max(1.0625rem, var(--small)); font-weight: 700; text-decoration: underline; text-underline-offset: .3em; }
+.link:hover { text-decoration-thickness: .15em; }
+
+.plate { position: relative; justify-self: center; width: min(88vw, 36rem); aspect-ratio: 1; }
+.food { position: absolute; inset: 0; pointer-events: none; }
+/* The picture looks at the words */
+.food:dir(rtl) { transform: scaleX(-1); }
+
+/* On a phone it stands high, so that it is on the first screen */
+.star { --star-size: var(--press); position: absolute; inset-inline-end: 0; inset-block-start: -1rem; display: grid; place-content: center; width: var(--star-size); aspect-ratio: 1; clip-path: var(--star); background: var(--star-ink); color: var(--star-text); font-family: var(--font-rakkas), serif; font-size: calc(var(--star-size) * .21); line-height: .95; text-align: center; rotate: 8deg; transition: rotate .3s, background .2s, color .2s; }
+.star > span { width: min-content; }
+.star:lang(ar) { font-size: calc(var(--star-size) * .25); line-height: 1.35; }
+.star:hover { rotate: -4deg; }
+/* The star shape would cut an outline off, so focus changes the colour */
+.star.star:focus-visible { background: var(--focus); color: var(--on-focus); }
+
+@media (min-width: 60rem) {
+  /* The title, the gap and the plate are 92.6 --u wide together. On a low screen --u is less, so that everything fits on the first screen */
+  .lost { --tall: clamp(34rem, var(--screen, 100svh - 4.5rem - var(--bar, 0rem)), 50vw); --u: min((100vw - 2 * var(--edge)) / 92.6, var(--tall) / 47); gap: calc(var(--u) * 1.5); grid-template-columns: 1fr auto; align-content: center; align-items: center; min-height: max(var(--screen, 0px), var(--tall) + var(--lap) / 2); padding-block: 0 calc(var(--lap) / 2); }
+  .words h1 { margin-block-end: calc(var(--u) * 3.2); font-size: calc(var(--u) * var(--title-wide)); }
+  .words h1:lang(ar) { margin-block: 0 calc(var(--u) * 1.2); font-size: calc(var(--u) * var(--title-wide-ar)); }
+  .plate { width: calc(var(--u) * 42); margin-inline-end: calc(var(--u) * 2); }
+  .star { inset-inline-end: calc(var(--u) * -2); inset-block: auto 0; }
+}
+@media (prefers-reduced-motion: reduce) { .star { transition: none; } }

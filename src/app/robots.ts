@@ -9,13 +9,14 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        // Without a slash at the end: "/admin/" would leave out "/admin" itself
         disallow: [
-          "/admin/",
-          "/account/",
-          "/checkout/",
-          "/thankyou/",
-          "/unauthorized/",
-          "/api/",
+          "/admin",
+          "/account",
+          "/checkout",
+          "/thankyou",
+          "/unauthorized",
+          "/api",
         ],
       },
     ],

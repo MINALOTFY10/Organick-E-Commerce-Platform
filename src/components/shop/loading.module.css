@@ -1,0 +1,28 @@
+/* It waits a moment before it shows, so a fast page does not flash. The last --lap lies under the next sheet. */
+.loading { container-type: inline-size; position: relative; isolation: isolate; overflow: clip; display: grid; align-content: center; min-height: var(--room, calc(100svh - 4.5rem + var(--lap))); padding-block-end: var(--lap); background: var(--blush); color: var(--blue); animation: appear .3s .25s both; }
+.paper { z-index: -1; background: var(--blush); }
+.paper img { opacity: .6; }
+.loading p { padding-inline: var(--edge); font-family: var(--font-rakkas), serif; font-size: 21cqw; line-height: .9; }
+.loading p:lang(ar) { font-size: 20cqw; line-height: 1.3; }
+.road { --orange: 20cqw; --turns: 2turn; margin-block-start: 3cqw; border-block-end: max(.375rem, 1cqw) solid var(--blue); }
+/* It turns as often as a wheel of this size does on its way from one side to the other. The orange ends a little above the foot of its photo */
+.orange { --way: 1; width: var(--orange); margin-block-end: calc(var(--orange) * -.035); filter: drop-shadow(.2rem .4rem .4rem #070b2e80); animation: roll 4s linear infinite; }
+.orange img { display: block; width: 100%; height: auto; clip-path: url(#loading-orange); filter: saturate(1.12) contrast(1.04); animation: turn 4s linear infinite; }
+.orange:dir(rtl) { --way: -1; }
+
+@container (min-width: 60rem) {
+  .loading p { font-size: 13cqw; }
+  .loading p:lang(ar) { font-size: 12cqw; }
+  .road { --orange: 12cqw; --turns: 3.2turn; }
+}
+
+@keyframes appear { from { opacity: 0; } }
+@keyframes roll {
+  from { translate: calc(var(--way) * -1 * var(--orange)) 0; }
+  to { translate: calc(var(--way) * 100cqw) 0; }
+}
+@keyframes turn { to { rotate: calc(var(--way) * var(--turns)); } }
+@media (prefers-reduced-motion: reduce) {
+  .orange { translate: calc(var(--way) * (50cqw - var(--orange) / 2)) 0; animation: none; }
+  .orange img { animation: none; }
+}

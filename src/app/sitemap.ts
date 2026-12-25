@@ -2,8 +2,12 @@ import type { MetadataRoute } from "next";
 import { connection } from "next/server";
 import { getProducts } from "@/lib/api/catalog";
 import { getBlogPosts } from "@/lib/api/blog";
+import { routing } from "@/i18n/routing";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
+
+/** The home page in each language. Search engines need every entry to name all of them. */
+const HOME_PAGES = Object.fromEntries(routing.locales.map((language) => [language, `${BASE_URL}/${language}`]));
 
 /** The API returns at most 100 products per page. */
 async function getAllProducts() {
@@ -19,12 +23,13 @@ async function getAllProducts() {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connection();
   const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: BASE_URL,
+    ...Object.values(HOME_PAGES).map((url) => ({
+      url,
       lastModified: new Date(),
-      changeFrequency: "weekly",
+      changeFrequency: "weekly" as const,
       priority: 1.0,
-    },
+      alternates: { languages: HOME_PAGES },
+    })),
     {
       url: `${BASE_URL}/products`,
       lastModified: new Date(),

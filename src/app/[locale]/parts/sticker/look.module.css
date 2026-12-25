@@ -1,0 +1,171 @@
+/* Die-cut stickers: a white rim all around, flat ink inside, and a small shadow, because a sticker is thin. */
+
+/* ---- The inks. The ground chooses them ---- */
+.button, .field, .message {
+  --ink: var(--blue); --on-ink: #fff; --ink-hover: var(--deep); --on-hover: #fff;
+  /* Blue words are too pale where the pink paper has a dark crease */
+  --text: var(--deep); --focus: var(--deep); --second: #fff;
+  --rim: .375rem; --line: .1875rem; --grow: 1;
+  --stuck: drop-shadow(0 .125rem .1875rem #070b2e80);
+  --raised: drop-shadow(0 .5rem .5rem #070b2e66);
+  /* A star of 12 teeth. The teeth are as sharp as those of --star */
+  --small-star: polygon(50% 0%, 59.7% 13.8%, 75% 6.7%, 76.5% 23.5%, 93.3% 25%, 86.2% 40.3%, 100% 50%, 86.2% 59.7%, 93.3% 75%, 76.5% 76.5%, 75% 93.3%, 59.7% 86.2%, 50% 100%, 40.3% 86.2%, 25% 93.3%, 23.5% 76.5%, 6.7% 75%, 13.8% 59.7%, 0% 50%, 13.8% 40.3%, 6.7% 25%, 23.5% 23.5%, 25% 6.7%, 40.3% 13.8%);
+}
+:global([data-ground="blue"]) :is(.button, .field, .message) { --ink: var(--pink); --on-ink: var(--deep); --ink-hover: #fff; --on-hover: var(--blue); --text: #fff; --focus: var(--pink); }
+:global([data-ground="white"]) :is(.button, .field, .message) { --text: var(--blue); --second: var(--pink); }
+
+/* Arabic letters of Rakkas are smaller than the English ones */
+:is(.button, .field, .message):lang(ar) { --grow: 1.2; }
+
+/* ---- Buttons ---- */
+.button { --round: 1.75rem; min-height: 3.5rem; font-weight: 800; }
+.back { filter: var(--stuck); }
+.back::before, .back::after { content: ""; position: absolute; inset: 0; border-radius: var(--round); }
+.back::before { background: #fff; }
+/* The letters of Tajawal stand high in their line */
+.button:not([data-kind="main"]) .label, .tick > span { translate: 0 .1em; }
+.button[data-kind] .front { inset: var(--rim); border-radius: calc(var(--round) - var(--rim)); }
+.button[data-kind]:focus-visible { border-radius: var(--round); outline: .25rem solid var(--focus); outline-offset: .1875rem; }
+
+/* The main button is a star that is as long as its words. Four corners of a star with 12 teeth, and between them as many whole teeth as fit.
+   A tooth is a quarter of the corner deep. All sizes here are whole pixels, because browsers cut a repeated picture at whole pixels */
+.button[data-kind="main"] { --round: 28px; --pitch: 13px; --rim: 8px; min-height: calc(2 * var(--round) + var(--pitch)); padding: 1.125rem 2.25rem; color: var(--on-ink); font: 400 calc(1.75rem * var(--grow))/1.2 var(--font-rakkas), serif; rotate: -1.5deg; }
+.button[data-kind="main"] {
+  --full: linear-gradient(#000 0 0);
+  --tooth: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' preserveAspectRatio='none'><path d='M0 1 1 0 2 1 1 2Z'/></svg>");
+  --corner-1: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M100 100L25 100 3.4 74.1 35 62.5 29.3 29.3 62.5 35 74.1 3.4 100 25Z'/></svg>");
+  --corner-2: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-100 0 100 100'><path transform='rotate(90)' d='M100 100L25 100 3.4 74.1 35 62.5 29.3 29.3 62.5 35 74.1 3.4 100 25Z'/></svg>");
+  --corner-3: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 100 100'><path transform='rotate(180)' d='M100 100L25 100 3.4 74.1 35 62.5 29.3 29.3 62.5 35 74.1 3.4 100 25Z'/></svg>");
+  --corner-4: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 -100 100 100'><path transform='rotate(270)' d='M100 100L25 100 3.4 74.1 35 62.5 29.3 29.3 62.5 35 74.1 3.4 100 25Z'/></svg>");
+}
+.button[data-kind="main"] .back::before, .button[data-kind="main"] .back::after, .button[data-kind="main"] .front {
+  --r: var(--round);
+  --teeth: calc(var(--r) / 2);
+  border: solid transparent; border-width: 0 var(--r); border-radius: 0; padding-block: var(--r);
+  /* Without this cut, half a pixel of the box shines through around the star when it is turned */
+  clip-path: inset(.5px);
+  mask:
+    var(--corner-1) 0 0 / var(--r) var(--r) no-repeat border-box,
+    var(--corner-2) 100% 0 / var(--r) var(--r) no-repeat border-box,
+    var(--corner-3) 100% 100% / var(--r) var(--r) no-repeat border-box,
+    var(--corner-4) 0 100% / var(--r) var(--r) no-repeat border-box,
+    var(--tooth) 0 0 / var(--pitch) var(--teeth) round no-repeat padding-box,
+    var(--tooth) 0 100% / var(--pitch) var(--teeth) round no-repeat padding-box,
+    var(--full) 50% 50% / calc(100% - 2 * var(--r) + 6px) calc(100% - var(--teeth)) no-repeat border-box,
+    var(--full) 50% 50% / calc(100% - var(--teeth)) calc(100% - 2 * var(--r) + 6px) no-repeat border-box,
+    var(--full) 50% 50% / 100% calc(100% - 2 * var(--r)) no-repeat border-box intersect,
+    var(--tooth) calc(-1 * var(--r)) 0 / var(--teeth) var(--pitch) no-repeat round content-box border-box,
+    var(--tooth) calc(100% + var(--r)) 0 / var(--teeth) var(--pitch) no-repeat round content-box border-box;
+}
+.button[data-kind="main"] .front { --r: calc(var(--round) - var(--rim)); background: var(--ink); }
+.button[data-kind="main"]:hover .front { background: var(--ink-hover); }
+.button[data-kind="main"]:hover { color: var(--on-hover); rotate: 0deg; }
+@media (min-width: 60rem) { .button[data-kind="main"] { --round: 36px; --pitch: 16px; padding: 1.25rem 2.75rem; font-size: calc(2.125rem * var(--grow)); } }
+/* The ring for the keyboard has the same teeth */
+.button[data-kind="main"]:focus-visible { outline-color: transparent; }
+.button[data-kind="main"]:focus-visible .back::after { --r: calc(var(--round) + 8px); z-index: -1; inset: -8px; background: var(--focus); }
+
+.button[data-kind="second"] { color: var(--blue); }
+.button[data-kind="second"] .front { background: var(--second); }
+.button[data-kind="second"]:hover .front { background: var(--tint); }
+
+/* No sticker until you point at it */
+.button[data-kind="quiet"] { margin-inline: -.75rem; padding-inline: .75rem; color: var(--text); }
+.button[data-kind="quiet"]:focus-visible { outline-offset: -.125rem; }
+.button[data-kind="quiet"] .label { text-decoration: underline .125rem; text-underline-offset: .375rem; }
+.button[data-kind="quiet"] .back { opacity: 0; }
+.button[data-kind="quiet"]:hover { color: var(--blue); }
+.button[data-kind="quiet"]:hover .back { opacity: 1; }
+
+/* A line to cut along */
+.button[data-kind="danger"] { color: var(--deep); }
+.button[data-kind="danger"] .front { border: .125rem dashed var(--deep); }
+.button[data-kind="danger"]:hover { color: #fff; }
+.button[data-kind="danger"]:hover .front { background: var(--deep); }
+
+.button:hover .back { filter: var(--raised); }
+.button:active { scale: .98; }
+.button:is(:active, [data-busy]) .back { filter: none; }
+.button:disabled .back { display: none; }
+.button[data-kind]:disabled { color: var(--text); rotate: 0deg; }
+.button[data-kind]:disabled .front { border-color: transparent; background: color-mix(in srgb, var(--text) 14%, transparent); }
+
+.button[data-busy] { display: inline-grid; }
+.button[data-busy] :is(.label, .busy) { grid-area: 1 / 1; }
+.button[data-busy] .label { opacity: 0; }
+.busy { display: inline-flex; align-items: center; gap: .625rem; }
+.busy::before { content: ""; width: 1.5rem; height: 1.5rem; clip-path: var(--small-star); background: currentcolor; }
+
+/* ---- Fields: a jam label. White paper, and a thick line printed inside its rim ---- */
+.name { color: var(--text); font: 400 calc(1.5rem * var(--grow))/1.3 var(--font-rakkas), serif; }
+.name small { font: 500 1rem/1.3 var(--font-tajawal), sans-serif; }
+legend.name { margin-block-end: .375rem; }
+.field .box { --round: 1.25rem; padding: calc(var(--rim) + var(--line)); border-radius: var(--round); }
+.box .front { inset: var(--rim); border: var(--line) solid var(--blue); border-radius: calc(var(--round) - var(--rim)); box-shadow: inset 0 0 0 .125rem #fff, inset 0 0 0 .25rem var(--pink); }
+.box .input { min-height: 3.25rem; padding-block: .9375rem .5625rem; border-radius: .75rem; outline: none; color: var(--deep); font-size: 1.1875rem; font-weight: 700; }
+.box .input::placeholder { color: var(--blue); opacity: .8; font-weight: 500; }
+.box .input:is(select):has(option[value=""]:checked) { color: var(--blue); font-weight: 500; }
+.box .side { color: var(--blue); }
+.box:has(.input:focus-visible) { outline: .25rem solid var(--focus); outline-offset: .1875rem; }
+.side button { border-radius: .75rem; }
+.side button:hover { background: var(--tint); }
+.box .input:is(select) + .side svg { width: 2.25rem; height: 2.25rem; padding: .375rem; border-radius: 50%; background: var(--blue); color: #fff; stroke-width: 3; }
+.box:hover .front { background: var(--blush); }
+/* The browser has filled it in */
+.box .input:autofill { clip-path: inset(.25rem round .625rem); box-shadow: inset 0 0 0 5rem var(--blush); -webkit-text-fill-color: var(--deep); }
+.hint { color: var(--text); font-size: 1rem; }
+
+.field[data-wrong] .box { --line: .375rem; }
+.field[data-wrong] .box .front { border-color: var(--deep); }
+.field .error { position: relative; justify-self: start; padding-block: .375rem .125rem; padding-inline: .625rem .875rem; border: .1875rem solid #fff; border-radius: 1.125rem; background: var(--deep); color: #fff; filter: var(--stuck); }
+.box + .error { margin-block-start: -1.125rem; margin-inline-start: 1.25rem; rotate: -1deg; }
+
+/* ---- Answers ---- */
+.choices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+@media (min-width: 60rem) { .choices { column-gap: 3rem; } }
+.choice { --round: 2.75rem; gap: 1.25rem; min-height: 5.25rem; padding-block: .875rem; padding-inline: 1.75rem 2rem; border-radius: var(--round); color: var(--blue); }
+.choice .front { inset: var(--rim); border: .125rem solid var(--pink); border-radius: calc(var(--round) - var(--rim)); }
+.field[data-wrong] .dot:not(:checked) { border: .3125rem solid var(--deep); }
+.words b { font: 400 calc(1.625rem * var(--grow))/1.2 var(--font-rakkas), serif; }
+.words small { font-size: 1rem; line-height: 1.3; }
+.field .dot { --size: 1.75rem; position: relative; width: var(--size); height: var(--size); border: var(--line) solid var(--blue); border-radius: 50%; background: #fff; outline: none; }
+.dot::before { content: ""; position: absolute; inset: -.6875rem; clip-path: var(--small-star); background: #fff; scale: 0; rotate: 8deg; }
+.dot::after { content: ""; position: absolute; inset: .1rem .45rem .35rem; border: solid var(--ink); border-width: 0 .1875rem .1875rem 0; rotate: 45deg; opacity: 0; }
+.field .dot:checked { filter: var(--stuck); }
+.dot:checked::before { scale: 1; }
+.dot:checked::after { opacity: 1; }
+.choice:has(:checked) { color: var(--on-ink); }
+.choice:has(:checked) .front { border-color: var(--ink); background: var(--ink); }
+.choice:hover:not(:has(:checked)) .front { background: var(--blush); }
+.choice:has(:focus-visible), .tick:has(:focus-visible) { outline: .25rem solid var(--focus); outline-offset: .1875rem; }
+
+/* Nothing to choose: no sticker, only its place */
+:is(.choice, .box):has(> :disabled) .back { display: none; }
+:is(.choice, .box):has(> :disabled) .front { border-color: transparent; background: color-mix(in srgb, var(--text) 14%, transparent); box-shadow: none; }
+.choice:has(> :disabled) { color: var(--text); }
+.field .dot:disabled { border-color: currentcolor; background: none; opacity: .6; }
+
+.tick { justify-self: start; gap: 1rem; padding-inline-end: 1rem; border-radius: 1rem; color: var(--text); font-weight: 700; }
+.tick .dot { border-radius: .5rem; }
+.tick .dot::before { background: var(--ink); }
+.tick .dot::after { border-color: var(--on-ink); }
+
+/* ---- Messages: a label with a seal on its edge. The seal has its own white rim ---- */
+.message { --round: 1.25rem; --seal: var(--pink); --on-seal: var(--deep); align-items: center; gap: 1rem; min-height: 4.75rem; padding-block: .75rem; padding-inline: .375rem 1.5rem; color: var(--on-ink); filter: var(--stuck); }
+.message .back { inset-inline-start: 1.25rem; filter: none; }
+.message .front { inset: var(--rim); inset-inline-start: calc(1.25rem + var(--rim)); border-radius: calc(var(--round) - var(--rim)); background: var(--ink); }
+.message::before { content: ""; position: absolute; inset-block-start: -.375rem; inset-inline-start: 0; width: 5.5rem; height: 5.5rem; rotate: 8deg; clip-path: var(--small-star); background: #fff; }
+.message > svg { position: relative; align-self: start; width: 4.75rem; height: 4.75rem; margin-block: -.75rem; padding: .125rem; rotate: 8deg; clip-path: var(--small-star); background: var(--seal); color: var(--on-seal); stroke-width: 2.5; }
+/* The seal is the circle of the icon */
+.message circle { display: none; }
+.message b { display: block; font: 400 calc(1.5rem * var(--grow))/1.25 var(--font-rakkas), serif; }
+.message[data-kind="bad"] { --ink: var(--deep); --on-ink: #fff; }
+.message[data-kind="info"] { --ink: var(--tint); --on-ink: var(--blue); --seal: var(--blue); --on-seal: #fff; }
+:global([data-ground="blue"]) .message[data-kind="good"] { --seal: var(--blue); --on-seal: #fff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .button, .back, .front { transition: .18s; transition-property: rotate, scale, color, background, filter, opacity; }
+  .busy::before { animation: turn 3s linear infinite; }
+  .dot::before { transition: scale .2s cubic-bezier(.3, 1.6, .5, 1); }
+}
+@keyframes turn { to { rotate: 1turn; } }
