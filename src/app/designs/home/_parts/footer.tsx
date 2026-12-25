@@ -1,8 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useShop } from "../../_shared/shop-provider";
+import { FoodEdge } from "../_banner/poster-parts";
+import { ORANGE } from "../_map/orange";
 import { Ink } from "../_paper/ink";
 import { tornTop } from "../_paper/torn";
+import { unsplash } from "../_photos/photos";
 import s from "./footer.module.css";
 
 const EDGES = { "--sheet": tornTop(1.1, 59), "--ink": tornTop(1.1, 83, 0.9) } as React.CSSProperties;
@@ -13,19 +17,22 @@ const SAY = {
   photos: { en: "Food photos: Unsplash.", ar: "صور الأكل: Unsplash." },
 };
 
-/** The last sheet of wrapping paper, torn along its top and laid over the map. */
+/** The last sheet of wrapping paper, torn along its top and laid over the map. The orange of the map ends here, as the dot of the i (in Arabic, of the ن). */
 export function Footer() {
   const { t, copy } = useShop();
   return (
     <footer className={s.footer} style={EDGES}>
       <div className={s.lift}><div className={s.sheet}><Ink className={s.print} /></div></div>
-      <p className={s.name}>{copy.brand}</p>
+      <p className={s.name}>
+        <span>
+          {copy.brand}
+          <FoodEdge id="footer-orange" height={ORANGE.size} path={ORANGE.edge} />
+          <Image className={s.orange} loader={unsplash(ORANGE)} src={ORANGE.id} alt="" width={ORANGE.size} height={ORANGE.size} sizes="8vw" draggable={false} />
+        </span>
+      </p>
       <p>{copy.hours}</p>
       <p>{t(SAY.pay)}</p>
-      <p className={s.demo}>
-        {t(SAY.demo)}<br />
-        {t(SAY.photos)}
-      </p>
+      <p className={s.demo}>{t(SAY.demo)} {t(SAY.photos)}</p>
     </footer>
   );
 }

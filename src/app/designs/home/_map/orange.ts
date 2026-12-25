@@ -1,4 +1,4 @@
-/** Half an orange, seen from the front. It is the wheel. */
+/** Half an orange, seen from the front. It is the wheel on the map, and the dot in the name in the footer. */
 
 /** The part of the photo that we use. The orange fills it from edge to edge. */
 export const ORANGE = {

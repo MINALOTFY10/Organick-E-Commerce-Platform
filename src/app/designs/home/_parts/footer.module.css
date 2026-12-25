@@ -1,10 +1,20 @@
-.footer { --top: 2vw; position: relative; z-index: 2; display: grid; gap: .25rem; margin-block-start: -4vw; padding: calc(4vw + 2rem) var(--edge) 6.5rem; color: #fff; font-weight: 700; overflow-x: clip; }
+/* --x and --y: the middle of the dot in the letters of the font, counted in em from the left and the top of the name. They belong to Rakkas: measure again for another font */
+.footer { --top: 2vw; --x: 2.66em; --y: .165em; --dot: .27em; position: relative; z-index: 2; display: grid; gap: .25rem; margin-block-start: -4vw; padding: calc(4vw + 1.75rem) var(--edge) calc(2.25rem + var(--bar, 0rem)); color: #fff; font-weight: 700; overflow-x: clip; }
+.footer:lang(ar) { --x: 1.015em; --y: .195em; --dot: .265em; }
 .lift { position: absolute; inset: 0; filter: drop-shadow(0 0 1.1rem #070b2e8c); }
 .sheet { position: absolute; inset: 0; background: #fff; clip-path: polygon(var(--sheet)); }
 .print { background: var(--blue); clip-path: polygon(var(--ink)); }
 .footer p { position: relative; }
-.footer .name { font-family: var(--font-rakkas), serif; font-weight: 400; font-size: 21.5vw; line-height: 1; color: var(--pink); text-align: center; }
-:lang(ar) > .footer .name { line-height: 1.35; }
-.demo { font-weight: 500; margin-block-start: .75rem; }
-@media (min-width: 60rem) { .footer { grid-template-columns: auto auto 1fr; gap: 1rem 3rem; padding: calc(4vw + 1.5rem) 3.5rem 3rem; } .footer .name { grid-column: 1 / -1; font-size: 23vw; line-height: 1.12; } .demo { margin: 0; } }
-.demo a { text-decoration: underline; text-underline-offset: .2em; }
+.footer .name { margin-block-end: 1.75rem; font-family: var(--font-rakkas), serif; font-weight: 400; font-size: 23vw; line-height: 1; color: var(--pink); text-align: center; white-space: nowrap; }
+.footer .name:lang(ar) { margin-block: .75rem 1.25rem; font-size: 28vw; }
+/* The font has an empty box around its letters that is higher than they are. Cut it, or the page gets longer than its footer */
+.name span { position: relative; display: block; width: fit-content; margin: -.1em auto; padding-block: .1em; overflow-y: clip; }
+/* The orange is a little larger than the dot, so nothing of the dot shows */
+.orange { position: absolute; left: calc(var(--x) - var(--dot) / 2); top: calc(.1em + var(--y) - var(--dot) / 2); width: var(--dot); max-width: none; height: auto; clip-path: url(#footer-orange); filter: saturate(1.12) contrast(1.04); }
+.footer .demo { margin-block-start: .5rem; font-size: .9375rem; font-weight: 500; }
+@media (min-width: 60rem) {
+  .footer { grid-template-columns: auto auto 1fr; align-items: baseline; gap: 0 2.5rem; padding: calc(4vw + .5rem) var(--edge) 2rem; }
+  .footer .name, .footer .name:lang(ar) { grid-column: 1 / -1; margin-block: 0 2.75rem; font-size: 23.5vw; }
+  .footer .name:lang(ar) { margin-block: 1.5rem 2.25rem; font-size: 25vw; }
+  .footer .demo { margin: 0; text-align: end; text-wrap: balance; }
+}
