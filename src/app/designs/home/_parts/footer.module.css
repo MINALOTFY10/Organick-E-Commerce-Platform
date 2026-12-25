@@ -1,7 +1,7 @@
 /* --x and --y: the middle of the dot in the letters of the font, counted in em from the left and the top of the name. They belong to Rakkas: measure again for another font */
-.footer { --top: 2vw; --x: 2.66em; --y: .165em; --dot: .27em; position: relative; z-index: 2; display: grid; gap: .25rem; margin-block-start: -4vw; padding: calc(4vw + 1.75rem) var(--edge) calc(2.25rem + var(--bar, 0rem)); color: #fff; font-weight: 700; overflow-x: clip; }
+.footer { --top: calc(var(--lap) / 2); --x: 2.66em; --y: .165em; --dot: .27em; position: relative; z-index: 2; display: grid; gap: .25rem; margin-block-start: calc(-1 * var(--lap)); padding: calc(var(--lap) + 1.75rem) var(--edge) calc(2.25rem + var(--bar, 0rem)); color: #fff; font-weight: 700; overflow-x: clip; }
 .footer:lang(ar) { --x: 1.015em; --y: .195em; --dot: .265em; }
-.lift { position: absolute; inset: 0; filter: drop-shadow(0 0 1.1rem #070b2e8c); }
+.lift { position: absolute; inset: 0; filter: var(--lift); }
 .sheet { position: absolute; inset: 0; background: #fff; clip-path: polygon(var(--sheet)); }
 .print { background: var(--blue); clip-path: polygon(var(--ink)); }
 .footer p { position: relative; }
@@ -11,10 +11,10 @@
 .name span { position: relative; display: block; width: fit-content; margin: -.1em auto; padding-block: .1em; overflow-y: clip; }
 /* The orange is a little larger than the dot, so nothing of the dot shows */
 .orange { position: absolute; left: calc(var(--x) - var(--dot) / 2); top: calc(.1em + var(--y) - var(--dot) / 2); width: var(--dot); max-width: none; height: auto; clip-path: url(#footer-orange); filter: saturate(1.12) contrast(1.04); }
-.footer .demo { margin-block-start: .5rem; font-size: .9375rem; font-weight: 500; }
+.footer .demo { margin-block-start: .5rem; font-size: var(--small); font-weight: 500; text-wrap: balance; }
 @media (min-width: 60rem) {
-  .footer { grid-template-columns: auto auto 1fr; align-items: baseline; gap: 0 2.5rem; padding: calc(4vw + .5rem) var(--edge) 2rem; }
+  .footer { grid-template-columns: auto auto 1fr; align-items: baseline; gap: 0 2.5rem; padding: calc(var(--lap) + .5rem) var(--edge) 2rem; font-size: var(--small); }
   .footer .name, .footer .name:lang(ar) { grid-column: 1 / -1; margin-block: 0 2.75rem; font-size: 23.5vw; }
   .footer .name:lang(ar) { margin-block: 1.5rem 2.25rem; font-size: 25vw; }
-  .footer .demo { margin: 0; text-align: end; text-wrap: balance; }
+  .footer .demo { margin: 0; text-align: end; }
 }

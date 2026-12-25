@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useShop } from "../../_shared/shop-provider";
 import { MAKERS, type MakerId } from "../../boards/_shared/makers";
 import { Ink } from "../_paper/ink";
-import { tornStart, tornStrip } from "../_paper/torn";
+import { SEAM, tornStart, tornStrip } from "../_paper/torn";
 import { unsplash } from "../_photos/photos";
 import type { Story } from "./stories";
 import s from "./maker-parts.module.css";
@@ -18,16 +18,16 @@ const SAY = {
   inWrap: { en: "In your wrap", ar: "في لفتك" },
 };
 
-export function Title({ className }: { className?: string }) {
+export function Title() {
   const { t } = useShop();
-  return <h2 id={TITLE_ID} className={className}>{t(SAY.title)}</h2>;
+  return <h2 id={TITLE_ID} className={s.heading}>{t(SAY.title)}</h2>;
 }
 
 /** The title on its own sheet of pink paper, torn along the bottom and lying over the makers. */
 export const TitleSheet = () => (
   <div className={s.title}>
-    <div className={s.shadow}><div className={s.sheet} style={{ clipPath: `polygon(${tornStrip(0.7, 57)})` }} /></div>
-    <div className={s.sheet} style={{ clipPath: `polygon(${tornStrip(0.7, 57, 0.35)})` }}><Ink className={s.ink} /></div>
+    <div className={s.shadow}><div className={s.sheet} style={{ clipPath: `polygon(${tornStrip(SEAM.lean, 57)})` }} /></div>
+    <div className={s.sheet} style={{ clipPath: `polygon(${tornStrip(SEAM.lean, 81, SEAM.rim)})` }}><Ink className={s.ink} /></div>
     <Title />
   </div>
 );

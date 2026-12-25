@@ -59,6 +59,13 @@ it("leaves no hole in a row of crates, on a wide screen and on a phone", () => {
   expect(fills(2, CRATES.map(({ half }) => (half ? 1 : 2)))).toBe(0);
 });
 
+it("begins a row of crates where words.module.css says so, because the names there keep the margin of the page", () => {
+  const starts = (row: number, sizes: number[]) => sizes.map((_, at) => at + 1).filter((at) => sizes.slice(0, at - 1).reduce((sum, size) => sum + size, 0) % row === 0);
+  // On a wide screen the first and every third crate. On a phone all but every third.
+  expect(starts(12, CRATES.map(({ columns }) => columns))).toEqual([1, 3, 6, 9]);
+  expect(starts(2, CRATES.map(({ half }) => (half ? 1 : 2)))).toEqual([1, 2, 4, 5, 7, 8, 10]);
+});
+
 it("shows the photo of the name you press in the list", () => {
   show("List");
   const pressed = () => screen.getAllByRole("button", { pressed: true }).map((button) => button.textContent);

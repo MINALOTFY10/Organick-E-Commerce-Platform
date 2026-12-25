@@ -2,8 +2,10 @@
 /* We keep the pressed strip in place ourselves. The browser must not do it a second time */
 .section ul { display: flex; flex-direction: column; overflow-anchor: none; }
 /* The grow numbers only work when they stand side by side. They are here so nothing moves when a tablet is turned */
-.section li { flex-grow: 1; height: 5.75rem; }
-.section li[data-open] { flex-grow: 5.4; height: 156vw; }
+.section li { --under: 0px; flex-grow: 1; height: calc(5.75rem + var(--under)); }
+.section li[data-open] { flex-grow: 5.4; height: calc(max(156vw, 33rem) + var(--under)); }
+/* So much of it is under the next section */
+.section li:last-child { --under: var(--lap); }
 .section li + li { box-shadow: 0 -2px 0 #fff; }
 
 .poster, .wide, .tall, .strip { position: absolute; inset: 0; }
@@ -11,20 +13,20 @@
 .poster { opacity: 0; transition: opacity .3s; }
 [data-open] .poster { opacity: 1; transition-delay: .15s; }
 
-/* The strip stays on top of its open poster, unseen, so the keyboard focus has a place to be */
-.strip { isolation: isolate; width: 100%; text-align: start; }
+/* The strip stays on top of its open poster, unseen, so the keyboard focus has a place to be. Its paper and photo go on under the next section */
+.strip { inset-block-end: var(--under); isolation: isolate; width: 100%; text-align: start; }
 .strip > * { transition: opacity .25s; }
 [data-open] .strip { pointer-events: none; }
 [data-open] .strip > * { opacity: 0; }
 .section .strip:focus-visible { outline-color: var(--name); outline-offset: -1.25rem; }
-.ink { background: var(--ground); }
+.strip .ink { inset-block-end: calc(-1 * var(--under)); background: var(--ground); }
 .ink img { opacity: var(--fold); }
-.peek { position: absolute; inset-block: 0; inset-inline: 62% 0; }
+.peek { position: absolute; inset-block: 0 calc(-1 * var(--under)); inset-inline: 62% 0; }
 .name { position: absolute; inset-inline-start: var(--edge); inset-block: 0; display: grid; align-content: center; color: var(--name); font-family: var(--font-rakkas), serif; font-size: min(1.9rem, 7.9vw); line-height: 1; }
 
-.words { --big: 17vw; position: absolute; inset-inline: var(--edge); inset-block-end: 1.75rem; }
+.words { --big: 17vw; position: absolute; inset-inline: var(--edge); inset-block-end: calc(1.25rem + var(--under)); }
 .words:lang(ar) { --big: 18vw; }
-.words h3 { margin-block-end: .625rem; }
+.words h3 { margin-block-end: .16em; }
 .sticker { inset-inline-end: 1rem; inset-block-start: 9vw; }
 /* Low on the glass, so the cap and the cloth stay in sight */
 .sticker[data-maker="nagy"] { inset-block-start: 55vw; }
@@ -36,8 +38,8 @@
 }
 
 @media (min-width: 60rem) {
-  .section ul { flex-direction: row; height: 44vw; }
-  .section li, .section li[data-open] { flex-basis: 0; height: auto; margin-inline-start: -14px; transition: flex-grow .55s cubic-bezier(.5, 0, .2, 1); }
+  .section ul { flex-direction: row; height: calc(44vw + var(--lap)); }
+  .section li, .section li[data-open] { --under: var(--lap); flex-basis: 0; height: auto; margin-inline-start: -14px; transition: flex-grow .55s cubic-bezier(.5, 0, .2, 1); }
   .section li + li { box-shadow: none; }
   /* The first one begins outside the screen, so its torn side does not show */
   .section li:first-child { margin-inline-start: -28px; }
@@ -56,9 +58,8 @@
 
   .words { --big: 6.6vw; inset-block: 0; inset-inline: min(4.6rem, 4.8vw) auto; display: grid; align-content: center; width: 21vw; }
   .words:lang(ar) { --big: 8vw; }
+  li:first-child .words { inset-inline-start: calc(var(--edge) + 28px); }
   .words h3 { margin-block-end: 1.2vw; }
-  .words p { font-size: 1.45vw; }
-  .words p:last-child { font-size: 1.25vw; }
-  .section .sticker { --size: 9vw; inset-inline-end: 2vw; inset-block: auto 2vw; }
+  .section .sticker { --size: 9vw; inset-inline-end: 2vw; inset-block: auto calc(var(--under) + .6vw); }
 }
 @media (prefers-reduced-motion: reduce) { .section li, .poster, .strip > *, .peek img { transition: none !important; } }

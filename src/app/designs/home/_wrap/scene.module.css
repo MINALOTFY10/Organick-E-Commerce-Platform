@@ -23,7 +23,7 @@
 [data-folded] > .scene .flap { visibility: visible; transform: none; transition-delay: 0s; }
 
 @media (min-width: 60rem) {
-  .photo, .food { --wide: max(var(--width) * 1vw, var(--tall) * 1.6); left: calc(var(--shift) * var(--wide)); top: calc(50% - var(--y) * var(--wide) / 1.5); }
+  .photo, .food { --wide: max(var(--width) * 1vw, var(--tall) * 1.6); left: calc(var(--shift) * var(--wide)); top: calc(var(--tall) / 2 - var(--y) * var(--wide) / 1.5); }
   .food:not([data-whole]) { display: block; }
   .sheet { clip-path: polygon(var(--sheet-down)); }
   .ink { clip-path: polygon(var(--ink-down)); }

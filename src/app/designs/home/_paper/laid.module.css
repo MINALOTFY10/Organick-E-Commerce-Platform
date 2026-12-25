@@ -1,0 +1,7 @@
+/* The tear runs around the middle of --lap. Only the paper itself can be pressed, so what you see above the tear still works. */
+.laid { --top: calc(var(--lap) / 2); position: relative; z-index: 1; isolation: isolate; margin-block-start: calc(-1 * var(--lap)); pointer-events: none; }
+.white, .sheet { pointer-events: auto; }
+/* Only the torn edge shows, so only a strip of the white paper is drawn */
+.shadow { position: absolute; inset: 0 0 auto; height: calc(3 * var(--lap)); filter: var(--lift); }
+.white { position: absolute; inset: 0; background: #fff; clip-path: polygon(var(--laid-sheet)); }
+.sheet { position: relative; clip-path: polygon(var(--laid-ink)); }

@@ -42,6 +42,9 @@ const SHAPES = {
   wide: { places: WIDE, torn: tornBeside, rim: 0.9, sizes: "80vw" },
 };
 
+/** A height in the scene. A design whose foot lies under the next section says in --share how much of the scene is in sight. */
+const inSight = (at: number) => `calc(${at} * var(--share, 1))`;
+
 /** The photo, torn paper over it, and the food of the same photo on top of the paper. */
 export function MakerScene({ story, shape, seed }: { story: Story; shape: keyof typeof SHAPES; seed: number }) {
   const { maker, photo } = story;
@@ -49,7 +52,7 @@ export function MakerScene({ story, shape, seed }: { story: Story; shape: keyof 
   const { wide, from, to, tear, slope } = places[maker];
   const height = HEIGHTS[maker], id = `food-${shape}-${maker}`;
   const outline = OUTLINES[shape === "wide" && maker === "warda" ? "wardaSide" : maker];
-  const place = { "--wide": wide, "--ratio": height / 1250, "--from-x": from[0], "--from-y": from[1], "--to-x": to[0], "--to-y": to[1], "--tear": tear } as React.CSSProperties;
+  const place = { "--wide": wide, "--ratio": height / 1250, "--from-x": from[0], "--from-y": from[1], "--to-x": to[0], "--to-y": inSight(to[1]), "--tear": shape === "tall" ? inSight(tear) : tear } as React.CSSProperties;
   const picture = (food?: "shadow" | "top") => (
     <div className={`${s.photo} ${food === "shadow" ? s.shadow : ""}`}>
       <Image loader={unsplash({})} src={photo.id} alt="" width={1250} height={height} sizes={sizes} style={{ filter: `brightness(${photo.light ?? 1})`, clipPath: food && `url(#${id})` }} />

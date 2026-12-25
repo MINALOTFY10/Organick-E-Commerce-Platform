@@ -22,7 +22,7 @@ const HIGHEST = 4;
 export function Heap({ poster }: { poster: Poster }) {
   const { quantityOf } = useOrder();
   return (
-    <section className={s.heap} style={{ "--lift": Math.min(quantityOf(poster.slug), HIGHEST) } as React.CSSProperties}>
+    <section className={s.heap} style={{ "--rise": Math.min(quantityOf(poster.slug), HIGHEST) } as React.CSSProperties}>
       <Ink className={s.paper} />
       <Title poster={poster} className={s.title} />
       <div className={s.scene} aria-hidden>

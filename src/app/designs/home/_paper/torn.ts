@@ -34,6 +34,9 @@ export const tornStrip = (slope: number, seed: number, rim = 0): string =>
 /** A sheet that is torn along its top, around --top. The numbers are hundredths of the screen's width. */
 export const tornTop = (slope: number, seed: number, rim = 0): string => `${across("var(--top)", slope + rim, rim - slope, seed).join(", ")}, 100% 100%, 0% 100%`;
 
+/** How a sheet lies over the section before it. The same on the whole page: how far its tear leans, and how wide the white rim is. */
+export const SEAM = { lean: 0.9, rim: 0.8 };
+
 /** A sheet that is torn along one side, at the start. The numbers are pixels. */
 export const tornStart = (seed: number, rim = 0): string =>
   `${roughness(seed, 2.2).map((rough, i) => `${(6 + rim + rough).toFixed(1)}px ${line(0, 100, i).toFixed(2)}%`).join(", ")}, 100% 100%, 100% 0%`;

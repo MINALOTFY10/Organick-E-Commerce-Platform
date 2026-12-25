@@ -1,8 +1,9 @@
-/* The map is a sheet of light paper. The names of the areas stand on a pink sheet that is torn off and lies over the foot of the map. */
-.map { --top: 2vw; position: relative; isolation: isolate; background: var(--pink); scroll-margin-block-start: 4rem; }
+/* The map is a sheet of light paper. The names of the areas stand on a pink sheet that is torn off and lies over the foot of the map.
+   A link to the map stops where the middle of its tear is at the edge of the top bar */
+.map { --top: calc(var(--lap) / 2); position: relative; isolation: isolate; background: var(--pink); scroll-margin-block-start: calc(4rem - var(--lap) / 2); }
 /* On a phone the words stand above the drawing */
-.sheet { position: relative; isolation: isolate; display: grid; overflow: clip; background: var(--blush); padding-block: calc(1.25rem + 49vw) 6vw; }
-.sheet:lang(ar) { padding-block-start: calc(1.25rem + 65vw); }
+.sheet { position: relative; isolation: isolate; display: grid; overflow: clip; background: var(--blush); padding-block: calc(var(--lap) + 1.25rem + 49vw) 6vw; }
+.sheet:lang(ar) { padding-block-start: calc(var(--lap) + 1.75rem + 65vw); }
 .view { grid-area: 1 / 1; position: relative; aspect-ratio: 124 / 84; width: 100%; }
 .over { pointer-events: none; }
 /* Under the words the ink is lighter */
@@ -15,8 +16,8 @@
   linear-gradient(#0000 calc(33.3% - 2.5rem), var(--dark) 33.3%, var(--light) calc(33.3% + 1px), #0000 calc(33.3% + 2rem)),
   linear-gradient(#0000 calc(66.6% - 2.5rem), var(--dark) 66.6%, var(--light) calc(66.6% + 1px), #0000 calc(66.6% + 2rem)); }
 
-.table { position: relative; isolation: isolate; margin-block-start: -4vw; padding: calc(4vw + 1.25rem) var(--edge); }
-.lift { position: absolute; z-index: -1; inset: 0; filter: drop-shadow(0 0 .8rem #070b2e66); }
+.table { position: relative; isolation: isolate; margin-block-start: calc(-1 * var(--lap)); padding: calc(var(--lap) + 1.25rem) var(--edge); }
+.lift { position: absolute; z-index: -1; inset: 0; filter: var(--lift); }
 .white { position: absolute; inset: 0; background: #fff; clip-path: polygon(var(--sheet)); }
 .pink { background: var(--pink); clip-path: polygon(var(--ink)); }
 .pink img { opacity: .6; }
@@ -25,8 +26,8 @@
 
 /* The heights are made for one screen of a laptop: the map, the orange and all the names together */
 @media (min-width: 60rem) {
-  .map { scroll-margin-block-start: 4.5rem; }
-  .sheet, .sheet:lang(ar) { padding-block: .6vw 3.4vw; }
+  .map { scroll-margin-block-start: calc(4.5rem - var(--lap) / 2); }
+  .sheet, .sheet:lang(ar) { padding-block: var(--lap) 3.2vw; }
   .view { width: 44.6vw; margin-inline-start: 53.4vw; }
   .fade { inset: -10vw auto -10vw -60vw; width: 66vw; height: auto; background: linear-gradient(90deg, #fff0f3d9 76%, #fff0f300); }
   .fade:dir(rtl) { inset: -10vw -60vw -10vw auto; background: linear-gradient(-90deg, #fff0f3d9 76%, #fff0f300); }
@@ -35,7 +36,8 @@
     linear-gradient(90deg, #0000 calc(50% - 4rem), var(--dark) 50%, var(--light) calc(50% + 1px), #0000 calc(50% + 3rem)),
     linear-gradient(90deg, #0000 calc(75% - 4rem), var(--dark) 75%, var(--light) calc(75% + 1px), #0000 calc(75% + 3rem)),
     linear-gradient(#0000 calc(50% - 4rem), var(--dark) 50%, var(--light) calc(50% + 1px), #0000 calc(50% + 3rem)); }
-  .table { padding-block: 5.5vw; }
+  .table { padding-block: 5.1vw 5.5vw; }
   /* On the map, under the words */
-  .credit { position: absolute; inset-block-end: calc(100% - .1vw); inset-inline-start: var(--edge); margin: 0; }
+  .credit { position: absolute; inset-block-end: calc(100% + .4vw); inset-inline-start: var(--edge); margin: 0; }
+  .credit:lang(ar) { inset-block-end: calc(100% - .1vw); }
 }

@@ -6,6 +6,16 @@
   --tint: #ffc9d4;
   --blush: #fff0f3;
   --edge: 1.25rem;
+  /* The sizes that all sections share, so that they are one page.
+     --lap: a section lies this far over the one before it. Its tear runs in the first --lap, and its last --lap is under the next one. */
+  --lap: 4vw;
+  --strip: 13vw;
+  --lead: 1.25rem;
+  --small: 1rem;
+  --press: max(6.6rem, 27vw);
+  /* Paper throws a shadow on what is under it: big sheets, and small pieces */
+  --lift: drop-shadow(0 0 1.1rem #070b2e8c);
+  --lift-small: drop-shadow(0 0 .7rem #070b2e80);
   /* The price sticker star. Also the seal, and the sun on a poster. */
   --star: polygon(50.0% 0.0%, 56.7% 7.5%, 65.5% 2.4%, 69.5% 11.7%, 79.4% 9.5%, 80.4% 19.6%, 90.5% 20.6%, 88.3% 30.5%, 97.6% 34.5%, 92.5% 43.3%, 100.0% 50.0%, 92.5% 56.7%, 97.6% 65.5%, 88.3% 69.5%, 90.5% 79.4%, 80.4% 80.4%, 79.4% 90.5%, 69.5% 88.3%, 65.5% 97.6%, 56.7% 92.5%, 50.0% 100.0%, 43.3% 92.5%, 34.5% 97.6%, 30.5% 88.3%, 20.6% 90.5%, 19.6% 80.4%, 9.5% 79.4%, 11.7% 69.5%, 2.4% 65.5%, 7.5% 56.7%, 0.0% 50.0%, 7.5% 43.3%, 2.4% 34.5%, 11.7% 30.5%, 9.5% 20.6%, 19.6% 19.6%, 20.6% 9.5%, 30.5% 11.7%, 34.5% 2.4%, 43.3% 7.5%);
   background: #fff;
@@ -15,10 +25,14 @@
   font-weight: 500;
   line-height: 1.5;
 }
+.root:lang(ar) { --strip: 15vw; }
 .root[data-order] { --bar: 3.75rem; }
 .root h1, .root h2, .root h3 { font-family: var(--font-rakkas), serif; font-weight: 400; text-wrap: balance; }
 .root button { cursor: pointer; }
 /* What a link or the keyboard goes to stays clear of the top bar and the order bar */
 .root :is(h2, a, button) { scroll-margin-block: 5.5rem; }
 .root :focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
-@media (min-width: 60rem) { .root { --edge: 3.5rem; } }
+@media (min-width: 60rem) {
+  .root { --edge: 3.5rem; --strip: 5.6vw; --lead: clamp(1.125rem, 1.5vw, 1.75rem); --small: clamp(1rem, 1.2vw, 1.375rem); --press: 11.5vw; }
+  .root:lang(ar) { --strip: 6.4vw; }
+}

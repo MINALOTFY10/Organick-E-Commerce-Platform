@@ -1,13 +1,13 @@
 /* The banner gives the colours: --ground, --on, --star-ink and --star-text */
 .words { position: relative; }
-.words > p { max-width: 26ch; text-wrap: balance; font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
+.words > p { max-width: 26ch; text-wrap: balance; font-size: var(--lead); font-weight: 700; line-height: 1.4; }
 .note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; min-height: 3rem; font-weight: 700; }
 .note p:empty { display: none; }
-.note small { font-size: 1rem; font-weight: 500; }
+.note small { font-size: var(--small); font-weight: 500; }
 .note button { min-height: 2.75rem; padding-inline: 1.25rem; border-radius: 2rem; background: var(--on); color: var(--ground); font-weight: 800; }
 .note button:hover { background: var(--deep); color: #fff; }
 
-.star { --star-size: 8rem; position: absolute; z-index: 1; display: grid; place-content: center; justify-items: center; width: var(--star-size); aspect-ratio: 1; clip-path: var(--star); background: #fff; color: var(--blue); text-align: center; rotate: 8deg; transition: rotate .3s, background .2s, color .2s; }
+.star { --star-size: var(--press); position: absolute; z-index: 1; display: grid; place-content: center; justify-items: center; width: var(--star-size); aspect-ratio: 1; clip-path: var(--star); background: #fff; color: var(--blue); text-align: center; rotate: 8deg; transition: rotate .3s, background .2s, color .2s; }
 .star b { max-width: 4.2em; text-wrap: balance; font-family: var(--font-rakkas), serif; font-weight: 400; font-size: calc(var(--star-size) * .19); line-height: 1; }
 :lang(ar) .star b { font-size: calc(var(--star-size) * .24); line-height: 1.1; }
 .star span { font-weight: 800; font-size: max(.9375rem, calc(var(--star-size) * .1)); }
@@ -17,7 +17,6 @@
 .star.star:focus-visible { background: var(--deep); color: #fff; }
 
 @media (min-width: 60rem) {
-  .words > p { max-width: 30ch; font-size: clamp(1.125rem, 1.5vw, 1.75rem); }
-  .star { --star-size: 11.5vw; }
+  .words > p { max-width: 30ch; }
 }
 @media (prefers-reduced-motion: reduce) { .star { transition: none; } }

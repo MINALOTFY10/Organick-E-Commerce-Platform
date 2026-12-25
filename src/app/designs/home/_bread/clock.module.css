@@ -1,7 +1,7 @@
-/* --x and --y are the middle of the dial. --loaf is the loaf's radius, --ring is where the numbers stand, --reach is where the star stands. */
-.clock { --ground: var(--pink); --on: var(--blue); --big: var(--blue); --hand: var(--blue); --star-ink: var(--blue); --star-text: #fff; --x: 50vw; --pad: 2.5rem; --y: calc(var(--pad) + 98vw); --loaf: 32vw; --ring: 42.5vw; --reach: 34.5vw; --number: 9vw; position: relative; overflow: clip; padding: var(--pad) var(--edge) 2.25rem; background: var(--ground); color: var(--on); }
+/* --x and --y are the middle of the dial. --loaf is the loaf's radius, --ring is where the numbers stand, --reach is where the star stands. --pad is the air under the tear. */
+.clock { --ground: var(--pink); --on: var(--blue); --big: var(--blue); --hand: var(--blue); --star-ink: var(--blue); --star-text: #fff; --x: 50vw; --pad: calc(var(--lap) / 2 + 2rem); --y: calc(var(--pad) + 98vw); --loaf: 32vw; --ring: 42.5vw; --reach: 34.5vw; --number: 9vw; position: relative; overflow: clip; padding: var(--pad) var(--edge) calc(var(--lap) / 2 + 2.25rem); background: var(--ground); color: var(--on); }
 .clock[data-paper="blue"] { --ground: var(--blue); --on: #fff; --big: var(--pink); --hand: var(--pink); --star-ink: var(--pink); --star-text: var(--deep); }
-.clock:lang(ar) { --pad: calc(1.25rem + 6vw); --y: calc(var(--pad) + 104vw); --number: 11.5vw; }
+.clock:lang(ar) { --pad: calc(var(--lap) / 2 + 2.1rem + 5.5vw); --y: calc(var(--pad) + 104vw); --number: 11.5vw; }
 .paper { background: var(--ground); }
 .clock[data-paper="pink"] .paper img { opacity: .6; }
 
@@ -26,14 +26,14 @@
 .clock .title { position: relative; margin-inline-start: -.02em; color: var(--big); font-size: 26.5vw; line-height: .86; }
 .clock .title:lang(ar) { font-size: 30vw; line-height: .9; }
 .clock .words { margin-block-start: 99vw; }
-.clock .star { --star-size: max(6.6rem, 27vw); left: calc(var(--x) + var(--right) * var(--reach) - var(--star-size) / 2); top: calc(var(--y) + var(--down) * var(--reach) - var(--star-size) / 2); }
+.clock .star { left: calc(var(--x) + var(--right) * var(--reach) - var(--press) / 2); top: calc(var(--y) + var(--down) * var(--reach) - var(--press) / 2); }
 
 @media (min-width: 60rem) {
-  .clock, .clock:lang(ar) { --x: 71.5vw; --y: 25vw; --loaf: 17.2vw; --ring: 21.6vw; --reach: 21.4vw; --number: 5vw; height: 50vw; padding: 2.4vw var(--edge) 0; }
+  /* The title and the 12 begin on one line. The 6 ends above the next tear. */
+  .clock, .clock:lang(ar) { --x: 71.5vw; --y: calc(var(--lap) + 24.8vw); --loaf: 17.2vw; --ring: 21.6vw; --reach: 21.4vw; --number: 5vw; height: calc(var(--lap) + 52vw); padding: calc(var(--lap) + 1.2vw) var(--edge) 0; }
   .clock:lang(ar) { --x: 28.5vw; --number: 6.2vw; }
   .clock .title, .clock .title:lang(ar) { width: min-content; font-size: 14.4vw; line-height: .83; }
-  .clock .title:lang(ar) { padding-block-start: 2.2vw; font-size: 13.4vw; }
-  .clock .words { width: 38vw; margin-block-start: 1.9vw; }
-  .clock .star { --star-size: 11.5vw; }
+  .clock .title:lang(ar) { padding-block-start: 2.9vw; font-size: 13.4vw; }
+  .clock .words { width: 38vw; margin-block-start: 2.8vw; }
 }
 @media (prefers-reduced-motion: reduce) { .hand { transition: none; } }

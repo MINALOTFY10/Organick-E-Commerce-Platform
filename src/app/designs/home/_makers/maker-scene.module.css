@@ -6,7 +6,7 @@
 .photo img { display: block; width: 100%; max-width: none; height: auto; }
 .shadow { filter: drop-shadow(.2rem .8rem .8rem #070b2ea6); }
 .lift, .white, .paper { position: absolute; inset: 0; }
-.lift { filter: drop-shadow(0 0 .8rem #070b2e85); }
+.lift { filter: var(--lift-small); }
 .white { background: #fff; }
 .paper { isolation: isolate; }
 .ink { background: var(--ground); }

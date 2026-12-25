@@ -10,8 +10,8 @@ import { LoafEdge, LoafPhoto } from "./loaf-photo";
 import { HELD_LOAF } from "./loaves";
 import s from "./hands.module.css";
 
-/** The hole for each screen: on a phone the paper is torn from side to side. */
-const WIDE = ripped({ x: 49.7, y: 54.2, width: 58, height: 41.5 }, 41), SMALL = tornBand(28.5, 64, 12);
+/** The hole for each screen, in percents of the section on a computer. On a phone the paper is torn from side to side. */
+const WIDE = ripped({ x: 49.7, y: 55.6, width: 58, height: 37.9 }, 41), SMALL = tornBand(28.5, 64, 12);
 
 const EDGES = { "--sheet": WIDE.sheet, "--ink": WIDE.ink, "--sheet-small": SMALL.sheet, "--ink-small": SMALL.ink } as React.CSSProperties;
 

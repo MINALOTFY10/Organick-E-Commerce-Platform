@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { useShop } from "../../_shared/shop-provider";
 import { Ink } from "../_paper/ink";
-import { tornTop } from "../_paper/torn";
+import { SEAM, tornTop } from "../_paper/torn";
 import { useOrder } from "../_parts/order-provider";
 import { Answer } from "./answer";
 import { AreaPicker } from "./area-picker";
@@ -12,7 +12,7 @@ import s from "./delivery-map.module.css";
 import { RollingOrange } from "./rolling-orange";
 import { useRoll } from "./use-roll";
 
-const EDGES = { "--sheet": tornTop(1.1, 31), "--ink": tornTop(1.1, 47, 0.9) } as React.CSSProperties;
+const EDGES = { "--sheet": tornTop(-SEAM.lean, 31), "--ink": tornTop(-SEAM.lean, 47, SEAM.rim) } as React.CSSProperties;
 const CREDIT = { en: "Map data from OpenStreetMap", ar: "بيانات الخريطة من OpenStreetMap" };
 
 /** A folded map over the whole page. Choose an area, and half an orange rolls along the real road to your door. */

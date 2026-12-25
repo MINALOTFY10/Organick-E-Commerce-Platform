@@ -1,31 +1,32 @@
-/* --mid is where the middle of the half orange stands, --tear is where the blue paper ends */
-.sunrise { --ground: var(--blue); --ray: #2a42d6; --on: #fff; --star-ink: var(--pink); --star-text: var(--deep); --mid: calc(100% - 16vw); --tear: calc(100% - 25vw); position: relative; overflow: clip; padding: 2.5rem var(--edge) max(68vw, 44vw + 8.75rem); background: var(--blue); color: var(--on); }
+/* --mid is where the middle of the half orange stands, --tear is where the blue paper ends, --rise is how many kilos lift it */
+.sunrise { --ground: var(--blue); --ray: #2a42d6; --on: #fff; --star-ink: var(--pink); --star-text: var(--deep); --mid: calc(100% - 16vw); --tear: calc(100% - 24.7vw); position: relative; overflow: clip; padding: calc(2.25rem + 1vw) var(--edge) max(68vw, 44vw + var(--press) + .75rem); background: var(--blue); color: var(--on); }
 .scene { position: absolute; inset: 0; pointer-events: none; }
 .scene:dir(rtl) { transform: scaleX(-1); }
 
 .pile { position: absolute; inset: calc(var(--tear) - 3vw) 0 0; }
 .pile img { object-fit: cover; object-position: 50% 0%; filter: brightness(1.08) saturate(1.1); }
 /* --wide is the photo's width. The middle of the half orange is at 49.7% and 50.8% of it */
-.sun { --wide: 76vw; position: absolute; width: var(--wide); left: calc(50% - .497 * var(--wide)); top: calc(var(--mid) - .508 * var(--wide)); translate: 0 calc(var(--lift) * -.6vw); filter: drop-shadow(0 0 1.4rem #070b2e99); transition: translate .6s cubic-bezier(.3, 1.6, .5, 1); }
+.sun { --wide: 76vw; position: absolute; width: var(--wide); left: calc(50% - .497 * var(--wide)); top: calc(var(--mid) - .508 * var(--wide)); translate: 0 calc(var(--rise) * -.6vw); filter: drop-shadow(0 0 1.4rem #070b2e99); transition: translate .6s cubic-bezier(.3, 1.6, .5, 1); }
 .sun img { display: block; width: 100%; height: auto; filter: brightness(1.06) saturate(1.1); }
 
-.lift { position: absolute; inset: 0; filter: drop-shadow(0 0 1.1rem #070b2e8c); }
+.lift { position: absolute; inset: 0; filter: var(--lift); }
 .sheet { position: absolute; inset: 0; background: #fff; clip-path: polygon(var(--sheet)); }
 .sky { clip-path: polygon(var(--ink)); background: repeating-conic-gradient(from -4.5deg at 50% var(--mid), var(--ground) 0 9deg, var(--ray) 9deg 18deg); }
 
 .sunrise .title { position: relative; width: min-content; margin-inline-start: -.02em; color: var(--pink); font-size: 29vw; line-height: .86; }
-.sunrise .title:lang(ar) { font-size: 32vw; line-height: 1; }
+.sunrise .title:lang(ar) { margin-block-start: -6.7vw; font-size: 32vw; line-height: 1; }
 .sunrise .words { margin-block-start: 1.5rem; }
-.sunrise .star { inset-inline-end: 1rem; inset-block-end: 44vw; }
+.sunrise .star { inset-inline-end: var(--edge); inset-block-end: 44vw; }
 
 @media (min-width: 60rem) {
-  .sunrise { --mid: 41vw; --tear: 35.5vw; height: 46vw; padding: 1.2vw var(--edge) 0; }
-  .sunrise:lang(ar) { --mid: 43vw; }
+  /* --down is the room for the tear above. All that stands at a height goes down with it */
+  .sunrise { --down: calc(var(--lap) - 1.4vw); --mid: calc(41vw + var(--down)); --tear: calc(35.8vw + var(--down)); height: calc(46.5vw + var(--down)); padding: calc(1.2vw + var(--down)) var(--edge) 0; }
+  .sunrise:lang(ar) { --down: calc(var(--lap) - .5vw); --mid: calc(43vw + var(--down)); }
   .sun { --wide: 46vw; }
   .sunrise .title, .sunrise .title:lang(ar) { width: auto; font-size: 15.6vw; line-height: 1; white-space: nowrap; }
-  .sunrise .title:lang(ar) { padding-block-start: 1.6vw; font-size: 16vw; }
-  .sunrise .words { position: absolute; inset-block-start: 21vw; width: 19vw; margin: 0; }
-  .sunrise .words:lang(ar) { inset-block-start: 23vw; }
-  .sunrise .star { inset-inline-end: 4vw; inset-block: 19vw auto; }
+  .sunrise .title:lang(ar) { margin-block-start: 0; padding-block-start: 1.6vw; font-size: 16vw; }
+  .sunrise .words { position: absolute; inset-block-start: calc(21vw + var(--down)); width: 19vw; margin: 0; }
+  .sunrise .words:lang(ar) { inset-block-start: calc(23vw + var(--down)); }
+  .sunrise .star { inset-block: calc(19vw + var(--down)) auto; }
 }
 @media (prefers-reduced-motion: reduce) { .sun { transition: none; } }

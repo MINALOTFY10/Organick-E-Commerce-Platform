@@ -5,7 +5,7 @@ import { FoodEdge, Title } from "../_banner/poster-parts";
 import type { PhotoPoster } from "../_banner/posters";
 import { Take } from "../_banner/take";
 import { Ink } from "../_paper/ink";
-import { tornAcross } from "../_paper/torn";
+import { SEAM, tornAcross } from "../_paper/torn";
 import { useOrder } from "../_parts/order-provider";
 import { type FreePhoto, unsplash } from "../_photos/photos";
 import s from "./sunrise.module.css";
@@ -13,8 +13,9 @@ import s from "./sunrise.module.css";
 /** The row of oranges the sun comes up behind. */
 const ROW: FreePhoto = { id: "1611080626919-7cf5a9dbab5b", cut: { x: 0, y: 2150, width: 3024, height: 900 } };
 
-/** The blue paper is torn along its foot. The ink ends a little earlier, so a white rim shows. */
-const SKY = { "--sheet": `0% 0%, ${tornAcross(1.2, -0.6, 41)}, 100% 0%`, "--ink": `0% 0%, ${tornAcross(0.3, -1.5, 67)}, 100% 0%` } as React.CSSProperties;
+/** The blue paper is torn along its foot. `rim` ends the ink a little earlier, so the white paper shows. */
+const foot = (seed: number, rim = 0) => `0% 0%, ${tornAcross(SEAM.lean - rim, -SEAM.lean - rim, seed)}, 100% 0%`;
+const SKY = { "--sheet": foot(41), "--ink": foot(67, SEAM.rim) } as React.CSSProperties;
 
 /** After this many the sun is high enough. It must not cover the title. */
 const HIGHEST = 4;
@@ -24,7 +25,7 @@ export function Sunrise({ poster }: { poster: PhotoPoster }) {
   const { quantityOf } = useOrder();
   const { slug, photo, cut, height, food } = poster;
   return (
-    <section className={s.sunrise} style={{ ...SKY, "--lift": Math.min(quantityOf(slug), HIGHEST) } as React.CSSProperties}>
+    <section className={s.sunrise} style={{ ...SKY, "--rise": Math.min(quantityOf(slug), HIGHEST) } as React.CSSProperties}>
       <div className={s.scene} aria-hidden>
         <FoodEdge id="sun-orange" height={height} path={food} />
         <div className={s.pile}><Image loader={unsplash(ROW)} src={ROW.id} alt="" fill sizes="(min-width: 60rem) 100vw, 170vw" draggable={false} /></div>

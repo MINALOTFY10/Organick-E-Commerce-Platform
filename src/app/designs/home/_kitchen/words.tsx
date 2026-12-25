@@ -2,7 +2,7 @@ import { findProduct } from "../../_shared/catalog";
 import { useShop } from "../../_shared/shop-provider";
 import { MAKERS } from "../../boards/_shared/makers";
 import { Ink } from "../_paper/ink";
-import { tornSheet, tornStrip } from "../_paper/torn";
+import { SEAM, tornSheet, tornStrip } from "../_paper/torn";
 import { FoodPhoto, viewOf, type View } from "./food-photo";
 import { foodOf, type FoodSlug } from "./foods";
 import { PriceStar } from "./price-star";
@@ -71,8 +71,8 @@ export function Words() {
   return (
     <section className={s.words}>
       <div className={s.title}>
-        <div className={s.lift}><div className={s.white} style={{ clipPath: `polygon(${tornStrip(0.9, 19)})` }} /></div>
-        <div className={s.white} style={{ clipPath: `polygon(${tornStrip(0.9, 43, 0.75)})` }}><Ink className={s.pink} /></div>
+        <div className={s.lift}><div className={s.white} style={{ clipPath: `polygon(${tornStrip(SEAM.lean, 19)})` }} /></div>
+        <div className={s.white} style={{ clipPath: `polygon(${tornStrip(SEAM.lean, 43, SEAM.rim)})` }}><Ink className={s.pink} /></div>
         <Title />
       </div>
       <ul>{CRATES.map((crate, at) => <CrateOf key={crate.slug} crate={crate} seed={at + 3} />)}</ul>

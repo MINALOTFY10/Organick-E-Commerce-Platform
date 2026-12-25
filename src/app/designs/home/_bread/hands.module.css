@@ -1,6 +1,6 @@
-/* --wide is the photo's width. --left and --top are where its corner stands. The middle of the loaf is at 48.6% of the photo. */
-.hands { --ground: var(--blue); --ray: #2a42d6; --on: #fff; --star-ink: var(--pink); --star-text: var(--deep); --wide: 136vw; --left: -16.7vw; --pad: 2.5rem; --top: calc(var(--pad) + 27vw); --sun: 50vw calc(var(--top) + 48vw); position: relative; overflow: clip; padding: var(--pad) var(--edge) 2.25rem; background: var(--blue); color: var(--on); }
-.hands:lang(ar) { --pad: calc(1.25rem + 6vw); }
+/* --wide is the photo's width. --left and --top are where its corner stands, --pad is the air under the tear. The middle of the loaf is at 48.6% of the photo. */
+.hands { --ground: var(--blue); --ray: #2a42d6; --on: #fff; --star-ink: var(--pink); --star-text: var(--deep); --wide: 136vw; --left: -16.7vw; --pad: calc(var(--lap) / 2 + 2rem); --top: calc(var(--pad) + 27vw); --sun: 50vw calc(var(--top) + 48vw); position: relative; overflow: clip; padding: var(--pad) var(--edge) calc(var(--lap) / 2 + 2.25rem); background: var(--blue); color: var(--on); }
+.hands:lang(ar) { --pad: calc(var(--lap) / 2 + 2.1rem + 5.5vw); }
 .scene { position: absolute; inset: 0; pointer-events: none; }
 .scene:dir(rtl) { transform: scaleX(-1); }
 
@@ -8,24 +8,23 @@
 .photo img { display: block; width: 100%; max-width: none; height: auto; filter: sepia(.1) saturate(1.28) brightness(1.08); }
 .shadow { filter: drop-shadow(0 1.1rem 1.1rem #070b2eb3); }
 
-/* Paper throws a shadow on what is under it */
-.lift { position: absolute; inset: 0; filter: drop-shadow(0 0 1.1rem #070b2e99); }
+.lift { position: absolute; inset: 0; filter: var(--lift); }
 .sheet, .cover { position: absolute; inset: 0; clip-path: polygon(evenodd, var(--sheet-small)); }
 .sheet { background: #fff; }
 .print { clip-path: polygon(evenodd, var(--ink-small)); background: repeating-conic-gradient(from -4.5deg at var(--sun), var(--ground) 0 9deg, var(--ray) 9deg 18deg); }
 
 .hands .title { position: relative; margin-inline-start: -.02em; color: var(--pink); font-size: 26.5vw; line-height: .86; }
 .hands .title:lang(ar) { font-size: 27vw; line-height: .9; }
-.hands .words { width: calc(100% - max(8.25rem, 25vw)); margin-block-start: 79vw; }
-.hands .star { --star-size: max(8rem, 24vw); inset-inline-end: 1rem; inset-block-end: 1.5rem; }
+.hands .words { width: calc(100% - var(--press) - .25rem); margin-block-start: 79vw; }
+.hands .star { inset-inline-end: 1rem; inset-block-end: calc(var(--lap) + 1.75rem); }
 
 @media (min-width: 60rem) {
-  .hands { --wide: 76vw; --left: 12.5vw; --top: 1.6vw; --sun: 50vw 28vw; height: 52vw; padding: .6vw var(--edge) 0; }
+  .hands { --wide: 76vw; --left: 12.5vw; --top: calc(var(--lap) + 1.1vw); --sun: 50vw calc(var(--lap) + 27.5vw); height: calc(var(--lap) + 53vw); padding: var(--lap) var(--edge) 0; }
   .sheet, .cover { clip-path: polygon(evenodd, var(--sheet)); }
   .print { clip-path: polygon(evenodd, var(--ink)); }
   .hands .title, .hands .title:lang(ar) { font-size: 15.4vw; line-height: 1; white-space: nowrap; text-align: center; }
-  .hands .title:lang(ar) { padding-block-start: 2vw; font-size: 13.6vw; }
-  .hands .words { position: absolute; inset-block-end: 3vw; width: 20vw; margin: 0; }
-  .hands .star { --star-size: 11.5vw; inset-inline-end: 4vw; inset-block-end: 4vw; }
+  .hands .title:lang(ar) { padding-block-start: 3.1vw; font-size: 13.1vw; }
+  .hands .words { position: absolute; inset-block-end: calc(var(--lap) + 1vw); width: 20vw; margin: 0; }
+  .hands .star { inset-inline-end: 4vw; inset-block-end: calc(var(--lap) + 1.8vw); }
 }
 @media (prefers-reduced-motion: reduce) { .photo { transition: none; } }

@@ -2,6 +2,7 @@ import { findProduct } from "../../_shared/catalog";
 import { useShop } from "../../_shared/shop-provider";
 import { MAKERS } from "../../boards/_shared/makers";
 import { Ink } from "../_paper/ink";
+import { laidEdges } from "../_paper/laid";
 import { tornBeside, tornOver, tornSheet } from "../_paper/torn";
 import { Stepper } from "../_parts/stepper";
 import { FoodPhoto, viewOf, type View } from "./food-photo";
@@ -82,9 +83,12 @@ function SheetOf({ sheet, seed }: { sheet: Sheet; seed: number }) {
 /** Ten sheets of coloured paper. The food rises over the torn edge. */
 export function Sheets() {
   return (
-    <section className={s.sheets}>
-      <div className={s.title} data-tone="pink"><Torn seed={2}><Ink className={s.ink} sizes="40rem" /><Title /></Torn></div>
-      <ul>{SHEETS.map((sheet, at) => <SheetOf key={sheet.slug} sheet={sheet} seed={at + 3} />)}</ul>
+    <section className={s.sheets} style={laidEdges(19, 1) as React.CSSProperties}>
+      <div className={s.lift}><div className={s.white} /></div>
+      <div className={s.all}>
+        <div className={s.title} data-tone="pink"><Torn seed={2}><Ink className={s.ink} sizes="40rem" /><Title /></Torn></div>
+        <ul>{SHEETS.map((sheet, at) => <SheetOf key={sheet.slug} sheet={sheet} seed={at + 3} />)}</ul>
+      </div>
     </section>
   );
 }

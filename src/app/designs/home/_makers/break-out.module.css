@@ -1,9 +1,11 @@
 .section { overflow-x: clip; }
 .section ul { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.section li { flex: 0 0 82vw; height: 152vw; margin-inline-start: -14px; scroll-snap-align: center; }
-.words { --big: 16vw; position: absolute; inset-inline: 2rem 1rem; inset-block-end: 1.5rem; }
+/* The last --lap (4vw) is under the next section */
+.section li { --share: calc(152 / 156); flex: 0 0 82vw; height: calc(152vw + var(--lap)); margin-inline-start: -14px; scroll-snap-align: center; }
+/* A poster is narrower than the screen. A larger sentence would push the name onto the food */
+.words { --big: 16vw; --line: clamp(1rem, 4.6vw, var(--lead)); position: absolute; inset-inline: calc(var(--edge) + 14px) .5rem; inset-block-end: calc(1.25rem + var(--lap)); }
 .words:lang(ar) { --big: 17vw; }
-.words h3 { margin-block-end: .625rem; }
+.words h3 { margin-block-end: .16em; }
 .words:lang(ar) h3 { margin-block-end: .25rem; }
 .sticker { inset-inline-end: 1rem; inset-block-start: 9vw; }
 /* Low on the glass, so the cap and the cloth stay in sight */
@@ -11,13 +13,12 @@
 
 @media (min-width: 60rem) {
   .section ul { display: grid; grid-template-columns: 1.08fr .95fr 1.05fr .97fr 1.05fr; overflow: clip; }
-  .section li { height: 45vw; }
+  .section li { --share: calc(45 / 49); height: calc(45vw + var(--lap)); }
   /* The first one begins outside the screen, so its torn side does not show */
   .section li:first-child { margin-inline-start: -28px; }
-  .words { --big: 4.3vw; inset-inline: min(2.1rem, 2.2vw) min(.75rem, .8vw); inset-block-end: 1.6vw; }
-  .words:lang(ar) { --big: 4.7vw; inset-block-end: 1.1vw; }
+  .words { --big: 4.3vw; --line: clamp(.75rem, 1.2vw, var(--small)); inset-inline: min(2.1rem, 2.2vw) min(.75rem, .8vw); inset-block-end: calc(1.6vw + var(--lap)); }
+  .words:lang(ar) { --big: 4.7vw; inset-block-end: calc(1.1vw + var(--lap)); }
   .words h3, .words:lang(ar) h3 { margin-block-end: .7vw; }
-  .words p { font-size: 1.18vw; }
-  li:first-child > .words { inset-inline-start: min(4.75rem, 5vw); }
+  li:first-child > .words { inset-inline-start: calc(var(--edge) + 28px); }
   .section .sticker { --size: 7vw; inset-inline-end: 1vw; inset-block-start: 3.6vw; }
 }

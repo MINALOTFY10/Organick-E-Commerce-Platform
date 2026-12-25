@@ -1,19 +1,23 @@
-/* The deep blue shows between the torn crates */
-.words { position: relative; background: linear-gradient(transparent 4vw, var(--deep) 4vw); overflow-x: clip; }
+/* The deep blue shows between the torn crates. The section lies over the oranges, and the bread lies over it. */
+.words { position: relative; z-index: 1; background: linear-gradient(transparent calc(1.5 * var(--lap)), var(--deep) 0); overflow-x: clip; }
 .lift, .white, .crate, .scene { position: absolute; inset: 0; }
-.lift { filter: drop-shadow(0 0 .7rem #070b2e80); }
+.lift { filter: var(--lift-small); }
 .white { background: #fff; }
 
-/* The title lies over the oranges above it and over the crates below it */
-.title { --top: 1.5vw; --bottom: calc(100% - 1.5vw); position: relative; z-index: 2; margin-block: -3vw; }
-.title h2 { position: relative; padding: calc(1.5vw + 1.75rem) var(--edge) calc(1.5vw + 1.5rem); font-size: 13vw; line-height: .95; }
-.title h2:lang(ar) { font-size: 15vw; line-height: 1.2; }
+/* The title lies over the oranges above it and over the crates below it. Its tears run around the middle of --lap. */
+.title { --top: calc(var(--lap) / 2); --bottom: calc(100% - var(--lap) / 2); position: relative; z-index: 2; margin-block: calc(-1 * var(--lap)); }
+.title .lift { filter: var(--lift); }
+.title h2 { position: relative; padding: calc(var(--top) + 2rem) var(--edge) calc(var(--top) + 1.25rem); font-size: var(--strip); line-height: .95; }
+.title h2:lang(ar) { padding-block: calc(var(--top) + 2.75rem) calc(var(--top) + 2rem); line-height: 1.2; }
 .pink { background: var(--pink); }
 .pink img { opacity: .6; }
 
-.words ul { display: grid; grid-template-columns: 1fr 1fr; padding-block-start: 1.5vw; }
-.words li { --star-size: 5rem; position: relative; grid-column: span 2; height: 62vw; margin: -5px; }
-.words li[data-half] { grid-column: span 1; height: 68vw; }
+.words ul { display: grid; grid-template-columns: 1fr 1fr; }
+/* --over is how much of a crate is under the title, with some room for the waves of the tear. --under is how much is under the bread. The crate is higher by that, so you see as much of it as of the others. */
+.words li { --star-size: 5rem; --tall: 62vw; --over: 0px; --under: 0px; --label: 1.125rem; position: relative; grid-column: span 2; height: calc(var(--tall) + var(--over) + var(--under)); margin: -5px; }
+.words li[data-half] { --tall: 68vw; --label: .75rem; grid-column: span 1; }
+.words li:first-child { --over: calc(.65 * var(--lap)); }
+.words li:last-child { --under: calc(var(--lap) / 2); }
 .crate { container-type: size; }
 .scene { pointer-events: none; }
 .scene:dir(rtl) { transform: scaleX(-1); }
@@ -24,8 +28,8 @@
 .crate h3 span { display: block; white-space: nowrap; }
 [data-blue] .crate h3 { color: var(--blue); filter: none; }
 
-.crate p { position: absolute; inset-block-start: 1rem; inset-inline-start: 1.125rem; padding: .1rem .7rem; background: var(--pink); color: var(--deep); font-size: .9375rem; font-weight: 700; rotate: -2deg; }
-.price { position: absolute; z-index: 1; inset-block-start: .75rem; inset-inline-end: .75rem; }
+.crate p { position: absolute; inset-block-start: calc(1rem + var(--over)); inset-inline-start: var(--label); padding: .1rem .7rem; background: var(--pink); color: var(--deep); font-size: .9375rem; font-weight: 700; rotate: -2deg; }
+.price { position: absolute; z-index: 1; inset-block-start: calc(.75rem + var(--over)); inset-inline-end: .75rem; }
 [data-low] .price { inset-block: auto .75rem; }
 [data-low] .crate p { inset-block: auto 1rem; }
 
@@ -35,20 +39,26 @@
   .words li[data-half][data-low] { --direction: column; }
   [data-half] .price { inset-block-start: .5rem; inset-inline-end: .5rem; }
   [data-half][data-low] .price { inset-block: auto .5rem; }
-  [data-half] .crate p { inset-inline-start: .75rem; padding-inline: .5rem; font-size: .875rem; }
+  [data-half] .crate p { padding-inline: .5rem; font-size: .875rem; }
+  /* At the side of the page the maker's name begins where all words begin. Every third crate has another one before it. */
+  .words li:not(:nth-child(3n)) { --label: calc(var(--edge) + 5px); }
 }
 @media (max-width: 22.5rem) {
-  .words li[data-half] { --star-size: 4.25rem; }
-  [data-half] .crate p { inset-inline-start: .5rem; padding-inline: .35rem; font-size: .75rem; }
+  .words li[data-half] { --star-size: 4.25rem; --label: .5rem; }
+  [data-half] .crate p { padding-inline: .35rem; font-size: .75rem; }
 }
 @media (min-width: 60rem) {
-  .title h2 { padding-block: calc(1.5vw + 1.6vw) calc(1.5vw + 1.4vw); font-size: 6vw; }
-  .title h2:lang(ar) { padding-block-end: calc(1.5vw + 2.6vw); font-size: 6vw; }
+  .title h2 { padding-block: calc(var(--top) + 3vw) calc(var(--top) + 1.8vw); }
+  .title h2:lang(ar) { padding-block: calc(var(--top) + 2.8vw) calc(var(--top) + 2.7vw); }
   .words ul { grid-template-columns: repeat(12, 1fr); }
-  .words li, .words li[data-half] { --star-size: 7.4vw; grid-column: span var(--columns); height: 32vw; }
+  .words li, .words li[data-half] { --star-size: 7.4vw; --tall: 32vw; --label: 1.8vw; grid-column: span var(--columns); }
   .words li[data-low] { --star-size: 6.4vw; }
-  .price { inset-block-start: 1vw; inset-inline-end: 1.2vw; }
-  .crate p { inset-block-start: 1.6vw; inset-inline-start: 1.8vw; font-size: max(.9375rem, 1.1vw); }
+  .words li:nth-child(2) { --over: calc(.65 * var(--lap)); }
+  .words li:nth-last-child(2) { --under: calc(var(--lap) / 2); }
+  .price { inset-block-start: calc(1vw + var(--over)); inset-inline-end: 1.2vw; }
+  .crate p { inset-block-start: calc(1.6vw + var(--over)); font-size: max(.9375rem, 1.1vw); }
   [data-low] .price { inset-block: auto .9vw; inset-inline-end: .9vw; }
   [data-low] .crate p { inset-block: auto 1.6vw; }
 }
+/* The first crate of each row, once a small crate has room for the name, the minus and the star */
+@media (min-width: 75rem) { .words li:is(:first-child, :nth-child(3n)) { --label: calc(var(--edge) + 5px); } }

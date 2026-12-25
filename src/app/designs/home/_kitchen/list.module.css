@@ -1,25 +1,25 @@
 /* --u is one hundredth of the screen, but never so small that the rows do not fit. --tear is where the paper ends, from 0 to 1. */
-.list { --u: max(1vw, .7rem); --tear: .42; --button: var(--blue); --on-button: #fff; --top: 1.5vw; position: relative; margin-block-start: -3vw; color: var(--blue); }
+.list { --u: max(1vw, .7rem); --tear: .42; --button: var(--blue); --on-button: #fff; --top: calc(var(--lap) / 2); position: relative; z-index: 1; margin-block-start: calc(-1 * var(--lap)); color: var(--blue); }
 .lift, .white, .view, .scene, .paper, .food { position: absolute; inset: 0; }
-.lift { filter: drop-shadow(0 0 1rem #070b2e80); }
+.lift { filter: var(--lift); }
 .white { background: #fff; }
-.white[data-edge="top"] { clip-path: var(--top-edge); }
+.white[data-edge="top"] { clip-path: polygon(var(--laid-sheet)); }
 .white[data-edge="foot"] { clip-path: var(--foot-edge); }
 .white[data-edge="side"] { clip-path: var(--side-edge); }
 .paper { clip-path: var(--side-ink); }
 .pink { background: var(--pink); }
 .pink img { opacity: .6; }
-.inside { position: relative; overflow: clip; padding-block-end: 1.5rem; background: var(--pink); clip-path: var(--top-ink); }
+.inside { position: relative; overflow: clip; padding-block-end: calc(var(--lap) + 1rem); background: var(--pink); clip-path: polygon(var(--laid-ink)); }
 
 /* On a phone the title and the photo stay in sight while the list moves under them */
-.panel { position: sticky; top: 3.25rem; z-index: 1; height: 80vw; margin-block-end: .75rem; container-type: inline-size; }
+.panel { position: sticky; top: 3.25rem; z-index: 1; height: calc(80vw + var(--lap)); margin-block-end: .75rem; container-type: inline-size; }
 .view { inset-block-end: 6px; clip-path: var(--foot-ink); }
 .scene { pointer-events: none; }
 .scene:dir(rtl) { transform: scaleX(-1); }
 .frame { position: absolute; inset: 0 0 0 auto; width: 62%; container-type: size; }
 .food { opacity: 0; transition: opacity .35s; }
 .food[data-shown] { opacity: 1; }
-.panel h2 { position: absolute; inset-block-start: calc(1.5vw + 1.25rem); inset-inline-start: var(--edge); width: 34vw; font-size: 9.4vw; line-height: .92; text-wrap: wrap; }
+.panel h2 { position: absolute; inset-block-start: calc(var(--top) + 1.75rem); inset-inline-start: var(--edge); width: 34vw; font-size: 9.4vw; line-height: .92; text-wrap: wrap; }
 .panel h2:lang(ar) { font-size: 11vw; line-height: 1.1; }
 
 .list ul { position: relative; padding-inline: var(--edge); }
@@ -36,18 +36,21 @@
 .list p b { font-weight: 800; }
 .list li > :last-child { grid-row: 1 / span 2; grid-column: 2; }
 
-/* Room for the open buttons beside the longest name */
-@media (max-width: 22.5rem) { .list h3 { font-size: 7vw; } }
+/* Room for the open buttons beside the longest name, and between the title and the photo */
+@media (max-width: 22.5rem) { .list h3 { font-size: 7vw; } .panel h2 { inset-block-start: calc(var(--top) + 1.25rem); } }
 /* The button in use stays below the photo */
-@media (max-width: 59.99rem) { .list li button { scroll-margin-block-start: calc(80vw + 5.5rem); } }
+@media (max-width: 59.99rem) { .list li button { scroll-margin-block-start: calc(80vw + var(--lap) + 5.5rem); } }
 @media (min-width: 60rem) {
   .list { --tear: .57; }
-  .inside { height: calc(53 * var(--u)); padding-block: calc(10.7 * var(--u)) 0; }
+  .inside { padding-block: calc(var(--top) + 9.3 * var(--u)) var(--lap); }
   .panel { position: absolute; inset: 0; z-index: 0; height: auto; margin: 0; }
   .panel > .lift { display: none; }
   .view { inset: 0; clip-path: none; }
-  .frame { width: 46%; }
-  .panel h2, .panel h2:lang(ar) { inset-block-start: calc(3.9 * var(--u)); width: auto; white-space: nowrap; font-size: 5.4vw; line-height: calc(6 * var(--u)); }
+  /* The photo stands on the middle of the tear below it, and goes on under that sheet */
+  .frame { --past: var(--top); inset-block-end: var(--past); width: 46%; }
+  .panel h2, .panel h2:lang(ar) { inset-block-start: calc(var(--top) + 2.5 * var(--u)); width: auto; white-space: nowrap; font-size: var(--strip); line-height: calc(6 * var(--u)); }
+  /* Smaller than on a strip, so its high letters stay clear of the first name */
+  .panel h2:lang(ar) { font-size: 5.6vw; }
   .list ul { width: 47vw; padding-inline-end: 0; }
   .list li { grid-template-columns: 24vw 9.5vw auto; justify-content: start; min-height: 0; height: calc(4.12 * var(--u)); }
   .list h3 { font-size: min(3.5vw, 3.6 * var(--u)); }

@@ -3,7 +3,8 @@ import { findProduct } from "../../_shared/catalog";
 import { useShop } from "../../_shared/shop-provider";
 import { MAKERS } from "../../boards/_shared/makers";
 import { Ink } from "../_paper/ink";
-import { scrap, tornBeside, tornFoot, tornTop } from "../_paper/torn";
+import { laidEdges } from "../_paper/laid";
+import { scrap, tornBeside, tornFoot } from "../_paper/torn";
 import { Stepper } from "../_parts/stepper";
 import { FoodPhoto, viewOf, type View } from "./food-photo";
 import { foodOf, type FoodSlug } from "./foods";
@@ -27,7 +28,7 @@ export const ITEMS: Item[] = [
 ];
 
 /** The photo's frame in list.module.css, in hundredths of the screen's width. */
-const FRAMES = { phone: [62, 78], wide: [46, 53] };
+const FRAMES = { phone: [62, 82], wide: [46, 57] };
 
 const sizesOf = ({ slug, view: { zoom = 1 } }: Item) => {
   const [phone, wide] = [FRAMES.phone, FRAMES.wide].map(([width, height]) => Math.round(Math.max(width, (height * 1250) / foodOf(slug).height) * zoom));
@@ -35,7 +36,7 @@ const sizesOf = ({ slug, view: { zoom = 1 } }: Item) => {
 };
 
 const EDGES = {
-  "--top-edge": `polygon(${tornTop(0.8, 19)})`, "--top-ink": `polygon(${tornTop(0.8, 47, 0.75)})`,
+  ...laidEdges(19, 1),
   "--foot-edge": `polygon(${tornFoot(37)})`, "--foot-ink": `polygon(${tornFoot(71)})`,
   "--side-edge": `polygon(${tornBeside(0.4, 23)})`, "--side-ink": `polygon(${tornBeside(0.4, 61, 0.7)})`,
 } as React.CSSProperties;

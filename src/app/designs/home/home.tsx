@@ -11,6 +11,7 @@ import { Makers } from "./_makers/makers";
 import { DeliveryMap } from "./_map/delivery-map";
 import type { OrangesDesign } from "./_oranges/designs";
 import { Oranges } from "./_oranges/oranges";
+import { Laid } from "./_paper/laid";
 import { Footer } from "./_parts/footer";
 import { OrderBar } from "./_parts/order-bar";
 import { useOrder } from "./_parts/order-provider";
@@ -30,11 +31,11 @@ export function Home({ fontClass, makers, oranges, kitchen, bread }: HomeProps) 
     <div data-design="home" lang={lang} dir={dir} className={`${s.root} ${fontClass}`} data-order={totals.count > 0 || undefined}>
       <TopBar />
       <WrapMaker wrap={wrap} onChoose={setWrap} folded={folded} onFold={setFolded} />
-      <Makers design={makers} mine={wrap.makers} />
-      <Oranges design={oranges} />
+      <Laid seed={17} lean={-1}><Makers design={makers} mine={wrap.makers} /></Laid>
+      <Laid seed={67} lean={1}><Oranges design={oranges} /></Laid>
       <Kitchen design={kitchen} />
-      <Bread design={bread} afterPink={kitchen === "List"} />
-      <DeliveryMap />
+      <Laid seed={41} lean={-1}><Bread design={bread} afterPink={kitchen === "List"} /></Laid>
+      <Laid seed={3} lean={1}><DeliveryMap /></Laid>
       <Footer />
       <OrderBar />
     </div>

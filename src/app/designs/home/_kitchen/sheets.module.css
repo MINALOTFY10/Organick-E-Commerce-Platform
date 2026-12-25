@@ -1,20 +1,23 @@
-/* The deep blue shows between the torn sheets */
-.sheets { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-block-start: -3vw; background: linear-gradient(transparent 6vw, var(--deep) 6vw); overflow-x: clip; }
-.sheets ul { display: contents; }
-.sheets [data-tone] { --button: var(--pink); --on-button: var(--deep); --name: var(--pink); --ground: var(--blue); --text: #fff; --fold: 1; position: relative; height: max(88vw, 20rem); margin: -5px; color: var(--text); }
+/* All the sheets together are torn along the top, like every section. The deep blue shows between them. */
+.sheets { --top: calc(var(--lap) / 2); position: relative; z-index: 1; margin-block-start: calc(-1 * var(--lap)); }
+.sheets > .lift { inset-block-end: auto; height: calc(3 * var(--lap)); filter: var(--lift); }
+.sheets > .lift > .white { clip-path: polygon(var(--laid-sheet)); }
+.all { position: relative; display: grid; grid-template-columns: 1fr 1fr; overflow: clip; background: var(--deep); clip-path: polygon(var(--laid-ink)); }
+.all ul { display: contents; }
+.sheets [data-tone] { --button: var(--pink); --on-button: var(--deep); --name: var(--pink); --ground: var(--blue); --text: #fff; --fold: 1; --tall: max(88vw, 20rem); --over: 0px; --past: 0px; position: relative; height: calc(var(--tall) + var(--over) + var(--past)); margin: -5px; color: var(--text); }
 .sheets [data-tone="deep"] { --ground: var(--deep); }
 .sheets [data-tone="pink"], .sheets [data-tone="tint"] { --button: var(--blue); --on-button: #fff; --ground: var(--pink); --name: var(--blue); --text: var(--deep); --fold: .6; }
 .sheets [data-tone="tint"] { --ground: var(--tint); }
 .lift, .white, .inside, .scene, .paper, .frame { position: absolute; inset: 0; }
-.lift { filter: drop-shadow(0 0 .7rem #070b2e80); }
+.lift { filter: var(--lift-small); }
 .white { background: #fff; }
-.inside, .frame { container-type: size; }
-.scene { pointer-events: none; }
+/* --over is how much of a sheet is above the tear, --past how much is under the next section. The photo and the paper on it stand between those. */
+.scene { inset-block-end: var(--past); container-type: size; pointer-events: none; }
 .scene:dir(rtl) { transform: scaleX(-1); }
 .ink { background: var(--ground); }
 .ink img { opacity: var(--fold); }
 /* The photo only has to cover the sheet below the tear, so a whole jar fits under the words */
-.sheets .frame > div { --w: max(var(--wide) * 1cqw, (1 - var(--at-y)) * 100cqh * var(--ratio) / (1 - var(--y))); left: calc(var(--at-x) * 100cqw - var(--x) * var(--w)); top: calc(var(--at-y) * 100cqh - var(--y) * var(--h)); }
+.sheets .frame > div { --w: max(var(--wide) * 1cqw, ((1 - var(--at-y)) * 100cqh + var(--past)) * var(--ratio) / (1 - var(--y))); left: calc(var(--at-x) * 100cqw - var(--x) * var(--w)); top: calc(var(--at-y) * 100cqh - var(--y) * var(--h)); }
 
 .words { position: absolute; inset-inline: 1.1rem .4rem; inset-block-start: 1.25rem; }
 .words h3 { color: var(--name); font-size: 7.6vw; line-height: .9; }
@@ -25,19 +28,22 @@
 .words > :last-child { width: max-content; }
 
 .sheets .title, .sheets [data-beside], .sheets li:last-child { grid-column: span 2; }
-.sheets .title { height: 46vw; }
-.sheets [data-beside], .sheets li:last-child { height: 66vw; }
-.title h2 { position: absolute; inset-inline: var(--edge); inset-block: 0; display: grid; align-content: center; color: var(--blue); font-size: 15vw; line-height: .9; }
+.sheets .title { --tall: 46vw; --over: var(--top); }
+.sheets [data-beside], .sheets li:last-child { --tall: 66vw; }
+.sheets li:last-child { --past: var(--top); }
+.title h2 { position: absolute; inset-inline: calc(var(--edge) + 5px); inset-block: var(--over) 0; display: grid; align-content: center; color: var(--blue); font-size: 15vw; line-height: .9; }
 .title h2:lang(ar) { font-size: 18vw; line-height: 1.1; }
 
-@media (max-width: 59.99rem) { .sheets li:last-child .frame > div { --w: max(105cqw, (1 - var(--at-y)) * 100cqh * var(--ratio) / (1 - var(--y))); } }
+@media (max-width: 59.99rem) { .sheets li:last-child .frame > div { --w: max(105cqw, ((1 - var(--at-y)) * 100cqh + var(--past)) * var(--ratio) / (1 - var(--y))); } }
 @media (min-width: 60rem) {
-  .sheets { grid-template-columns: repeat(12, 1fr); }
-  .sheets [data-tone], .sheets .title, .sheets [data-beside], .sheets li:last-child { grid-column: span 3; height: 37vw; }
+  .all { grid-template-columns: repeat(12, 1fr); }
+  .sheets [data-tone], .sheets .title, .sheets [data-beside], .sheets li:last-child { --tall: 37vw; grid-column: span 3; }
+  .sheets li:nth-child(-n + 2) { --over: var(--top); }
+  .sheets li:nth-last-child(-n + 4) { --past: var(--top); }
   .sheets .title { grid-column: span 4; }
   .sheets [data-beside] { grid-column: span 5; }
-  .title h2, .title h2:lang(ar) { inset-inline: 3.4vw auto; width: 27vw; font-size: 8vw; }
-  .words { inset-inline: 2.1vw 1vw; inset-block-start: 2.2vw; }
+  .title h2, .title h2:lang(ar) { inset-inline: calc(var(--edge) + 5px) auto; width: 27vw; font-size: 8vw; }
+  .words { inset-inline: 2.1vw 1vw; inset-block-start: calc(2.2vw + 1.5 * var(--over)); }
   .words h3, .words h3:lang(ar) { font-size: 4.2vw; }
   .words h3:lang(ar) { line-height: .98; }
   .words p { margin-block: .5vw .8vw; font-size: max(.9375rem, 1.1vw); }

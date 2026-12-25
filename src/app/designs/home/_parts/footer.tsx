@@ -5,11 +5,11 @@ import { useShop } from "../../_shared/shop-provider";
 import { FoodEdge } from "../_banner/poster-parts";
 import { ORANGE } from "../_map/orange";
 import { Ink } from "../_paper/ink";
-import { tornTop } from "../_paper/torn";
+import { SEAM, tornTop } from "../_paper/torn";
 import { unsplash } from "../_photos/photos";
 import s from "./footer.module.css";
 
-const EDGES = { "--sheet": tornTop(1.1, 59), "--ink": tornTop(1.1, 83, 0.9) } as React.CSSProperties;
+const EDGES = { "--sheet": tornTop(SEAM.lean, 59), "--ink": tornTop(SEAM.lean, 83, SEAM.rim) } as React.CSSProperties;
 
 const SAY = {
   pay: { en: "Pay with cash or card", ar: "ادفع كاش أو بالكارت" },

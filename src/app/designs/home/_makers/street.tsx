@@ -10,7 +10,7 @@ import s from "./street.module.css";
 export const Street = ({ mine }: MakersProps) => (
   <section className={s.wall}>
     <Ink className={s.paint} />
-    <Title className={s.title} />
+    <Title />
     <ul tabIndex={0} aria-labelledby={TITLE_ID}>
       {STORIES.map((story, at) => (
         // Dark blue would disappear on the wall

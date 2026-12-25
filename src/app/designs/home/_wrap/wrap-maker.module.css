@@ -1,5 +1,6 @@
+/* The next sheet lies over the foot of this one. The extra half --lap keeps what you see the same. */
 .maker { --tear: 72vw; --star-size: 25.5vw; position: relative; overflow: clip; background: var(--blue); color: var(--pink); }
-.words { position: relative; padding: calc(var(--tear) + 12vw) var(--edge) 2.25rem; }
+.words { position: relative; padding: calc(var(--tear) + 12vw) var(--edge) calc(2.25rem + var(--lap) / 2); }
 .maker h1 { font-size: min(1.75rem, 6.9vw); line-height: 1.15; white-space: nowrap; }
 
 /* The star stands next to the middle name, which is the shortest one */
@@ -34,8 +35,8 @@
 .maker[data-folded] .names label:not(:has(:checked)) { opacity: .35; }
 
 @media (min-width: 60rem) {
-  .maker { --tall: clamp(30rem, 100svh - 4.5rem, 45vw); --size: min(9.6vw, var(--tall) * .22); --star-size: calc(var(--size) * 1.24); height: var(--tall); }
-  .words { display: grid; align-content: center; height: 100%; padding: 0; margin-inline: 55.5vw var(--edge); }
+  .maker { --tall: clamp(30rem, 100svh - 4.5rem, 45vw); --size: min(9.6vw, var(--tall) * .22); --star-size: calc(var(--size) * 1.24); height: calc(var(--tall) + var(--lap) / 2); }
+  .words { display: grid; align-content: center; height: var(--tall); padding: 0; margin-inline: 55.5vw var(--edge); }
   .maker h1 { font-size: calc(var(--size) * .27); }
   .names label, :lang(ar) .names label { font-size: var(--size); }
   :lang(ar) .names label { font-size: calc(var(--size) * 1.02); line-height: 1.08; }

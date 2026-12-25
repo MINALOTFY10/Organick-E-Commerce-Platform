@@ -5,33 +5,40 @@
 .tone[data-tone="pink"] { --ground: var(--pink); --ink: var(--deep); --name: var(--blue); --fold: .6; }
 
 .shadow, .sheet, .white, .inside { position: absolute; inset: 0; }
-.shadow { filter: drop-shadow(0 0 .8rem #070b2e85); }
+.shadow { filter: var(--lift-small); }
 .white { background: #fff; }
 .rim:dir(rtl), .inside:dir(rtl) { transform: scaleX(-1); }
 /* The torn side is mirrored in Arabic, what is on the paper is not */
 .inside:dir(rtl) > * { transform: scaleX(-1); }
 
-/* The straight top of the sheet is hidden behind the banner */
-.title { --top: -2vw; --bottom: calc(100% - 1.4vw); position: relative; z-index: 3; margin-block-end: -3vw; }
+/* The first --lap is the tear of the section. A design says in --below how much room there is under the title */
+.heading { position: relative; padding: calc(var(--lap) + 1.5rem) var(--edge) var(--below); font-size: var(--strip); line-height: .95; }
+.heading:lang(ar) { padding-block-start: calc(var(--lap) + 1.75rem); line-height: 1.2; }
+
+/* The section itself is torn along its top, so here only the foot is torn */
+.title { --below: calc(1.4vw + 1.75rem); --top: -2vw; --bottom: calc(100% - 1.4vw); position: relative; z-index: 3; margin-block-end: -3vw; }
+.title .shadow { filter: var(--lift); }
 .title .sheet { background: #fff; }
 .title .ink { background: var(--pink); }
 .title .ink img { opacity: .6; }
-.title h2 { position: relative; padding: 2.25rem var(--edge) calc(1.4vw + 1.75rem); font-size: 13vw; line-height: .95; }
-.title:lang(ar) h2 { font-size: 15vw; line-height: 1.2; }
 
 .words h3 { color: var(--name); font-size: var(--big); line-height: .88; text-wrap: balance; }
 .words:lang(ar) h3 { line-height: 1.12; }
-.words p { font-weight: 700; line-height: 1.35; text-wrap: balance; }
-.words .place { margin-block-start: .375rem; font-weight: 500; }
+/* Five narrow posters in a row need smaller words. They say so in --line */
+.words p { font-size: var(--line, var(--lead)); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+.words .place { margin-block-start: .375rem; font-size: min(var(--small), var(--line, var(--small))); font-weight: 500; }
 
-.sticker { --size: 6.5rem; position: absolute; z-index: 2; display: grid; place-items: center; width: var(--size); aspect-ratio: 1; padding: calc(var(--size) * .185); rotate: 8deg; clip-path: var(--star); background: #fff; color: var(--blue); font-family: var(--font-rakkas), serif; font-weight: 400; font-size: calc(var(--size) * .185); line-height: 1; text-align: center; }
+/* Pink, like the star of what is in your order. The white stars are the ones that you press */
+.sticker { --size: 6.5rem; position: absolute; z-index: 2; display: grid; place-items: center; width: var(--size); aspect-ratio: 1; padding: calc(var(--size) * .185); rotate: 8deg; clip-path: var(--star); background: var(--pink); color: var(--deep); font-family: var(--font-rakkas), serif; font-weight: 400; font-size: calc(var(--size) * .185); line-height: 1; text-align: center; }
 .sticker:lang(ar) { font-size: calc(var(--size) * .225); line-height: 1.15; }
 
 .closeup { object-fit: cover; }
 
 @media (min-width: 60rem) {
-  .title h2 { padding: 2.5vw var(--edge) 3.4vw; font-size: 5.2vw; }
-  .title:lang(ar) h2 { padding-block: 1.4vw 3vw; font-size: 6.6vw; }
+  .heading { padding-block-start: calc(var(--lap) + 1.1vw); }
+  .heading:lang(ar) { padding-block-start: calc(var(--lap) + 1.5vw); }
+  .title { --below: 3.8vw; }
+  .title:lang(ar) { --below: 3.4vw; }
   /* Every Arabic name is two words, one above the other */
   .words:lang(ar) h3 { width: min-content; }
 }
