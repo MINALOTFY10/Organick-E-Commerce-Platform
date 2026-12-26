@@ -1,8 +1,5 @@
-"use client";
-
-import type { Look } from "@/components/form/look";
+import type { CSSProperties } from "react";
 import { randomFrom } from "@/components/paper/torn";
-import s from "./look.module.css";
 
 /** Pixels from 0 to `most`, the same ones for the same seed. The first numbers of small seeds are too much alike, so we make the seed big. */
 function pixelsFrom(seed: number) {
@@ -32,7 +29,8 @@ function rule(seed: number): string {
   return `7px 0, 30% ${px(1.6)}px, 65% ${px(1.6)}px, 100% 0, calc(100% - 7px) 100%, 70% calc(100% - ${px(1.6)}px), 25% calc(100% - ${px(1.6)}px), 0 100%`;
 }
 
-export const look: Look = {
-  s: s as unknown as Look["s"],
-  edges: (seed) => ({ "--block": block(seed + 1).join(", "), "--rim": rim(seed + 1, 4), "--rule": rule(seed + 1) }) as React.CSSProperties,
-};
+/** The hand-cut edges of one piece. Another name gives other edges, and the same name always gives the same. */
+export function cut(name: string): CSSProperties {
+  const seed = [...name].reduce((sum, letter) => (sum * 31 + letter.codePointAt(0)!) % 997, 7) + 1;
+  return { "--block": block(seed).join(", "), "--rim": rim(seed, 4), "--rule": rule(seed) } as CSSProperties;
+}

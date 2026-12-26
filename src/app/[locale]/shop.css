@@ -1,5 +1,4 @@
 /* The new shop. The old pages keep globals.css until they are replaced. */
-@layer theme, base, form;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/preflight.css" layer(base);
 

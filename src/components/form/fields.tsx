@@ -3,9 +3,9 @@
 import { ChevronDown, CircleAlert, Eye, EyeOff } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { type ComponentProps, useId, useState } from "react";
+import { cut } from "./cut";
 import { Faces } from "./faces";
-import f from "./form.module.css";
-import { useLook } from "./look";
+import s from "./form.module.css";
 
 interface FieldProps {
   name: string;
@@ -21,10 +21,9 @@ export const describedBy = (id: string, { hint, error }: Pick<FieldProps, "hint"
 
 /** The hint and the error under a field. */
 export function Notes({ id, hint, error }: { id: string } & Pick<FieldProps, "hint" | "error">) {
-  const { s } = useLook(id);
   return (
     <>
-      {error && <p id={`${id}-error`} className={`${f.error} ${s.error}`}><CircleAlert size={18} aria-hidden />{error}</p>}
+      {error && <p id={`${id}-error`} className={s.error}><CircleAlert size={18} aria-hidden />{error}</p>}
       {hint && <p id={`${id}-hint`} className={s.hint}>{hint}</p>}
     </>
   );
@@ -42,15 +41,14 @@ type FrameProps = FieldProps & {
 /** The label, the box and the notes of every field. */
 function Frame({ name, label, hint, error, required, icon, side, children }: FrameProps) {
   const id = useId(), copy = useTranslations("form");
-  const { s, edges } = useLook(name);
   return (
-    <div className={`${f.field} ${s.field}`} data-wrong={error ? true : undefined}>
+    <div className={s.field} data-wrong={error ? true : undefined}>
       <label htmlFor={id} className={s.name}>{label}{!required && <small> ({copy("optional")})</small>}</label>
-      <div className={`${f.box} ${s.box}`} style={edges}>
-        <Faces s={s} />
-        {icon && <span className={`${f.side} ${s.side}`}>{icon}</span>}
-        {children({ id, name, required, className: `${f.input} ${s.input}`, "aria-invalid": error ? true : undefined, "aria-describedby": describedBy(id, { hint, error }) })}
-        {side && <span className={`${f.side} ${s.side}`}>{side}</span>}
+      <div className={s.box} style={cut(name)}>
+        <Faces />
+        {icon && <span className={s.side}>{icon}</span>}
+        {children({ id, name, required, className: s.input, "aria-invalid": error ? true : undefined, "aria-describedby": describedBy(id, { hint, error }) })}
+        {side && <span className={s.side}>{side}</span>}
       </div>
       <Notes id={id} hint={hint} error={error} />
     </div>
@@ -104,11 +102,10 @@ export const SelectField = ({ name, label, hint, error, required, empty, options
 /** One thing to agree with. */
 export function Tick({ name, label, hint, error, ...rest }: FieldProps & Own<"input">) {
   const id = useId();
-  const { s, edges } = useLook(name);
   return (
-    <div className={`${f.field} ${s.field}`} data-wrong={error ? true : undefined}>
-      <label className={`${f.tick} ${s.tick}`} style={edges}>
-        <input {...rest} type="checkbox" name={name} className={`${f.dot} ${s.dot}`} aria-invalid={error ? true : undefined} aria-describedby={describedBy(id, { hint, error })} />
+    <div className={s.field} data-wrong={error ? true : undefined}>
+      <label className={s.tick} style={cut(name)}>
+        <input {...rest} type="checkbox" name={name} className={s.dot} aria-invalid={error ? true : undefined} aria-describedby={describedBy(id, { hint, error })} />
         <span>{label}</span>
       </label>
       <Notes id={id} hint={hint} error={error} />

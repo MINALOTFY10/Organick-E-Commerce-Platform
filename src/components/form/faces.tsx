@@ -1,10 +1,9 @@
-import f from "./form.module.css";
-import type { Look } from "./look";
+import s from "./form.module.css";
 
 /** Two sheets under a piece: the paper, and the ink on it. */
-export const Faces = ({ s }: Pick<Look, "s">) => (
+export const Faces = () => (
   <>
-    <i className={`${f.face} ${s.back}`} aria-hidden />
-    <i className={`${f.face} ${s.front}`} aria-hidden />
+    <i className={s.back} aria-hidden />
+    <i className={s.front} aria-hidden />
   </>
 );

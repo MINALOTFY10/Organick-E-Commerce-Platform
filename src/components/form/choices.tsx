@@ -1,10 +1,10 @@
 "use client";
 
 import { useId } from "react";
+import { cut } from "./cut";
 import { Faces } from "./faces";
 import { describedBy, Notes } from "./fields";
-import f from "./form.module.css";
-import { useLook } from "./look";
+import s from "./form.module.css";
 
 interface Option { value: string; label: string; note?: string; disabled?: boolean }
 
@@ -22,11 +22,10 @@ interface ChoicesProps {
 
 function Choice({ name, value, label, note, onChoose, ...rest }: Option & { name: string; required?: boolean; defaultChecked?: boolean; onChoose: () => void }) {
   const id = useId();
-  const { s, edges } = useLook(name + value);
   return (
-    <label className={`${f.choice} ${s.choice}`} style={edges}>
-      <Faces s={s} />
-      <input {...rest} type="radio" name={name} value={value} onChange={onChoose} className={`${f.dot} ${s.dot}`} aria-labelledby={`${id}-name`} aria-describedby={note && `${id}-note`} />
+    <label className={s.choice} style={cut(name + value)}>
+      <Faces />
+      <input {...rest} type="radio" name={name} value={value} onChange={onChoose} className={s.dot} aria-labelledby={`${id}-name`} aria-describedby={note && `${id}-note`} />
       <span className={s.words}><b id={`${id}-name`}>{label}</b>{note && <small id={`${id}-note`}>{note}</small>}</span>
     </label>
   );
@@ -35,11 +34,10 @@ function Choice({ name, value, label, note, onChoose, ...rest }: Option & { name
 /** One question with a few answers. All answers can be seen, so use it for two to five. */
 export function Choices({ name, label, options, hint, error, required, defaultValue, onChange }: ChoicesProps) {
   const id = useId();
-  const { s } = useLook(name);
   return (
-    <fieldset className={`${f.field} ${s.field}`} data-wrong={error ? true : undefined} aria-describedby={describedBy(id, { hint, error })}>
+    <fieldset className={s.field} data-wrong={error ? true : undefined} aria-describedby={describedBy(id, { hint, error })}>
       <legend className={s.name}>{label}</legend>
-      <div className={`${f.choices} ${s.choices}`}>
+      <div className={s.choices}>
         {options.map((option) => <Choice key={option.value} {...option} name={name} required={required} defaultChecked={defaultValue === undefined ? undefined : option.value === defaultValue} onChoose={() => onChange?.(option.value)} />)}
       </div>
       <Notes id={id} hint={hint} error={error} />

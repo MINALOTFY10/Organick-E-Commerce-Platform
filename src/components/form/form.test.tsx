@@ -4,11 +4,9 @@ import { inShop } from "@/test/in-shop";
 import { Button, ButtonLink } from "./button";
 import { Choices } from "./choices";
 import { LongField, PasswordField, SelectField, TextField, Tick } from "./fields";
-import { LOOK_PARTS, LookContext, type Look } from "./look";
 import { Message } from "./message";
 
-const PLAIN: Look = { s: Object.fromEntries(LOOK_PARTS.map((part) => [part, part])) as Look["s"] };
-const show = (part: React.ReactNode, lang: "en" | "ar" = "en") => render(inShop(lang, <LookContext value={PLAIN}>{part}</LookContext>));
+const show = (part: React.ReactNode, lang: "en" | "ar" = "en") => render(inShop(lang, part));
 
 describe("a button", () => {
   it("does not send a form unless it says so", () => {
