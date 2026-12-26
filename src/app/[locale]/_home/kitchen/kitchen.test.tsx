@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { findProduct } from "@/lib/shop/catalog";
-import { inShop } from "@/test/in-shop";
+import { inShop, withoutGoods } from "@/test/in-shop";
 import { BREAD, ORANGES } from "../banner/posters";
 import { JOIN, SHEET_RIM, tornSheet } from "@/components/paper/torn";
 import { isKitchenDesign, KITCHEN_DESIGNS, type KitchenDesign } from "./designs";
@@ -23,6 +23,14 @@ describe.each(KITCHEN_DESIGNS)("the %s design", (design) => {
     screen.getByRole("heading", { level: 2, name: "And for the kitchen" });
     expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(SLUGS.length);
     expect(PLACES[design].map(({ slug }) => slug).toSorted()).toEqual(SLUGS.toSorted());
+  });
+
+  it("shows the price of the shop, and no plus on what is sold out", () => {
+    const { goods } = withoutGoods("tomatoes");
+    render(inShop("en", <Kitchen design={design} />, { shop: { goods: { ...goods!, "forest-honey": { ...goods!["forest-honey"], price: 199 } } } }));
+    expect(document.body).toHaveTextContent("EGP 199");
+    expect(screen.queryByRole("button", { name: /^Add to basket: Tomatoes/ })).toBeNull();
+    expect(screen.getByRole("group", { name: "Tomatoes" })).toHaveTextContent("Sold out");
   });
 
   it("takes one, and gives it back without losing the keyboard", () => {

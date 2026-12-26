@@ -3,7 +3,9 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Rakkas, Tajawal } from "next/font/google";
 import { ShopFrame } from "@/components/shop/shop-frame";
+import { ShopProvider } from "@/components/shop/shop-provider";
 import { routing } from "@/i18n/routing";
+import { getShopData } from "@/lib/api/shop-data";
 import "./shop.css";
 
 const rakkas = Rakkas({ subsets: ["latin", "arabic"], weight: "400", variable: "--font-rakkas" });
@@ -32,11 +34,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ShopLayout({ children, params }: Props) {
   const locale = await frameLang(params);
   setRequestLocale(locale);
+  const shop = await getShopData();
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${rakkas.variable} ${tajawal.variable}`}>
       {/* Browser add-ons write their own attributes on the body before React starts. That is not our error */}
       <body suppressHydrationWarning>
-        <NextIntlClientProvider><ShopFrame>{children}</ShopFrame></NextIntlClientProvider>
+        <NextIntlClientProvider><ShopProvider data={shop}><ShopFrame>{children}</ShopFrame></ShopProvider></NextIntlClientProvider>
       </body>
     </html>
   );

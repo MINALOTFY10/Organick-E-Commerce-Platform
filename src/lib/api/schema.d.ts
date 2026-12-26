@@ -2758,6 +2758,45 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v{version}/delivery": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    version: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["DeliveryDto"];
+                        "application/json": components["schemas"]["DeliveryDto"];
+                        "text/json": components["schemas"]["DeliveryDto"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v{version}/favourites": {
         parameters: {
             query?: never;
@@ -2975,6 +3014,45 @@ export interface paths {
                 };
             };
         };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v{version}/makers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    version: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["MakerDto"][];
+                        "application/json": components["schemas"]["MakerDto"][];
+                        "text/json": components["schemas"]["MakerDto"][];
+                    };
+                };
+            };
+        };
+        put?: never;
         post?: never;
         delete?: never;
         options?: never;
@@ -3897,6 +3975,8 @@ export interface components {
             /** Format: double */
             total: number | string;
             currency: string;
+            /** Format: double */
+            minimumOrder: number | string;
         };
         CartItemDto: {
             /** Format: uuid */
@@ -3915,6 +3995,9 @@ export interface components {
             /** Format: int32 */
             availableStock: number | string;
             isAvailable: boolean;
+            productNameAr: null | string;
+            size: null | string;
+            sizeAr: null | string;
         };
         CategoryDto: {
             /** Format: uuid */
@@ -3924,6 +4007,7 @@ export interface components {
             description: null | string;
             /** Format: int32 */
             displayOrder: number | string;
+            nameAr: null | string;
         };
         ChangePasswordRequest: {
             currentPassword: string;
@@ -3982,6 +4066,13 @@ export interface components {
             imageUrl: string;
             imageAltText: string;
             initialVariant: components["schemas"]["CreateProductVariantDto"];
+            nameAr?: null | string;
+            summaryAr?: null | string;
+            descriptionAr?: null | string;
+            size?: null | string;
+            sizeAr?: null | string;
+            /** Format: uuid */
+            makerId?: null | string;
         };
         CreateProductVariantDto: {
             sku: string;
@@ -3992,6 +4083,21 @@ export interface components {
             /** Format: int32 */
             stockQuantity: number | string;
             attributes: components["schemas"]["VariantAttributeDto"][];
+        };
+        DeliveryAreaDto: {
+            slug: string;
+            name: string;
+            nameAr: string;
+            /** Format: int32 */
+            minutes: number | string;
+        };
+        DeliveryDto: {
+            /** Format: double */
+            fee: number | string;
+            /** Format: double */
+            minimumOrder: number | string;
+            currency: string;
+            areas: components["schemas"]["DeliveryAreaDto"][];
         };
         FavouriteProductDto: {
             /** Format: uuid */
@@ -4026,6 +4132,17 @@ export interface components {
         };
         LogoutCommand: {
             refreshToken: string;
+        };
+        MakerDto: {
+            /** Format: uuid */
+            id: string;
+            slug: string;
+            name: string;
+            nameAr: string;
+            place: string;
+            placeAr: string;
+            craft: string;
+            craftAr: string;
         };
         /** @enum {unknown} */
         MakersDesign: "Open" | "BreakOut" | "Street";
@@ -4085,6 +4202,9 @@ export interface components {
             quantity: number | string;
             /** Format: double */
             lineTotal: number | string;
+            productNameAr: null | string;
+            size: null | string;
+            sizeAr: null | string;
         };
         OrderListItemDto: {
             /** Format: uuid */
@@ -4216,6 +4336,10 @@ export interface components {
             categoryId: string;
             categoryName: string;
             variants: components["schemas"]["ProductVariantDto"][];
+            nameAr: null | string;
+            summaryAr: null | string;
+            descriptionAr: null | string;
+            makerSlug: null | string;
         };
         ProductListItemDto: {
             /** Format: uuid */
@@ -4237,6 +4361,11 @@ export interface components {
             /** Format: uuid */
             categoryId: string;
             categoryName: string;
+            nameAr: null | string;
+            summaryAr: null | string;
+            size: null | string;
+            sizeAr: null | string;
+            makerSlug: null | string;
         };
         /** @enum {unknown} */
         ProductSortOrder: "NameAsc" | "NameDesc" | "PriceAsc" | "PriceDesc" | "Newest";
@@ -4252,6 +4381,8 @@ export interface components {
             stockQuantity: number | string;
             isDefault: boolean;
             attributes: components["schemas"]["VariantAttributeDto"][];
+            size: null | string;
+            sizeAr: null | string;
         };
         RefreshTokenCommand: {
             refreshToken: string;
@@ -4367,6 +4498,13 @@ export interface components {
             categoryId: string;
             imageUrl: string;
             imageAltText: string;
+            nameAr?: null | string;
+            summaryAr?: null | string;
+            descriptionAr?: null | string;
+            size?: null | string;
+            sizeAr?: null | string;
+            /** Format: uuid */
+            makerId?: null | string;
         };
         UpdateProfileRequest: {
             fullName: string;

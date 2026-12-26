@@ -1,8 +1,7 @@
-import { findProduct } from "@/lib/shop/catalog";
 import { useLang } from "@/lib/shop/use-lang";
-import { MAKERS } from "@/lib/shop/makers";
 import { Ink } from "@/components/paper/ink";
 import { JOIN, SEAM, SHEET_RIM, tornSheet, tornStrip } from "@/components/paper/torn";
+import { useShop } from "@/components/shop/shop-provider";
 import { FoodPhoto, viewOf, type View } from "./food-photo";
 import { foodOf, type FoodSlug } from "./foods";
 import { PriceStar } from "./price-star";
@@ -47,8 +46,7 @@ export const CRATES: Crate[] = [
 function CrateOf({ crate, seed }: { crate: Crate; seed: number }) {
   const { t, lang } = useLang();
   const { slug, view, flip, front, columns, half, low, blue } = crate, { lines, size, y } = crate[lang];
-  const product = findProduct(slug);
-  if (!product) return null;
+  const { goods, makers } = useShop(), product = goods[slug];
   const { maker, height } = foodOf(slug);
   const place = { ...viewOf(slug, view), "--columns": columns, "--size": size, "--line": y / height } as React.CSSProperties;
   const photo = { slug, flip, sizes: `(min-width: 60rem) ${columns * 9}vw, ${half ? 65 : 105}vw` };
@@ -59,7 +57,7 @@ function CrateOf({ crate, seed }: { crate: Crate; seed: number }) {
         <div className={s.scene}><FoodPhoto {...photo} /></div>
         <h3>{lines.map((line) => <span key={line}>{line} </span>)}</h3>
         <div className={s.scene}><FoodPhoto {...photo} front={front} /></div>
-        <p>{t(MAKERS[maker].name)}</p>
+        <p>{t(makers[maker].name)}</p>
       </div>
       <div className={s.price}><PriceStar product={product} /></div>
     </li>

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const KEY = "og_order";
-const EMPTY = { area: "dokki", wraps: [], items: {}, banner: { wrap: null, folded: false } };
+const EMPTY = { area: "dokki", banner: { wrap: null, folded: false } };
 /** A page that is opened again starts with a new store, but with what this tab remembers. */
 const openPage = async () => { vi.resetModules(); return (await import("./order-store")).orderStore; };
 
@@ -14,7 +14,7 @@ describe("what this tab remembers of the order", () => {
 
   it("is still there after the page is opened again, so another language keeps the order", async () => {
     const before = await openPage();
-    const order = { area: "maadi", wraps: [65], items: { oranges: 2 }, banner: { wrap: "honey", folded: true } };
+    const order = { area: "maadi", banner: { wrap: "honey", folded: true } };
     before.change(() => order);
     expect((await openPage()).read()).toEqual(order);
   });
@@ -28,7 +28,7 @@ describe("what this tab remembers of the order", () => {
     expect(listener).toHaveBeenCalledTimes(1);
   });
 
-  it.each(["not json", "null", "7", '{"area":3,"wraps":"x","items":[]}', '{"area":"dokki","wraps":["9"],"items":{"oranges":"2"}}', '{"area":"dokki","wraps":[],"items":{}}', '{"area":"dokki","wraps":[],"items":{},"banner":{"wrap":7}}'])("starts empty when the memory is broken: %s", async (saved) => {
+  it.each(["not json", "null", "7", '{"area":3}', '{"area":"dokki"}', '{"area":"dokki","banner":{"wrap":7}}'])("starts empty when the memory is broken: %s", async (saved) => {
     sessionStorage.setItem(KEY, saved);
     expect((await openPage()).read()).toEqual(EMPTY);
   });
@@ -36,8 +36,8 @@ describe("what this tab remembers of the order", () => {
   it("works in a browser that refuses storage", async () => {
     const refuse = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("refused"); });
     const store = await openPage();
-    store.change((order) => ({ ...order, wraps: [65] }));
-    expect(store.read().wraps).toEqual([65]);
+    store.change((order) => ({ ...order, area: "maadi" }));
+    expect(store.read().area).toBe("maadi");
     refuse.mockRestore();
   });
 });

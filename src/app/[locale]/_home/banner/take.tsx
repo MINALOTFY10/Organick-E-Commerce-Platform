@@ -2,9 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
-import { findProduct } from "@/lib/shop/catalog";
 import { useLang } from "@/lib/shop/use-lang";
-import { MAKERS } from "@/lib/shop/makers";
+import { useShop } from "@/components/shop/shop-provider";
 import { useOrder } from "@/components/shop/use-order";
 import type { Poster } from "./posters";
 import s from "./take.module.css";
@@ -17,9 +16,8 @@ export function Take({ poster, words, star, children }: { poster: Poster; words:
   const copy = useTranslations("shop");
   const { quantityOf, setQuantity } = useOrder();
   const button = useRef<HTMLButtonElement>(null);
-  const product = findProduct(poster.slug);
-  if (!product) return null;
-  const { name, place } = MAKERS[poster.maker];
+  const { goods, makers } = useShop(), product = goods[poster.slug];
+  const { name, place } = makers[poster.maker];
   const quantity = quantityOf(product.slug);
 
   const takeOneOut = () => {
@@ -38,8 +36,8 @@ export function Take({ poster, words, star, children }: { poster: Poster; words:
           {quantity > 0 ? <button type="button" onClick={takeOneOut}>{t(SAY.undo)}</button> : <small>{t(name)}{copy("comma")}{t(place)}</small>}
         </div>
       </div>
-      <button ref={button} type="button" className={`${s.star} ${star}`} data-taken={quantity > 0 || undefined} onClick={() => setQuantity(product.slug, quantity + 1)}>
-        <b>{t(quantity > 0 ? poster.another : poster.take)}</b> <span>{price(product.price)}</span>
+      <button ref={button} type="button" className={`${s.star} ${star}`} data-taken={quantity > 0 || undefined} disabled={product.soldOut} onClick={() => setQuantity(product.slug, quantity + 1)}>
+        <b>{product.soldOut ? copy("soldOut") : t(quantity > 0 ? poster.another : poster.take)}</b> <span>{price(product.price)}</span>
       </button>
     </>
   );

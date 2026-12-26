@@ -2,7 +2,8 @@
 
 import type { Text } from "./lang";
 
-export { DELIVERY_FEE, MINIMUM_ORDER } from "@/lib/shop/delivery";
+export const DELIVERY_FEE = 25;
+export const MINIMUM_ORDER = 60;
 
 export const OPENS_AT = 8;
 export const CLOSES_AT = 24;

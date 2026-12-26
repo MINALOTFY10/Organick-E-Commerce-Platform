@@ -1,13 +1,14 @@
-/** The breakfasts in the main banner. Example items: the shop does not sell ready food yet. */
+/** The breakfasts in the main banner: their words and photos. The shop knows their prices. */
 
 import type { Text } from "@/lib/shop/lang";
 import type { MakerId } from "@/lib/shop/makers";
 
 export interface Wrap {
   id: string;
+  /** The product in the shop. */
+  slug: string;
   name: Text;
   inside: Text;
-  price: number;
   makers: MakerId[];
   shot: Shot;
 }
@@ -29,7 +30,7 @@ export interface Shot {
 
 export const WRAPS: Wrap[] = [
   {
-    id: "taameya", name: { en: "Taameya", ar: "طعمية" }, price: 60, makers: ["samir", "hoda", "nagy"],
+    id: "taameya", slug: "taameya-breakfast", name: { en: "Taameya", ar: "طعمية" }, makers: ["samir", "hoda", "nagy"],
     inside: { en: "In baladi bread, with pickles and milky tea", ar: "في عيش بلدي، ومعاها مخلل وشاي بلبن" },
     shot: {
       photo: "1593001869807-9b07543c8688", width: 90, shift: -0.02, middle: { x: 0.385, y: 0.53 }, whole: false,
@@ -37,7 +38,7 @@ export const WRAPS: Wrap[] = [
     },
   },
   {
-    id: "eggs", name: { en: "Eggs", ar: "بيض" }, price: 65, makers: ["nagy", "hoda", "farid"],
+    id: "eggs", slug: "eggs-breakfast", name: { en: "Eggs", ar: "بيض" }, makers: ["nagy", "hoda", "farid"],
     inside: { en: "Three from Nagy's hens, with warm bread and tea", ar: "تلات بيضات من فراخ ناجي، ومعاهم عيش سخن وشاي" },
     shot: {
       photo: "1759216280830-e3d4a195f104", width: 80, shift: -0.238, middle: { x: 0.477, y: 0.475 }, whole: true,
@@ -45,7 +46,7 @@ export const WRAPS: Wrap[] = [
     },
   },
   {
-    id: "feteer", name: { en: "Feteer", ar: "فطير" }, price: 75, makers: ["hoda", "nagy", "warda"],
+    id: "feteer", slug: "feteer-breakfast", name: { en: "Feteer", ar: "فطير" }, makers: ["hoda", "nagy", "warda"],
     inside: { en: "Straight from the oven, with white cheese and honey", ar: "لسه طالع من الفرن، ومعاه جبنة بيضا وعسل" },
     shot: {
       photo: "1692780941305-b93b13fb87b4", width: 72, shift: -0.174, middle: { x: 0.516, y: 0.53 }, whole: true,

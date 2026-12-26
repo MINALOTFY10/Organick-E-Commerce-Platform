@@ -37,7 +37,7 @@ describe.each(AREAS.map((area) => [area.name.en, area] as const))("the map of %s
   });
 
   it.each(["en", "ar"] as const)("writes other names (%s) only where they are free", (lang) => {
-    const names = namesOf(area, lang);
+    const names = namesOf(area, AREAS, lang);
     expect(names.map((name) => name.area)).not.toContain(area);
     const door = seen(area);
     for (const { area: other } of names) {
@@ -100,6 +100,13 @@ describe("the section", () => {
     fireEvent.change(search, { target: { value: "Alexandria" } });
     expect(areas.queryAllByRole("radio")).toHaveLength(0);
     expect(areas.getByRole("status").textContent).toContain("do not deliver there yet");
+  });
+
+  it("shows the areas, names and minutes that the shop gives", () => {
+    render(inShop("en", <DeliveryMap />, { shop: { areas: [{ id: "giza", name: { en: "Giza City", ar: "الجيزة" }, minutes: 33 }, { id: "atlantis", name: { en: "Atlantis", ar: "أطلانطس" }, minutes: 9 }] } }));
+    act(() => { vi.advanceTimersByTime(50); });
+    expect(screen.getAllByRole("radio")).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Giza City in 33 minutes");
   });
 
   it("keeps the credit of the map and its link", () => {

@@ -5,6 +5,8 @@
 .star b { font-family: var(--font-rakkas), serif; font-weight: 400; font-size: calc(var(--star-size) * .38); line-height: .85; }
 .star:hover { rotate: -4deg; }
 .star[data-taken] { background: var(--pink); color: var(--deep); }
+.star em { font-family: var(--font-rakkas), serif; font-style: normal; font-weight: 400; font-size: calc(var(--star-size) * .22); line-height: 1.15; }
+.star:disabled:not([data-taken]) { background: var(--tint); color: var(--deep); rotate: 8deg; }
 /* The star cuts off an outline, so the focus shows in its colour */
 .star.star:focus-visible { background: var(--deep); color: #fff; }
 .less { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-inline-end: var(--less-side, -.4rem); margin-block: var(--less-block, 0); border-radius: 50%; background: #fff; color: var(--blue); }

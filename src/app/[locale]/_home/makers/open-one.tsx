@@ -2,9 +2,10 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { useLang } from "@/lib/shop/use-lang";
-import { MAKERS, type MakerId } from "@/lib/shop/makers";
+import type { MakerId } from "@/lib/shop/makers";
 import { Ink } from "@/components/paper/ink";
 import { SEAM, tornFoot, tornTop } from "@/components/paper/torn";
+import { useShop } from "@/components/shop/shop-provider";
 import { MakerScene } from "./maker-scene";
 import { Closeup, type MakersProps, Sticker, TitleSheet, tone, TornSheet, Words } from "./maker-parts";
 import { STORIES } from "./stories";
@@ -19,6 +20,7 @@ const rowEdges = (at: number) => {
 /** One maker opens wide, the others are strips. Press a strip to open it. */
 export function OpenOne({ mine }: MakersProps) {
   const { t } = useLang();
+  const { makers } = useShop();
   const [open, setOpen] = useState<MakerId>(STORIES[0].maker);
   const pressed = useRef<{ strip: HTMLElement; top: number }>(null);
 
@@ -51,7 +53,7 @@ export function OpenOne({ mine }: MakersProps) {
                 <button type="button" className={s.strip} aria-expanded={isOpen} aria-disabled={isOpen} aria-controls={id} onClick={press}>
                   <Ink className={s.ink} sizes="(min-width: 60rem) 20vw, 100vw" />
                   <span className={s.peek} style={{ "--foot": `polygon(${tornFoot(17 + at * 31)})` } as React.CSSProperties}><Closeup story={story} sizes="30rem" /></span>
-                  <span className={s.name}>{t(MAKERS[story.maker].name)}</span>
+                  <span className={s.name}>{t(makers[story.maker].name)}</span>
                 </button>
               </TornSheet>
               <Sticker maker={story.maker} show={isOpen && mine.includes(story.maker)} className={s.sticker} />

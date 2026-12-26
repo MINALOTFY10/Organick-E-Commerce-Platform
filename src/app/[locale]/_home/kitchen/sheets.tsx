@@ -1,9 +1,8 @@
-import { findProduct } from "@/lib/shop/catalog";
 import { useLang } from "@/lib/shop/use-lang";
-import { MAKERS } from "@/lib/shop/makers";
 import { Ink } from "@/components/paper/ink";
 import { laidEdges } from "@/components/paper/laid";
 import { JOIN, SHEET_RIM, tornBeside, tornOver, tornSheet } from "@/components/paper/torn";
+import { useShop } from "@/components/shop/shop-provider";
 import { Stepper } from "@/components/shop/stepper";
 import { FoodPhoto, viewOf, type View } from "./food-photo";
 import { foodOf, type FoodSlug } from "./foods";
@@ -57,8 +56,7 @@ function Torn({ seed, children }: { seed: number; children: React.ReactNode }) {
 function SheetOf({ sheet, seed }: { sheet: Sheet; seed: number }) {
   const { t, price, lang } = useLang();
   const { slug, tone, beside, wide, view, flip, tear, front } = sheet;
-  const product = findProduct(slug);
-  if (!product) return null;
+  const { goods, makers } = useShop(), product = goods[slug];
   const place = { ...viewOf(slug, view), "--wide": wide, "--tear": tear } as React.CSSProperties;
   const photo = { slug, flip, sizes: `(min-width: 60rem) ${Math.round(wide * (beside ? 0.43 : 0.26))}vw, ${Math.round(wide * (beside ? 1 : 0.6))}vw` };
   return (
@@ -72,7 +70,7 @@ function SheetOf({ sheet, seed }: { sheet: Sheet; seed: number }) {
         </div>
         <div className={s.words}>
           <h3>{sheet[lang].map((line) => <span key={line}>{line} </span>)}</h3>
-          <p><b>{price(product.price)}</b> {t(MAKERS[foodOf(slug).maker].name)}</p>
+          <p><b>{price(product.price)}</b> {t(makers[foodOf(slug).maker].name)}</p>
           <Stepper product={product} />
         </div>
       </Torn>

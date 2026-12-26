@@ -1,11 +1,14 @@
 /* The paper it lies on sets --button and --on-button. */
 .stepper { display: flex; align-items: center; flex: none; border-radius: 2rem; background: var(--button); color: var(--on-button); font-weight: 800; transition: background .2s, color .2s; }
-.stepper:not([data-open]):hover { background: var(--deep); color: #fff; }
+.stepper:not([data-open], [data-sold-out]):hover { background: var(--deep); color: #fff; }
 .stepper[data-open] { animation: open .25s ease-out; }
 .stepper button { display: grid; place-items: center; min-width: 2.75rem; height: 2.75rem; border-radius: 2rem; }
 .stepper[data-open] button:hover { background: var(--tint); }
 /* On the white button bar the ring goes inside, there it is easy to see */
 .stepper[data-open] button:focus-visible { outline-offset: -3px; }
+/* A dashed edge, like an empty place on the shelf */
+.stepper[data-sold-out]:not([data-open]) { min-height: 2.75rem; padding-inline: 1rem; border: 2px dashed currentColor; background: none; color: inherit; }
+.stepper[data-sold-out][data-open] { padding-inline-end: .75rem; }
 .stepper output { min-width: 1.5rem; text-align: center; }
 
 @keyframes open { from { clip-path: inset(0 0 0 60% round 2rem); } to { clip-path: inset(0 round 2rem); } }

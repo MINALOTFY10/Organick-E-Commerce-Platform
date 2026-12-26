@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useLang } from "@/lib/shop/use-lang";
+import { useShop } from "@/components/shop/shop-provider";
 import { useOrder } from "@/components/shop/use-order";
 import { HIGHWAYS, NILE, SHOP, STREETS } from "./cairo";
 import { HALF, isBelow, pinTo, RADIUS } from "./camera";
@@ -13,6 +14,7 @@ import type { Roll } from "./use-roll";
 export function CityInk({ roll: { area, camera, gone, arrived } }: { roll: Roll }) {
   const { t, lang } = useLang();
   const copy = useTranslations("shop");
+  const { areas } = useShop();
   const { area: chosen, setArea } = useOrder();
   return (
     <svg viewBox={`${-HALF.x} ${-HALF.y} ${2 * HALF.x} ${2 * HALF.y}`} className={s.drawing} aria-hidden>
@@ -21,7 +23,7 @@ export function CityInk({ roll: { area, camera, gone, arrived } }: { roll: Roll 
         <path d={STREETS} className={s.streets} />
         <path d={HIGHWAYS} className={s.highways} />
         <path d={area.route} pathLength={1} className={s.route} strokeDashoffset={1 - gone} style={{ strokeWidth: 2.4 / camera.zoom }} />
-        {namesOf(chosen, lang).map(({ area: other, below }) => (
+        {namesOf(chosen, areas, lang).map(({ area: other, below }) => (
           <g key={other.id} style={pinTo(other, camera)} className={s.other} onClick={() => setArea(other.id)}><circle r="1.1" /><text y={below ? 5.6 : -2.4}>{t(other.name)}</text></g>
         ))}
         <g style={pinTo(SHOP, camera)} className={s.shop}><circle r="2.6" /><text y={isBelow(area) ? -5 : 8.4}>{copy("brand")}</text></g>

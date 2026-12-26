@@ -18,6 +18,11 @@ const listItem = {
   createdAt: "2026-12-05T20:26:38+00:00",
   categoryId: "c1",
   categoryName: "Grains",
+  nameAr: null,
+  summaryAr: null,
+  size: null,
+  sizeAr: null,
+  makerSlug: null,
 };
 
 describe("toProduct", () => {
@@ -32,10 +37,11 @@ describe("toProduct", () => {
   });
 
   it("takes price and stock of a detail from the default variant", () => {
-    const variant = { sku: "s", attributes: [],compareAtPrice: null };
+    const variant = { sku: "s", attributes: [], compareAtPrice: null, size: null, sizeAr: null };
     const product = toProductDetail({
       ...listItem,
       description: "Long text",
+      descriptionAr: null,
       variants: [
         { ...variant, id: "other", price: 1, stockQuantity: 1, isDefault: false },
         { ...variant, id: "v1", price: 12.5, stockQuantity: 7, isDefault: true },

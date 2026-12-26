@@ -2,19 +2,28 @@ import { describe, expect, it } from "vitest";
 import { totalsOf } from "@/components/shop/order";
 import { ripped, tornArch, tornBand } from "@/components/paper/holes";
 import { scrap, tornDown } from "@/components/paper/torn";
+import { BUILT_IN } from "@/lib/shop/shop-data";
 import { WRAPS } from "./wrap/wraps";
+
+const line = (price: number, quantity: number, available = true) => ({ price, quantity, available });
+const totals = (...lines: ReturnType<typeof line>[]) => totalsOf(lines, 25, 60);
 
 describe("the order", () => {
   it("costs nothing while it is empty", () => {
-    expect(totalsOf([])).toEqual({ count: 0, subtotal: 0, delivery: 0, total: 0, missing: 0 });
+    expect(totals()).toEqual({ count: 0, subtotal: 0, delivery: 0, total: 0, missing: 0 });
   });
 
   it("adds delivery and says what is missing to the minimum of 60", () => {
-    expect(totalsOf([{ price: 20, quantity: 2 }])).toEqual({ count: 2, subtotal: 40, delivery: 25, total: 65, missing: 20 });
+    expect(totals(line(20, 2))).toEqual({ count: 2, subtotal: 40, delivery: 25, total: 65, missing: 20 });
   });
 
   it("is missing nothing at exactly the minimum", () => {
-    expect(totalsOf([{ price: 60, quantity: 1 }]).missing).toBe(0);
+    expect(totals(line(60, 1)).missing).toBe(0);
+  });
+
+  it("does not count money for what the shop does not have any more", () => {
+    expect(totals(line(70, 1), line(90, 1, false))).toEqual({ count: 2, subtotal: 70, delivery: 25, total: 95, missing: 0 });
+    expect(totals(line(90, 1, false))).toMatchObject({ subtotal: 0, delivery: 0, total: 0 });
   });
 });
 
@@ -24,7 +33,7 @@ describe("the wraps", () => {
   });
 
   it("reach the minimum order with one wrap", () => {
-    for (const wrap of WRAPS) expect(totalsOf([{ price: wrap.price, quantity: 1 }]).missing).toBe(0);
+    for (const wrap of WRAPS) expect(totals(line(BUILT_IN.goods[wrap.slug].price, 1)).missing).toBe(0);
   });
 });
 

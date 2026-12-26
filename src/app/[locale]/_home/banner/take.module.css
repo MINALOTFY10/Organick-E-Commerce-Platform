@@ -13,6 +13,7 @@
 .star span { font-weight: 800; font-size: max(.9375rem, calc(var(--star-size) * .1)); }
 .star:hover { rotate: -4deg; }
 .star[data-taken] { background: var(--star-ink); color: var(--star-text); }
+.star:disabled { background: var(--tint); color: var(--deep); rotate: 8deg; }
 /* The star shape would cut an outline off, so focus changes the colour */
 .star.star:focus-visible { background: var(--star-focus, var(--deep)); color: #fff; }
 

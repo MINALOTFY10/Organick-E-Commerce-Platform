@@ -1,8 +1,9 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { inShop } from "@/test/in-shop";
 import { orderStore } from "./order-store";
 import { ShopFrame } from "./shop-frame";
+import { useOrder } from "./use-order";
 
 const address = vi.hoisted(() => ({ pathname: "/en", query: "" }));
 vi.mock("next/navigation", async (original) => ({
@@ -63,10 +64,36 @@ describe("the frame", () => {
     expect(document.querySelector(first.getAttribute("href")!)).toBe(screen.getByRole("main"));
   });
 
+  const Take = () => { const { setQuantity } = useOrder(); return <button onClick={() => setQuantity("oranges", 3)}>take</button>; };
+  const frame = <ShopFrame><Take /></ShopFrame>;
+  const bar = () => screen.queryByLabelText("Your order");
+
   it("shows what the order costs only when there is something in it", () => {
-    render(inShop("en", <ShopFrame><button onClick={() => orderStore.change((order) => ({ ...order, wraps: [65] }))}>take</button></ShopFrame>));
-    expect(screen.queryByLabelText("Your order")).toBeNull();
+    render(inShop("en", frame));
+    expect(bar()).toBeNull();
     fireEvent.click(screen.getByText("take"));
-    expect(screen.getByLabelText("Your order")).toHaveTextContent("EGP 65");
+    expect(bar()).toHaveTextContent("3EGP 75 plus EGP 25 delivery");
+  });
+
+  it("uses the fee and the minimum of the shop", () => {
+    render(inShop("en", frame, { shop: { fee: 30, minimum: 100 } }));
+    fireEvent.click(screen.getByText("take"));
+    expect(bar()).toHaveTextContent("EGP 25 more to reach the minimum");
+  });
+
+  it("shows the basket that the shop remembers", async () => {
+    const lines = [{ slug: "tomatoes", quantity: 2, price: 40, available: true }];
+    render(inShop("en", frame, { server: { read: async () => lines, put: async () => ({ lines, soldOut: false }) } }));
+    await waitFor(() => expect(bar()).toHaveTextContent("2EGP 80"));
+  });
+
+  it.each([
+    ["there is no more left", async () => ({ lines: [], soldOut: true }), "There is no more of that left."],
+    ["it could not be saved", async () => { throw new Error("no connection"); }, "We could not save that. Please try again."],
+  ])("says it when %s, also when nothing else is in the order", async (_, put, words) => {
+    render(inShop("en", frame, { server: { read: async () => [], put } }));
+    fireEvent.click(screen.getByText("take"));
+    await waitFor(() => expect(bar()).toHaveTextContent(words));
+    expect(bar()!.textContent).toBe(words);
   });
 });

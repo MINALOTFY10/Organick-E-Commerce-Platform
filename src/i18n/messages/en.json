@@ -9,6 +9,9 @@
     "addToBasket": "Add to basket",
     "more": "One more",
     "less": "One less",
+    "soldOut": "Sold out",
+    "noMore": "There is no more of that left.",
+    "notSaved": "We could not save that. Please try again.",
     "skip": "Go to the content"
   },
   "page": {

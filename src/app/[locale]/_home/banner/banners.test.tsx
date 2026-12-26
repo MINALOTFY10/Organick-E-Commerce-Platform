@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
-import { inShop } from "@/test/in-shop";
+import { describe, expect, it } from "vitest";
+import { inShop, withoutGoods } from "@/test/in-shop";
 import { Bread } from "../bread/bread";
 import { BREAD_DESIGNS } from "../bread/designs";
 import { BREAD, ORANGES } from "./posters";
@@ -21,5 +21,10 @@ describe.each([
     fireEvent.click(screen.getByRole("button", { name: "Take one out" }));
     expect(screen.getByRole("status").textContent).toBe("");
     expect(document.activeElement).toBe(screen.getByRole("button", { name: new RegExp(poster.take.en) }));
+  });
+
+  it("says sold out on the star when there is no more", () => {
+    render(inShop("en", section, { shop: withoutGoods(poster.slug) }));
+    expect(screen.getByRole("button", { name: /^Sold out/ })).toBeDisabled();
   });
 });

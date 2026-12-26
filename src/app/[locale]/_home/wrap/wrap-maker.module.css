@@ -26,6 +26,7 @@
 :lang(ar) .star b { font-size: calc(var(--star-size) * .26); line-height: 1.1; }
 .star span { font-weight: 800; font-size: max(.9375rem, calc(var(--star-size) * .1)); }
 .star:hover { rotate: -4deg; }
+.star:disabled { background: var(--tint); color: var(--deep); rotate: 8deg; }
 /* The star shape would cut an outline off, so focus changes the colour */
 .maker .star:focus-visible { background: var(--deep); color: #fff; }
 

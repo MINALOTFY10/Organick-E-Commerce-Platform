@@ -12,6 +12,7 @@
 @media (min-width: 60rem) {
   /* On a wide screen it sits in the top bar, so it never covers a button */
   .bar { inset-inline: 15rem auto; inset-block: .625rem auto; min-height: 3.25rem; padding-inline: .5rem 1.5rem; border-radius: 3rem; background: var(--deep); animation-name: fall; }
+  .bar:not(:has(.count)) { padding-inline-start: 1.5rem; }
   .sheet { display: none; }
 }
 @keyframes fall { from { translate: 0 -150%; } }

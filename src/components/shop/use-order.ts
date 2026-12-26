@@ -1,33 +1,28 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { AREAS } from "@/components/map/cairo";
-import { findProduct } from "@/lib/shop/catalog";
 import { totalsOf } from "./order";
 import { orderStore } from "./order-store";
+import { useShop } from "./shop-provider";
 
+/** The most of one product in an order. */
 const MOST = 20;
 
-const { change } = orderStore;
-const setArea = (area: string) => change((order) => ({ ...order, area }));
-const addWrap = (price: number) => change((order) => ({ ...order, wraps: [...order.wraps, price] }));
-const removeLastWrap = () => change((order) => ({ ...order, wraps: order.wraps.slice(0, -1) }));
-const setQuantity = (slug: string, quantity: number) =>
-  change((order) => ({ ...order, items: { ...order.items, [slug]: Math.min(Math.max(quantity, 0), MOST) } }));
+const setArea = (area: string) => orderStore.change((order) => ({ ...order, area }));
 
 /** What is in the order, and where it goes. */
 export function useOrder() {
-  const { area, wraps, items } = useSyncExternalStore(orderStore.subscribe, orderStore.read, orderStore.readOnServer);
+  const { basket, goods, areas, fee, minimum } = useShop();
+  const { area } = useSyncExternalStore(orderStore.subscribe, orderStore.read, orderStore.readOnServer);
+  const { lines, problem } = useSyncExternalStore(basket.subscribe, basket.read, basket.readOnServer);
   return {
-    area: AREAS.find(({ id }) => id === area) ?? AREAS[0],
+    area: areas.find(({ id }) => id === area) ?? areas[0],
     setArea,
-    addWrap,
-    removeLastWrap,
-    quantityOf: (slug: string) => items[slug] ?? 0,
-    setQuantity,
-    totals: totalsOf([
-      ...wraps.map((price) => ({ price, quantity: 1 })),
-      ...Object.entries(items).map(([slug, quantity]) => ({ price: findProduct(slug)?.price ?? 0, quantity })),
-    ]),
+    quantityOf: (slug: string) => lines.find((line) => line.slug === slug)?.quantity ?? 0,
+    setQuantity: (slug: string, quantity: number) =>
+      basket.set({ slug, quantity: Math.min(Math.max(quantity, 0), MOST), price: goods[slug].price, available: true }),
+    totals: totalsOf(lines, fee, minimum),
+    /** Why the last change did not work. It goes away by itself. */
+    problem,
   };
 }

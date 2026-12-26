@@ -3,9 +3,10 @@
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { useLang } from "@/lib/shop/use-lang";
-import { MAKERS, type MakerId } from "@/lib/shop/makers";
+import type { MakerId } from "@/lib/shop/makers";
 import { Ink } from "@/components/paper/ink";
 import { SEAM, tornStart, tornStrip } from "@/components/paper/torn";
+import { useShop } from "@/components/shop/shop-provider";
 import { unsplash } from "@/lib/shop/photos";
 import type { Story } from "./stories";
 import s from "./maker-parts.module.css";
@@ -21,7 +22,6 @@ const SAY = {
 
 export function Title() {
   const { t } = useLang();
-  const copy = useTranslations("shop");
   return <h2 id={TITLE_ID} className={s.heading}>{t(SAY.title)}</h2>;
 }
 
@@ -45,7 +45,7 @@ export const TornSheet = ({ seed, children }: { seed: number; children: React.Re
 export function Words({ story, className }: { story: Story; className: string }) {
   const { t } = useLang();
   const copy = useTranslations("shop");
-  const { name, place, craft } = MAKERS[story.maker];
+  const { name, place, craft } = useShop().makers[story.maker];
   return (
     <div className={`${s.words} ${className}`} data-maker={story.maker}>
       <h3>{t(name)}</h3>
@@ -57,7 +57,6 @@ export function Words({ story, className }: { story: Story; className: string })
 
 export function Sticker({ maker, show, className }: { maker: MakerId; show: boolean; className: string }) {
   const { t } = useLang();
-  const copy = useTranslations("shop");
   return show && <b data-maker={maker} className={`${s.sticker} ${className}`}>{t(SAY.inWrap)}</b>;
 }
 

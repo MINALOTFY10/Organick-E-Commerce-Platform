@@ -1,7 +1,7 @@
 /** Which other areas get their name on the map, and on which side of their dot. */
 
 import type { Lang } from "@/lib/shop/lang";
-import { AREAS, SHOP, type Area } from "./cairo";
+import { SHOP, type Area } from "./cairo";
 import { cameraOf, HALF, isBelow, RADIUS } from "./camera";
 import { roadOf, type Point } from "./road";
 
@@ -14,7 +14,7 @@ const box = ({ x, y }: Point, half: number, top: number, bottom: number): Box =>
 const meet = (a: Box, b: Box, room = 1.5) => a.left < b.right + room && b.left < a.right + room && a.top < b.bottom + room && b.top < a.bottom + room;
 
 /** Names that touch nothing: not the edge, not the orange, not the road, not each other. Nearer to the front of the list wins. */
-export function namesOf(chosen: Area, lang: Lang): NameOnMap[] {
+export function namesOf(chosen: Area, areas: Area[], lang: Lang): NameOnMap[] {
   const { x, y, zoom } = cameraOf(chosen), road = roadOf(chosen);
   const seen = (point: Point): Point => ({ x: (point.x - x) * zoom, y: (point.y - y) * zoom });
   const orange = seen(chosen), shop = seen(SHOP), below = isBelow(chosen);
@@ -29,7 +29,7 @@ export function namesOf(chosen: Area, lang: Lang): NameOnMap[] {
     && Math.hypot(Math.max(name.left - orange.x, orange.x - name.right, 0), Math.max(name.top - orange.y, orange.y - name.bottom, 0)) > RADIUS + 2
     && !steps.some((step) => meet(name, box(step, 1.2, -1.2, 1.2), 0.6));
 
-  return AREAS.flatMap((area) => {
+  return areas.flatMap((area) => {
     if (area.id === chosen.id) return [];
     const at = seen(area), half = area.name[lang].length * LETTER;
     for (const under of [false, true]) {

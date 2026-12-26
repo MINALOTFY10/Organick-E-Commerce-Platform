@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { findProduct } from "@/lib/shop/catalog";
 import { useLang } from "@/lib/shop/use-lang";
-import { MAKERS } from "@/lib/shop/makers";
 import { Ink } from "@/components/paper/ink";
 import { laidEdges } from "@/components/paper/laid";
 import { scrap, tornBeside, tornFoot } from "@/components/paper/torn";
+import { useShop } from "@/components/shop/shop-provider";
 import { Stepper } from "@/components/shop/stepper";
 import { FoodPhoto, viewOf, type View } from "./food-photo";
 import { foodOf, type FoodSlug } from "./foods";
@@ -56,8 +55,7 @@ function Photos({ shown, front }: { shown: FoodSlug; front?: boolean }) {
 
 function Row({ slug, seed, shown, onShow }: { slug: FoodSlug; seed: number; shown: boolean; onShow: () => void }) {
   const { t, price } = useLang();
-  const product = findProduct(slug);
-  if (!product) return null;
+  const { goods, makers } = useShop(), product = goods[slug];
   return (
     <li data-shown={shown || undefined} onPointerEnter={(event) => event.pointerType === "mouse" && onShow()} onFocus={onShow}>
       <h3>
@@ -66,7 +64,7 @@ function Row({ slug, seed, shown, onShow }: { slug: FoodSlug; seed: number; show
           <span>{t(product.name)}</span>
         </button>
       </h3>
-      <p><b>{price(product.price)}</b> <span>{t(MAKERS[foodOf(slug).maker].name)}</span></p>
+      <p><b>{price(product.price)}</b> <span>{t(makers[foodOf(slug).maker].name)}</span></p>
       <Stepper product={product} />
     </li>
   );
