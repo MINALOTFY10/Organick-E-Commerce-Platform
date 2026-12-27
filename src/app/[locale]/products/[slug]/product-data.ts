@@ -7,9 +7,10 @@ import type { Said } from "@/lib/shop/said";
 import type { ShelfProduct } from "@/lib/shop/shelf";
 import { SITE } from "@/lib/site";
 
+/** Wide enough for a search engine and for a message with the link. */
 const WIDTH = 1200;
 
-function pictureOf(product: ShelfProduct) {
+export function pictureOf(product: ShelfProduct) {
   const photo = photoOf(product);
   if (photo) return unsplash(photo)({ src: photo.id, width: WIDTH });
   return product.image && shopPhoto({ src: product.image, width: WIDTH });

@@ -7,6 +7,7 @@ import { CASH } from "@/components/order/say";
 import { useLiveStatus } from "@/components/order/use-live-status";
 import { useShop } from "@/components/shop/shop-provider";
 import { useOrder } from "@/components/shop/use-order";
+import { opensLater } from "@/lib/shop/hours";
 import type { Text } from "@/lib/shop/lang";
 import { useLang } from "@/lib/shop/use-lang";
 
@@ -18,7 +19,7 @@ const SAY = {
 /** The order is placed: the orange rolls to the door of the visitor, and under the map is what they ordered. */
 export function Thanks({ id, order }: { id: string; order: ShownOrder }) {
   const { t } = useLang();
-  const { basket, areas } = useShop();
+  const { basket, areas, open, hours } = useShop();
   const { setArea } = useOrder();
   // As soon as the shop wraps it, the page of the order takes over
   useLiveStatus(id, "Pending");
@@ -30,6 +31,7 @@ export function Thanks({ id, order }: { id: string; order: ShownOrder }) {
   useEffect(() => { if (place) setArea(place); }, [place, setArea]);
   return (
     <OrderSheet {...order} title={SAY.title} rolls>
+      {!open && <p>{t(opensLater(hours.opens))}</p>}
       <p>{t(CASH)}</p>
       <ButtonLink href="/products" kind="second">{t(SAY.more)}</ButtonLink>
     </OrderSheet>

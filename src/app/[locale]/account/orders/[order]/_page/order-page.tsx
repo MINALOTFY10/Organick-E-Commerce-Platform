@@ -11,7 +11,9 @@ import { OrderSheet, type ShownOrder } from "@/components/order/order-sheet";
 import { CASH } from "@/components/order/say";
 import { isComing } from "@/components/order/status";
 import { useLiveStatus } from "@/components/order/use-live-status";
+import { useShop } from "@/components/shop/shop-provider";
 import { Link } from "@/i18n/navigation";
+import { opensLater } from "@/lib/shop/hours";
 import type { Text } from "@/lib/shop/lang";
 import { useLang } from "@/lib/shop/use-lang";
 import s from "./order-page.module.css";
@@ -49,11 +51,13 @@ interface OrderPageProps { id: string; status: string; title: Text; at: string; 
 /** One order of the account: where it is, and what the customer can do with it. */
 export function OrderPage({ id, status, title, at, note, order, food }: OrderPageProps) {
   const { t, date } = useLang();
+  const { open, hours } = useShop(), left = status === "Shipped";
   useLiveStatus(id, status);
   return (
-    <OrderSheet {...order} title={title} rolls={isComing(status)}>
+    <OrderSheet {...order} title={title} rolls={isComing(status)} left={left}>
       <p>{date(at)}</p>
       {note && <p>{t(SAY.note)} <bdi>{note}</bdi></p>}
+      {isComing(status) && !left && !open && <p>{t(opensLater(hours.opens))}</p>}
       {isComing(status) && <p>{t(CASH)}</p>}
       {status === "NotDelivered" && <p>{t(SAY.missed)}</p>}
       {status === "Delivered" && food.length > 0 && (

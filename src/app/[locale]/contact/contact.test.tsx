@@ -1,7 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { submitContactForm } from "@/actions/contact-actions";
-import { MESSAGES } from "@/i18n/messages";
 import type { Lang } from "@/lib/shop/lang";
 import type { ActionResult } from "@/types/action-result";
 import { inShop } from "@/test/in-shop";
@@ -103,9 +102,9 @@ describe("writing to the shop", () => {
 
 describe("the answers that save a message", () => {
   it.each(["en", "ar"] as const)("are from the shop: the hours, the fee, the smallest order and the minutes (%s)", (lang) => {
-    show(lang, {}, { fee: 31, minimum: 77, areas: [{ id: "maadi", name: { en: "Maadi", ar: "المعادي" }, minutes: 43 }] });
+    show(lang, {}, { fee: 31, minimum: 77, hours: { opens: "10:00", closes: "23:00" }, areas: [{ id: "maadi", name: { en: "Maadi", ar: "المعادي" }, minutes: 43 }] });
     const text = document.querySelector("dl")!.textContent!, digits = (value: number) => value.toLocaleString(lang === "ar" ? "ar-EG" : "en-EG");
-    for (const part of [MESSAGES[lang].shop.hours, digits(31), digits(77), digits(43), lang === "ar" ? "المعادي" : "Maadi"]) expect(text).toContain(part);
+    for (const part of [lang === "ar" ? "مفتوح من ١٠ الصبح" : "Open 10 AM", digits(31), digits(77), digits(43), lang === "ar" ? "المعادي" : "Maadi"]) expect(text).toContain(part);
   });
 
   it("send a customer to the orders", () => {

@@ -3,6 +3,7 @@ import { ButtonLink } from "@/components/form/button";
 import { Ink } from "@/components/paper/ink";
 import { Laid } from "@/components/paper/laid";
 import { useShop } from "@/components/shop/shop-provider";
+import { hoursInWords } from "@/lib/shop/hours";
 import type { Destination } from "@/lib/shop/shop-data";
 import { useLang } from "@/lib/shop/use-lang";
 import s from "./answers.module.css";
@@ -16,9 +17,9 @@ function byMinutes(areas: Destination[]) {
 
 /** What most messages would ask. All of it is what the shop knows now. */
 export function Answers() {
-  const { t, price, number } = useLang();
+  const { t, lang, price, number } = useLang();
   const copy = useTranslations("shop");
-  const { fee, minimum, areas } = useShop();
+  const { fee, minimum, hours, areas } = useShop();
   return (
     <Laid seed={31} lean={-1}>
       <section className={s.answers} data-ground="blue" aria-labelledby="short">
@@ -26,7 +27,7 @@ export function Answers() {
         <h2 id="short">{t(SAY.short)}</h2>
         <dl>
           <div className={s.star}><dt>{t(SAY.delivery)}</dt><dd>{price(fee)}</dd></div>
-          <div><dt>{t(SAY.open)}</dt><dd>{copy("hours")}</dd></div>
+          <div><dt>{t(SAY.open)}</dt><dd>{hoursInWords(hours, lang)}</dd></div>
           <div><dt>{t(SAY.least)}</dt><dd>{price(minimum)} <small>{t(SAY.leastText)}</small></dd></div>
           <div><dt>{t(SAY.order)}</dt><dd><p>{t(SAY.orderText)}</p><ButtonLink href="/account" kind="second">{t(SAY.orders)}</ButtonLink></dd></div>
           <div className={s.places}>

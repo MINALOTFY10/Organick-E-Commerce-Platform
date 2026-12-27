@@ -12,8 +12,10 @@ import { NoLines } from "@/components/order/no-lines";
 import { Sum } from "@/components/order/sum";
 import { Ink } from "@/components/paper/ink";
 import { SEAM, tornStart, tornTop } from "@/components/paper/torn";
+import { useShop } from "@/components/shop/shop-provider";
 import { useOrder } from "@/components/shop/use-order";
 import type { Address } from "@/lib/account/account";
+import { CLOSED, orderAnyway } from "@/lib/shop/hours";
 import type { Text } from "@/lib/shop/lang";
 import { useLang } from "@/lib/shop/use-lang";
 import s from "./checkout.module.css";
@@ -31,7 +33,7 @@ const EDGES = {
 export function Checkout({ names, addresses }: { names: Record<string, Text>; addresses: Address[] }) {
   const { t, lang } = useLang();
   const copy = useTranslations("shop");
-  const { lines } = useOrder();
+  const { lines } = useOrder(), { open, hours } = useShop();
   const address = useAddress(addresses);
   const { send, busy, problem } = usePlaceOrder();
   const { wrong, form } = useChecked(ADDRESS, send);
@@ -53,6 +55,7 @@ export function Checkout({ names, addresses }: { names: Record<string, Text>; ad
         <Sum area={address.to}>
           {Object.keys(wrong).length > 0 && <Message kind="bad" title={t(SAY.check)}>{t(SAY.checkText)}</Message>}
           {problem && <Message kind="bad" title={t(PROBLEM[problem].title)}>{t(PROBLEM[problem].text)}</Message>}
+          {!open && <Message kind="info" title={t(CLOSED)}>{t(orderAnyway(hours.opens))}</Message>}
           <p className={s.cash}>{t(SAY.cash)}</p>
           <Button type="submit" busy={busy}>{t(SAY.order)}</Button>
           {problem === "unsure" && <Link className={s.way} href="/account">{t(SAY.myOrders)}</Link>}

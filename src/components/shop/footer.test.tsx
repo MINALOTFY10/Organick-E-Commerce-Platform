@@ -10,7 +10,7 @@ describe.each(["en", "ar"] as const)("the footer (%s)", (lang) => {
   beforeEach(() => {
     vi.stubGlobal("matchMedia", () => ({ matches: true }));
     vi.stubGlobal("IntersectionObserver", class { observe() {} disconnect() {} });
-    render(inShop(lang, <><DeliveryMap /><Footer /></>));
+    render(inShop(lang, <><DeliveryMap /><Footer /></>, { shop: { hours: { opens: "10:00", closes: "23:00" } } }));
     return () => vi.unstubAllGlobals();
   });
   const footer = () => screen.getByRole("contentinfo");
@@ -33,14 +33,14 @@ describe.each(["en", "ar"] as const)("the footer (%s)", (lang) => {
 
   it("tells the hours, how to pay, and that this is an example", () => {
     const text = footer().textContent;
-    expect(text).toContain(MESSAGES[lang].shop.hours);
-    expect(text).toContain({ en: "Pay with cash or card", ar: "ادفع كاش أو بالكارت" }[lang]);
+    expect(text).toContain({ en: "Open 10 AM to 11 PM", ar: "مفتوح من ١٠ الصبح لحد ١١ بالليل" }[lang]);
+    expect(text).toContain({ en: "Pay with cash at your door", ar: "ادفع كاش على باب البيت" }[lang]);
     expect(text).toContain({ en: "A portfolio project.", ar: "مشروع تجريبي." }[lang]);
     expect(text).toContain("Unsplash");
   });
 
   it("leads to the small pages, in the same language", () => {
     const links = within(footer()).getAllByRole("link");
-    expect(links.map((link) => link.getAttribute("href"))).toEqual(["/makers", "/blog", "/contact"].map((page) => `/${lang}${page}`));
+    expect(links.map((link) => link.getAttribute("href"))).toEqual(["/offers", "/makers", "/blog", "/contact", "/privacy", "/terms"].map((page) => `/${lang}${page}`));
   });
 });

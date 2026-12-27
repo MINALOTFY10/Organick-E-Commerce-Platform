@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { Button, ButtonLink } from "@/components/form/button";
 import { Message } from "@/components/form/message";
 import { useShop } from "@/components/shop/shop-provider";
+import { useArrival } from "@/components/shop/use-arrival";
 import { useOrder } from "@/components/shop/use-order";
 import type { Destination } from "@/lib/shop/shop-data";
 import { useLang } from "@/lib/shop/use-lang";
@@ -10,12 +11,13 @@ import s from "./sum.module.css";
 
 /** What the order costs. */
 export function Amounts({ subtotal, delivery, area }: { subtotal: number; delivery: number; area?: Destination }) {
-  const { t, price, number } = useLang();
+  const { t, price } = useLang();
   const copy = useTranslations("shop");
+  const arrival = useArrival();
   return (
     <dl className={s.amounts}>
       <div><dt>{t(SAY.food)}</dt><dd>{price(subtotal)}</dd></div>
-      <div><dt>{t(SAY.delivery)}{area && <small>{t(area.name)}{copy("comma")}{number(area.minutes)} {copy("minutes")}</small>}</dt><dd>{price(delivery)}</dd></div>
+      <div><dt>{t(SAY.delivery)}{area && <small>{t(area.name)}{copy("comma")}{arrival(area.minutes)}</small>}</dt><dd>{price(delivery)}</dd></div>
       <div><dt>{t(SAY.total)}</dt><dd>{price(subtotal + delivery)}</dd></div>
     </dl>
   );

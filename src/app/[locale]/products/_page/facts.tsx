@@ -1,5 +1,6 @@
 import { useShop } from "@/components/shop/shop-provider";
 import { Stepper } from "@/components/shop/stepper";
+import { useArrival } from "@/components/shop/use-arrival";
 import { useOrder } from "@/components/shop/use-order";
 import { Button } from "@/components/form/button";
 import { Link } from "@/i18n/navigation";
@@ -12,15 +13,15 @@ import s from "./facts.module.css";
 
 /** What there is to know about a product, printed like the lines of an order slip. */
 export function Facts({ product }: { product: ShelfProduct }) {
-  const { t, number, price } = useLang();
+  const { t, price } = useLang();
   const copy = useTranslations("shop");
-  const { makers } = useShop(), { area } = useOrder();
+  const { makers } = useShop(), { area } = useOrder(), arrival = useArrival();
   const maker = product.maker && makers[product.maker];
   const lines = [
     [SAY.price, <>{price(product.price)} <Was product={product} /></>],
     product.size && [SAY.size, t(product.size)],
     maker && [SAY.from, <><Link href={`/makers/${product.maker}`}>{t(maker.name)}</Link>{copy("comma")}{t(maker.place)}</>],
-    [SAY.brings, `${t(area.name)}${copy("comma")}${number(area.minutes)} ${copy("minutes")}`],
+    [SAY.brings, `${t(area.name)}${copy("comma")}${arrival(area.minutes)}`],
   ].filter(Boolean) as [typeof SAY.price, React.ReactNode][];
   return <dl className={s.facts}>{lines.map(([name, fact]) => <div key={name.en}><dt>{t(name)}</dt><dd>{fact}</dd></div>)}</dl>;
 }

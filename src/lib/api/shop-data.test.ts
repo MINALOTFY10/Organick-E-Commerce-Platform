@@ -7,7 +7,7 @@ const fetchMock = vi.fn();
 
 const product = { id: "p1", slug: "oranges", name: "Oranges", nameAr: "برتقال", startingPrice: 27.5, isInStock: true, defaultVariantId: "v1" };
 const maker = { id: "m1", slug: "hoda", name: "Hoda and Daughters", nameAr: "هدى وبناتها", place: "Giza", placeAr: "الجيزة", craft: "Bread", craftAr: "عيش" };
-const delivery = { fee: 30, minimumOrder: 80, currency: "EGP", areas: [{ slug: "maadi", name: "Maadi", nameAr: "المعادي", minutes: 41 }] };
+const delivery = { fee: 30, minimumOrder: 80, currency: "EGP", opensAt: "09:30:00", closesAt: "22:00:00", areas: [{ slug: "maadi", name: "Maadi", nameAr: "المعادي", minutes: 41 }] };
 
 /** An API that knows these answers. A missing one is "not found". */
 const answers = (known: { products?: object[]; makers?: object[]; delivery?: object }) =>
@@ -35,7 +35,7 @@ describe("what the shop knows", () => {
     const shop = await getShopData();
     expect(shop.goods.oranges).toEqual({ slug: "oranges", name: { en: "Oranges", ar: "برتقال" }, price: 27.5, soldOut: false });
     expect(shop.makers.hoda.name).toEqual({ en: "Hoda and Daughters", ar: "هدى وبناتها" });
-    expect(shop).toMatchObject({ fee: 30, minimum: 80 });
+    expect(shop).toMatchObject({ fee: 30, minimum: 80, hours: { opens: "09:30", closes: "22:00" } });
     expect(shop.areas).toEqual([{ id: "maadi", name: { en: "Maadi", ar: "المعادي" }, minutes: 41 }]);
   });
 
@@ -53,7 +53,12 @@ describe("what the shop knows", () => {
 
   it("keeps what is built in for each part that the API does not know", async () => {
     answers({ delivery });
-    await expect(getShopData()).resolves.toEqual({ ...BUILT_IN, fee: 30, minimum: 80, areas: [{ id: "maadi", name: { en: "Maadi", ar: "المعادي" }, minutes: 41 }] });
+    await expect(getShopData()).resolves.toEqual({ ...BUILT_IN, fee: 30, minimum: 80, hours: { opens: "09:30", closes: "22:00" }, areas: [{ id: "maadi", name: { en: "Maadi", ar: "المعادي" }, minutes: 41 }] });
+  });
+
+  it("keeps its own hours while an older API does not tell them", async () => {
+    answers({ delivery: { ...delivery, opensAt: undefined, closesAt: undefined } });
+    expect(await getShopData()).toMatchObject({ fee: 30, hours: BUILT_IN.hours });
   });
 
   it("never leaves the map without an area", async () => {

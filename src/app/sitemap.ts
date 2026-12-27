@@ -24,11 +24,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...inEachLanguage("", { changeFrequency: "weekly", priority: 1 }),
     ...inEachLanguage("/products", { changeFrequency: "daily", priority: 0.9 }),
     ...products.flatMap(({ slug }) => inEachLanguage(`/products/${encodeURIComponent(slug)}`, { changeFrequency: "weekly", priority: 0.8 })),
+    ...inEachLanguage("/offers", { changeFrequency: "daily", priority: 0.7 }),
     ...inEachLanguage("/makers", { changeFrequency: "monthly", priority: 0.7 }),
     ...Object.keys(MAKERS).flatMap((maker) => inEachLanguage(`/makers/${maker}`, { changeFrequency: "monthly", priority: 0.6 })),
     ...inEachLanguage("/blog", { changeFrequency: "weekly", priority: 0.7 }),
     // Only a post has a date that we know. Search engines stop trusting made-up ones
     ...posts.flatMap(({ slug, publishDate }) => inEachLanguage(`/blog/${encodeURIComponent(slug)}`, { lastModified: publishDate, changeFrequency: "monthly", priority: 0.6 })),
     ...inEachLanguage("/contact", { changeFrequency: "yearly", priority: 0.4 }),
+    ...inEachLanguage("/privacy", { changeFrequency: "yearly", priority: 0.2 }),
+    ...inEachLanguage("/terms", { changeFrequency: "yearly", priority: 0.2 }),
   ];
 }

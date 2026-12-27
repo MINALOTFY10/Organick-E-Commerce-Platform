@@ -14,8 +14,8 @@ export function formatPrice(value: number, lang: Lang): string {
 }
 
 /** 27 December, or ٢٧ ديسمبر. The day is the one in Cairo, so the server and the browser write the same. */
-export function formatDate(value: string, lang: Lang): string {
-  return new Date(value).toLocaleDateString(LOCALE[lang].replace("en-EG", "en-GB"), { day: "numeric", month: "long", timeZone: "Africa/Cairo" });
+export function formatDate(value: string, lang: Lang, withYear = false): string {
+  return new Date(value).toLocaleDateString(LOCALE[lang].replace("en-EG", "en-GB"), { day: "numeric", month: "long", year: withYear ? "numeric" : undefined, timeZone: "Africa/Cairo" });
 }
 
 /** ٠١٢ becomes 012, so an Arabic keyboard works in number fields. */

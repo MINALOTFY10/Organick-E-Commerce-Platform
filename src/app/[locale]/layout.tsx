@@ -6,6 +6,8 @@ import { ShopFrame } from "@/components/shop/shop-frame";
 import { ShopProvider } from "@/components/shop/shop-provider";
 import { routing } from "@/i18n/routing";
 import { getShopData } from "@/lib/api/shop-data";
+import { isOpen } from "@/lib/shop/hours";
+import { sharing } from "@/lib/share";
 import "./shop.css";
 
 const rakkas = Rakkas({ subsets: ["latin", "arabic"], weight: "400", variable: "--font-rakkas" });
@@ -27,6 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { default: say("title"), template: `%s | ${say("name")}` },
     description: say("description"),
     icons: { icon: "/icon.svg" },
+    ...sharing(locale),
   };
 }
 
@@ -39,7 +42,7 @@ export default async function ShopLayout({ children, params }: Props) {
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${rakkas.variable} ${tajawal.variable}`}>
       {/* Browser add-ons write their own attributes on the body before React starts. That is not our error */}
       <body suppressHydrationWarning>
-        <NextIntlClientProvider><ShopProvider data={shop}><ShopFrame>{children}</ShopFrame></ShopProvider></NextIntlClientProvider>
+        <NextIntlClientProvider><ShopProvider data={shop} open={isOpen(shop.hours)}><ShopFrame>{children}</ShopFrame></ShopProvider></NextIntlClientProvider>
       </body>
     </html>
   );

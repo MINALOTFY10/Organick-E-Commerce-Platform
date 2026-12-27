@@ -19,12 +19,14 @@ interface OrderSheetProps extends ShownOrder {
   title: Text;
   /** The food is on its way: the orange rolls to the door. */
   rolls?: boolean;
+  /** The food has left the shop. */
+  left?: boolean;
   /** Stands under the number: what the customer should know, and can do. */
   children: React.ReactNode;
 }
 
 /** An order on one page: how it is in giant words, the way on the map, and what is in it. */
-export function OrderSheet({ title, rolls, number, area, street, subtotal, delivery, lines, children }: OrderSheetProps) {
+export function OrderSheet({ title, rolls, left, number, area, street, subtotal, delivery, lines, children }: OrderSheetProps) {
   const { t } = useLang();
   const to = useShop().areas.find(({ id }) => id === area);
   const facts = (
@@ -41,7 +43,7 @@ export function OrderSheet({ title, rolls, number, area, street, subtotal, deliv
     <>
       <div className={s.title}><Ink className={s.blue} eager /><h1 aria-live="polite">{t(title)}</h1></div>
       <Laid seed={3} lean={1}>
-        {to && rolls ? <DeliveryMap to={to}>{facts}</DeliveryMap> : <div className={s.plain}><Ink className={s.pink} />{facts}</div>}
+        {to && rolls ? <DeliveryMap to={to} left={left}>{facts}</DeliveryMap> : <div className={s.plain}><Ink className={s.pink} />{facts}</div>}
       </Laid>
     </>
   );

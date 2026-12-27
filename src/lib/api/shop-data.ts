@@ -34,13 +34,15 @@ async function getMakers(): Promise<ShopData["makers"]> {
   return { ...BUILT_IN.makers, ...Object.fromEntries(known) };
 }
 
-async function getDelivery(): Promise<Pick<ShopData, "areas" | "fee" | "minimum">> {
-  const { fee, minimumOrder, areas } = await apiGet("/api/v{version}/delivery", { revalidate: REVALIDATE_SECONDS });
+async function getDelivery(): Promise<Pick<ShopData, "areas" | "fee" | "minimum" | "hours">> {
+  const { fee, minimumOrder, opensAt, closesAt, areas } = await apiGet("/api/v{version}/delivery", { revalidate: REVALIDATE_SECONDS });
   // The map draws a road to each area, so it can only show areas that it knows
   const known = areas.filter(({ slug }) => BUILT_IN.areas.some(({ id }) => id === slug));
   return {
     fee: Number(fee),
     minimum: Number(minimumOrder),
+    // An API from before the hours does not send them. They come as 08:00:00
+    hours: opensAt && closesAt ? { opens: opensAt.slice(0, 5), closes: closesAt.slice(0, 5) } : BUILT_IN.hours,
     areas: known.length > 0 ? known.map(({ slug, name, nameAr, minutes }) => ({ id: slug, name: text(name, nameAr), minutes: Number(minutes) })) : BUILT_IN.areas,
   };
 }

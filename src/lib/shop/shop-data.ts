@@ -2,6 +2,7 @@
 
 import { AREAS } from "@/components/map/cairo";
 import { PRODUCTS } from "./catalog";
+import type { Hours } from "./hours";
 import type { Text } from "./lang";
 import { MAKERS, type Maker, type MakerId } from "./makers";
 
@@ -17,6 +18,8 @@ export interface ShopData {
   /** What bringing an order costs, and the smallest order before that, both in pounds. */
   fee: number;
   minimum: number;
+  /** Outside of them the shop still takes orders, and brings them later. */
+  hours: Hours;
 }
 
 const FOR_ONE = { en: "For one", ar: "لفرد واحد" };
@@ -34,4 +37,5 @@ export const BUILT_IN: ShopData = {
   areas: AREAS.map(({ id, name, minutes }) => ({ id, name, minutes })),
   fee: 25,
   minimum: 60,
+  hours: { opens: "08:00", closes: "00:00" },
 };

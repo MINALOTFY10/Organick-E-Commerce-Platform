@@ -8,6 +8,8 @@ import { personOf, wordsIn } from "../_parts/say";
 
 const WIDTH = 1200;
 
+export const pictureOf = ({ heroImage }: Blog) => (isWebAddress(heroImage) ? inWidth(heroImage, WIDTH) : undefined);
+
 export function postData(post: Blog, lang: Lang) {
   const person = personOf(post);
   return {
@@ -15,7 +17,7 @@ export function postData(post: Blog, lang: Lang) {
     "@type": "BlogPosting",
     headline: wordsIn(post.title, lang).text,
     description: wordsIn(post.subtitle, lang).text,
-    image: isWebAddress(post.heroImage) ? inWidth(post.heroImage, WIDTH) : undefined,
+    image: pictureOf(post),
     datePublished: post.publishDate,
     author: person ? { "@type": "Person", name: person } : { "@type": "Organization", name: "Organick", url: SITE },
     url: `${SITE}/${lang}/blog/${encodeURIComponent(post.slug)}`,

@@ -1,0 +1,2 @@
+/* The food begins behind the torn foot of the top bar */
+.offers { margin-block-start: calc(-1 * var(--lap)); overflow-x: clip; }

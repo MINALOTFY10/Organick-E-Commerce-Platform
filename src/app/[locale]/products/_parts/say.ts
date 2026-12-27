@@ -8,6 +8,8 @@ export const SAY = {
   kinds: { en: "Kinds of food", ar: "أنواع الأكل" },
   everything: { en: "Everything", ar: "الكل" },
   offers: { en: "Cheaper today", ar: "أرخص النهارده" },
+  noOffers: { en: "Nothing is cheaper today", ar: "مفيش عروض النهارده" },
+  noOffersText: { en: "Look again tomorrow. The rest is as good as always.", ar: "بص تاني بكرة. والباقي حلو زي كل يوم." },
   cheapFirst: { en: "Cheapest first", ar: "الأرخص الأول" },
   nothing: { en: "We do not have that yet.", ar: "ده لسه مش عندنا." },
   tryThis: { en: "Try another word, or look at everything.", ar: "جرّب كلمة تانية، أو شوف كل الأكل." },

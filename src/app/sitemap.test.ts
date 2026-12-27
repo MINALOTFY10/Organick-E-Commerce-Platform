@@ -22,7 +22,7 @@ describe("the sitemap", () => {
   it("lists every kind of page in each language, and each entry names both", async () => {
     vi.mocked(getBlogPosts).mockResolvedValue([{ slug: "one-pot", publishDate: "2026-11-02" } as Blog]);
     const all = await sitemap();
-    for (const path of ["", "/products", "/products/mangoes", "/makers", ...Object.keys(MAKERS).map((id) => `/makers/${id}`), "/blog", "/blog/one-pot", "/contact"]) {
+    for (const path of ["", "/products", "/products/mangoes", "/makers", ...Object.keys(MAKERS).map((id) => `/makers/${id}`), "/blog", "/blog/one-pot", "/contact", "/offers", "/privacy", "/terms"]) {
       const languages = { en: `${SITE}/en${path}`, ar: `${SITE}/ar${path}` };
       const entries = all.filter(({ url }) => url === languages.en || url === languages.ar);
       expect(entries, path).toHaveLength(2);

@@ -4115,6 +4115,10 @@ export interface components {
             /** Format: double */
             minimumOrder: number | string;
             currency: string;
+            /** Format: time */
+            opensAt: string;
+            /** Format: time */
+            closesAt: string;
             areas: components["schemas"]["DeliveryAreaDto"][];
         };
         FavouriteProductDto: {
