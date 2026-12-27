@@ -1,0 +1,53 @@
+/* Crates lie side by side. Each one lies a little over the line between them, so nothing shows through */
+.grid { display: grid; grid-template-columns: 1fr 1fr; overflow-x: clip; }
+/* --over and --under are how much of a crate lies under the paper of a title. It is higher by that */
+.place { --star-size: 5rem; --over: 0px; --under: 0px; --tall: 66vw; position: relative; grid-column: span 2; height: calc(var(--tall) + var(--over) + var(--under) + 2 * var(--join)); margin: calc(-1 * var(--join)); }
+.place[data-half] { --star-size: 4.5rem; --direction: column-reverse; --less-side: 0; --less-block: -.3rem; --tall: 72vw; grid-column: span 1; }
+.lift, .white, .crate { position: absolute; inset: 0; }
+.lift { filter: var(--lift-small); }
+.white { background: #fff; }
+.crate { display: block; container-type: size; overflow: hidden; background: var(--deep); }
+.place[data-pale] .crate { background: var(--tint); }
+/* The shop's own photo stands next to the name, and on a phone above it */
+.crate { --print-fit: contain; --print-at: right center; }
+.crate:dir(rtl) { --print-at: left center; }
+.place[data-half] .crate { --print-at: center 35%; }
+
+/* The ink runs out towards the top, so the letters stand in the shade of the crate */
+.crate::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(#0000, #070b2eb8); }
+.place[data-pale] .crate::after { display: none; }
+.crate h3 { position: absolute; z-index: 1; inset: auto calc(var(--join) + 3cqw) calc(var(--join) + var(--under) + 3cqw); color: #fff; font-size: calc(var(--size) * 1cqw); line-height: .9; }
+.crate h3:lang(ar) { line-height: 1.12; }
+.crate h3 span { display: block; white-space: nowrap; }
+.place[data-pale] h3 { color: var(--blue); }
+.place[data-print]:not([data-half]) h3 { font-size: calc(min(var(--size), 13) * 1cqw); }
+.crate:focus-visible { outline: none; }
+.place:has(.crate:focus-visible) .white { background: var(--pink); scale: 1.02; }
+
+.price { position: absolute; z-index: 1; inset-block-start: calc(.625rem + var(--join) + var(--over)); inset-inline-end: calc(.625rem + var(--join)); }
+.was { position: absolute; z-index: 1; inset-block-start: calc(1rem + var(--join) + var(--over)); inset-inline-start: calc(1rem + var(--join)); }
+.place[data-half] .was { inset-inline-start: calc(.5rem + var(--join)); }
+
+@media (min-width: 60rem) {
+  .grid { grid-template-columns: repeat(12, 1fr); }
+  .place, .place[data-half] { --star-size: 7vw; --direction: row; --less-side: -.4rem; --less-block: 0; --tall: 33vw; grid-column: span var(--columns); }
+  .place[data-half] .crate { --print-at: right center; }
+  .place[data-half] .crate:dir(rtl) { --print-at: left center; }
+  .crate h3 { font-size: calc(min(var(--size), 20) * 1cqw); }
+  .crate h3:lang(ar) { font-size: calc(min(var(--size), 24) * 1cqw); }
+  .place[data-print] .crate h3 { font-size: calc(min(var(--size), 1.9 * var(--columns)) * 1cqw); }
+  .price { inset-block-start: calc(1vw + var(--join) + var(--over)); inset-inline-end: calc(1vw + var(--join)); }
+  .was { inset-block-start: calc(1.6vw + var(--join) + var(--over)); inset-inline-start: calc(1.6vw + var(--join)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .crate img { transition: scale .4s cubic-bezier(.2, .7, .2, 1); }
+  .crate:hover img { scale: 1.05; }
+}
+@media (max-width: 59.99rem) {
+  .place[data-first~="phone"] { --over: calc(.75 * var(--lap)); }
+  .place[data-last~="phone"] { --under: calc(.75 * var(--lap)); }
+}
+@media (min-width: 60rem) {
+  .place[data-first~="wide"] { --over: calc(.75 * var(--lap)); }
+  .place[data-last~="wide"] { --under: calc(.75 * var(--lap)); }
+}

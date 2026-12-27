@@ -1,0 +1,5 @@
+.back { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-weight: 700; }
+.back a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; text-decoration: underline 2px; text-underline-offset: .3em; }
+.back a:hover { text-decoration-thickness: 4px; }
+.back svg { width: 1.5rem; height: 1.5rem; }
+.back svg:dir(rtl) { rotate: 180deg; }

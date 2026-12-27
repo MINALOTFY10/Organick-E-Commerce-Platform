@@ -5,11 +5,11 @@ import type { MakerId } from "@/lib/shop/makers";
 import { apiGet } from "./client";
 import { inTime } from "./in-time";
 
-const REVALIDATE_SECONDS = 300;
+export const REVALIDATE_SECONDS = 300;
 /** The most that the API gives in one answer. */
 const ALL = 100;
 
-const text = (en: string, ar: string | null | undefined) => ({ en, ar: ar || en });
+export const text = (en: string, ar: string | null | undefined) => ({ en, ar: ar || en });
 
 /** Everything that is for sale now. */
 export const getShopProducts = async () =>

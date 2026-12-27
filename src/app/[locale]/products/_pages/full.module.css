@@ -1,0 +1,29 @@
+.scene { position: relative; isolation: isolate; height: 118vw; container-type: size; background: var(--deep); }
+.scene::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(#0000, #070b2eb8); }
+.scene[data-pale] { background: var(--tint); }
+.scene[data-pale]::after { display: none; }
+.scene h1 { position: absolute; z-index: 1; inset: auto var(--edge) calc(var(--lap) + 1rem); color: #fff; font-size: calc(var(--size) * 1cqw); line-height: .9; }
+.scene h1:lang(ar) { line-height: 1.12; }
+.scene h1 span { display: block; white-space: nowrap; }
+.scene[data-pale] h1 { color: var(--blue); }
+/* The shop's own photo stands above the name, and on a wide screen next to it */
+.scene[data-print] { --print-fit: contain; --print-at: center 12%; }
+/* The one big star of the page: the price, and the button */
+.star { --star-size: 27vw; position: absolute; z-index: 1; inset-block-start: 6vw; inset-inline-end: var(--edge); }
+.slip { position: relative; isolation: isolate; display: grid; gap: 1.25rem; padding: calc(var(--lap) + 1.25rem) var(--edge) calc(var(--lap) + 3rem); }
+.pink { z-index: -1; background: var(--pink); }
+.pink img { opacity: .6; }
+.about { color: var(--deep); font-size: 1.5rem; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+@media (min-width: 60rem) {
+  .scene { height: min(50vw, 100svh - 6rem); }
+  .scene h1 { font-size: calc(min(var(--size), 15) * 1cqw); }
+  .scene[data-print] { --print-at: 80% center; }
+  .scene[data-print]:dir(rtl) { --print-at: 20% center; }
+  .scene[data-print] h1 { font-size: calc(min(var(--size), 11) * 1cqw); }
+  .star { --star-size: 15vw; inset-block: auto calc(var(--lap) + 2vw); }
+  .slip { grid-template: "back facts" auto "about facts" auto "take facts" 1fr / minmax(0, 1fr) minmax(0, 1fr); gap: 1.5vw 5vw; padding-block: calc(var(--lap) + 2.5vw) calc(var(--lap) + 4vw); }
+  .slip > :nth-child(2) { grid-area: back; }
+  .about { grid-area: about; font-size: 2.4vw; }
+  .slip > dl { grid-area: facts; }
+  .slip > :last-child { grid-area: take; align-self: end; justify-self: start; }
+}

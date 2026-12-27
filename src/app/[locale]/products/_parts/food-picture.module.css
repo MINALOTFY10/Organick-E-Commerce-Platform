@@ -1,0 +1,3 @@
+.photo { object-fit: cover; }
+.paper { background: var(--tint); }
+.print { object-fit: var(--print-fit, cover); object-position: var(--print-at, center); mix-blend-mode: multiply; /* Its white is not fully white, and the edge would show */ filter: brightness(1.08); }

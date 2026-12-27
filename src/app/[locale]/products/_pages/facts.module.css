@@ -1,0 +1,14 @@
+.facts { font-size: 1.1875rem; }
+.facts > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: baseline; gap: 1rem; padding-block: .625rem; border-block-end: 2px solid; }
+.facts dt { font-family: var(--font-rakkas), serif; font-size: 1.625rem; line-height: 1.1; }
+.facts dt:lang(ar) { font-size: 1.875rem; line-height: 1.3; }
+.facts dd { color: var(--deep); font-weight: 700; }
+.amount { --button: var(--blue); --on-button: #fff; display: flex; min-height: 5rem; align-items: center; }
+.amount > * { zoom: 1.4; }
+@media (min-width: 60rem) {
+  .facts { font-size: clamp(1.1875rem, 1.5vw, 1.75rem); }
+  .facts > div { grid-template-columns: 13vw minmax(0, 1fr); }
+  .facts dt { font-size: 2.4vw; }
+  .facts dt:lang(ar) { font-size: 2.7vw; }
+  .amount { min-height: 6rem; }
+}

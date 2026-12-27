@@ -19,10 +19,12 @@ export interface ShopData {
   minimum: number;
 }
 
-const BREAKFASTS = [
-  { slug: "taameya-breakfast", name: { en: "Taameya breakfast", ar: "فطار طعمية" }, price: 60 },
-  { slug: "eggs-breakfast", name: { en: "Eggs breakfast", ar: "فطار بيض" }, price: 65 },
-  { slug: "feteer-breakfast", name: { en: "Feteer breakfast", ar: "فطار فطير" }, price: 75 },
+const FOR_ONE = { en: "For one", ar: "لفرد واحد" };
+
+export const BREAKFASTS = [
+  { slug: "taameya-breakfast", name: { en: "Taameya breakfast", ar: "فطار طعمية" }, price: 60, size: FOR_ONE, about: { en: "In baladi bread, with pickles and milky tea.", ar: "في عيش بلدي، ومعاها مخلل وشاي بلبن." } },
+  { slug: "eggs-breakfast", name: { en: "Eggs breakfast", ar: "فطار بيض" }, price: 65, size: FOR_ONE, about: { en: "Three from Nagy's hens, with warm bread and tea.", ar: "تلات بيضات من فراخ ناجي، ومعاهم عيش سخن وشاي." } },
+  { slug: "feteer-breakfast", name: { en: "Feteer breakfast", ar: "فطار فطير" }, price: 75, size: FOR_ONE, about: { en: "Straight from the oven, with white cheese and honey.", ar: "لسه طالع من الفرن، ومعاه جبنة بيضا وعسل." } },
 ];
 
 /** For the first visitor after a quiet time: the API sleeps then, and the page does not wait for it. */

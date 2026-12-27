@@ -20,7 +20,7 @@ export function useOrder() {
     setArea,
     quantityOf: (slug: string) => lines.find((line) => line.slug === slug)?.quantity ?? 0,
     setQuantity: (slug: string, quantity: number) =>
-      basket.set({ slug, quantity: Math.min(Math.max(quantity, 0), MOST), price: goods[slug].price, available: true }),
+      basket.set({ slug, quantity: Math.min(Math.max(quantity, 0), MOST), price: goods[slug]?.price ?? 0, available: true }),
     totals: totalsOf(lines, fee, minimum),
     /** Why the last change did not work. It goes away by itself. */
     problem,
