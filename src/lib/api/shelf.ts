@@ -16,7 +16,7 @@ async function readShelf(): Promise<Shelf> {
   return {
     categories: groups,
     products: inShopOrder(products.map((one): ShelfProduct => ({
-      slug: one.slug, name: text(one.name, one.nameAr), about: text(one.summary, one.summaryAr),
+      id: one.id, slug: one.slug, name: text(one.name, one.nameAr), about: text(one.summary, one.summaryAr),
       price: Number(one.startingPrice), was: one.compareAtPrice == null ? undefined : Number(one.compareAtPrice), soldOut: !one.isInStock,
       category: slugs.get(one.categoryId) ?? "", size: one.size ? text(one.size, one.sizeAr) : undefined,
       maker: isMaker(one.makerSlug) ? one.makerSlug : undefined, image: one.imageUrl,

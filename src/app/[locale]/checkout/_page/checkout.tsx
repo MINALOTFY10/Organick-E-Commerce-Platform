@@ -1,11 +1,12 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import OldLink from "next/link";
+import { Link } from "@/i18n/navigation";
 import { Button, ButtonLink } from "@/components/form/button";
 import { Message } from "@/components/form/message";
 import { useChecked } from "@/components/form/use-checked";
 import { wideOf } from "@/components/map/wide-names";
+import { ADDRESS } from "@/components/order/address-rules";
 import { Lines } from "@/components/order/lines";
 import { NoLines } from "@/components/order/no-lines";
 import { Sum } from "@/components/order/sum";
@@ -16,7 +17,6 @@ import type { Address } from "@/lib/account/account";
 import type { Text } from "@/lib/shop/lang";
 import { useLang } from "@/lib/shop/use-lang";
 import s from "./checkout.module.css";
-import { RULES } from "./rules";
 import { PROBLEM, SAY } from "./say";
 import { useAddress } from "./use-address";
 import { usePlaceOrder } from "./use-place-order";
@@ -34,7 +34,7 @@ export function Checkout({ names, addresses }: { names: Record<string, Text>; ad
   const { lines } = useOrder();
   const address = useAddress(addresses);
   const { send, busy, problem } = usePlaceOrder();
-  const { wrong, form } = useChecked(RULES, send);
+  const { wrong, form } = useChecked(ADDRESS, send);
   if (lines.length === 0) return <NoLines title={copy("checkout")} />;
 
   const area = t(address.to.name);
@@ -55,9 +55,8 @@ export function Checkout({ names, addresses }: { names: Record<string, Text>; ad
           {problem && <Message kind="bad" title={t(PROBLEM[problem].title)}>{t(PROBLEM[problem].text)}</Message>}
           <p className={s.cash}>{t(SAY.cash)}</p>
           <Button type="submit" busy={busy}>{t(SAY.order)}</Button>
-          {/* The pages of the account have no language in their address yet */}
-          {problem === "unsure" && <OldLink className={s.way} href="/account/orders">{t(SAY.myOrders)}</OldLink>}
-          {problem === "signIn" && <OldLink className={s.way} href={`/login?callbackUrl=/${lang}/checkout`}>{t(SAY.signIn)}</OldLink>}
+          {problem === "unsure" && <Link className={s.way} href="/account">{t(SAY.myOrders)}</Link>}
+          {problem === "signIn" && <Link className={s.way} href={`/login?callbackUrl=/${lang}/checkout`}>{t(SAY.signIn)}</Link>}
         </Sum>
         <div><ButtonLink href="/basket" kind="quiet">{t(SAY.back)}</ButtonLink></div>
       </div>

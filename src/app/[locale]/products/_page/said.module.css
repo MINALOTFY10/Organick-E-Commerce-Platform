@@ -1,0 +1,21 @@
+.said { display: grid; gap: 2.5rem; padding: 0 var(--edge) calc(var(--lap) + 3rem); scroll-margin-block-start: 5rem; }
+.head { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; gap: 1.25rem; padding-block-start: 1.5rem; border-block-start: 3px solid; }
+.said h2 { font-size: calc(1.1 * var(--strip)); line-height: 1; }
+.said h2:lang(ar) { line-height: 1.25; }
+.said p, .said blockquote { color: var(--deep); }
+.average { display: flex; align-items: baseline; gap: 1rem; font-weight: 700; }
+.average b { color: var(--blue); font-family: var(--font-rakkas), serif; font-size: 5rem; font-weight: 400; line-height: 1; }
+.form, .mine { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; width: 100%; }
+.ways { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.75rem; }
+.said h3 { font-size: 1.875rem; line-height: 1.1; }
+.said h3:lang(ar) { font-size: 2.125rem; line-height: 1.35; }
+.said blockquote { font-size: 1.25rem; font-weight: 700; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
+.words > li { display: grid; gap: .5rem; padding-block: 1.25rem; border-block-end: 2px solid; }
+.words > li:first-child { border-block-start: 3px solid; }
+.words > li:last-child { border-block-end-width: 3px; }
+@media (min-width: 60rem) {
+  .said { grid-template-columns: 1fr 1fr; gap: 5vw; padding-block-end: calc(var(--lap) + 4vw); }
+  .head:only-child { grid-column: 1 / -1; }
+  .head:only-child :is(form, .mine) { max-width: 46rem; }
+  .average b { font-size: 8vw; }
+}

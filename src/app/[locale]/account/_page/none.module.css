@@ -1,0 +1,5 @@
+.none { display: grid; justify-items: start; gap: 1.25rem; }
+.none h2 { font-size: 2.5rem; line-height: 1.05; }
+.none h2:lang(ar) { line-height: 1.35; }
+.none p { font-size: var(--lead); }
+@media (min-width: 60rem) { .none h2 { font-size: 3.6vw; } }

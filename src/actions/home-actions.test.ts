@@ -56,6 +56,6 @@ it("saves nothing for someone who is not an admin", async () => {
 
 it("says why when the API refuses", async () => {
   vi.mocked(authedSend).mockRejectedValue(new ApiError(409, "Please try again."));
-  await expect(chooseMakersDesign("Open")).resolves.toEqual({ success: false, message: "Please try again." });
+  await expect(chooseMakersDesign("Open")).resolves.toEqual({ success: false, message: "Please try again.", status: 409 });
   expect(revalidatePath).not.toHaveBeenCalled();
 });

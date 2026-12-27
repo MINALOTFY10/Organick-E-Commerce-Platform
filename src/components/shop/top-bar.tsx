@@ -1,6 +1,6 @@
 "use client";
 
-import { MapPin } from "lucide-react";
+import { MapPin, UserRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Suspense } from "react";
 import { Ink } from "@/components/paper/ink";
@@ -30,6 +30,7 @@ export function TopBar() {
       <Link href={isHome ? "#map" : "/#map"} className={s.area} aria-label={`${copy("deliverTo")}: ${t(area.name)}`}>
         <MapPin size={20} aria-hidden /> <span>{t(area.name)}</span> <small>{number(area.minutes)} {copy("minutes")}</small>
       </Link>
+      <Link href="/account" className={s.account} aria-label={copy("account")} aria-current={pathname.startsWith("/account") ? "page" : undefined}><UserRound size={20} aria-hidden /><span>{copy("account")}</span></Link>
       <Suspense><LangLink className={s.lang} /></Suspense>
     </header>
   );

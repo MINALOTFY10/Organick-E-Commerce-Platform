@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { refresh } from "next/cache";
 import { actionFailure } from "@/lib/api/action-failure";
 import { authedSend, getAccessToken } from "@/lib/session/authed-send";
 import type { ActionResult } from "@/types/action-result";
@@ -16,7 +16,7 @@ export async function setFavourite(productId: string, favourited: boolean): Prom
     await authedSend(favourited ? "PUT" : "DELETE", "/api/v{version}/favourites/{productId}", {
       params: { productId },
     });
-    revalidatePath("/account/favourites");
+    refresh();
     return { success: true, message: favourited ? "Added to favourites." : "Removed from favourites." };
   } catch (error) {
     return actionFailure(error);

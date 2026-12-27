@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageLang } from "@/i18n/page-lang";
+import { getSaid } from "@/lib/api/said";
 import { getFromShelf } from "@/lib/api/shelf";
 import { ProductPage } from "../_page/product-page";
 import { asScript, productData } from "./product-data";
@@ -21,10 +22,11 @@ export default async function Page({ params }: Props) {
   const [lang, { slug }] = await Promise.all([pageLang(params), params]);
   const found = await getFromShelf(slug);
   if (!found) notFound();
+  const said = await getSaid(found.product.id);
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: asScript(productData(found.product, lang)) }} />
-      <ProductPage {...found} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: asScript(productData(found.product, lang, said)) }} />
+      <ProductPage {...found} said={said} />
     </>
   );
 }

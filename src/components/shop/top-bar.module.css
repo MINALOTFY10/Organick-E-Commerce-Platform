@@ -7,10 +7,10 @@
 .paper { background: var(--pink); clip-path: polygon(var(--ink)); }
 .paper img { opacity: .6; }
 .logo { margin-inline-end: auto; font-family: var(--font-rakkas), serif; font-size: 1.875rem; line-height: 1.5; }
-.food, .area, .lang { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; padding-inline: 1rem; border-radius: 2rem; font-weight: 700; transition: background .2s; }
-.food { padding-inline: .75rem; }
-.food:hover { background: var(--tint); }
-.food[aria-current] { text-decoration: underline 3px; text-underline-offset: .35em; }
+.food, .area, .account, .lang { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; padding-inline: 1rem; border-radius: 2rem; font-weight: 700; transition: background .2s; }
+.food, .account { padding-inline: .75rem; }
+:is(.food, .account):hover { background: var(--tint); }
+:is(.food, .account)[aria-current] { text-decoration: underline 3px; text-underline-offset: .35em; }
 .area { min-width: 0; background: #fff; white-space: nowrap; }
 .area svg { flex: none; }
 .area span { overflow: hidden; text-overflow: ellipsis; }
@@ -19,7 +19,10 @@
 /* The word ends at the margin of the page, its button goes past it */
 .lang { padding-inline: .75rem; margin-inline-end: -.75rem; }
 .lang:hover { background: var(--tint); }
+/* On a phone the account is a picture, and the language is short */
+.account svg, .lang span + span { display: none; }
+@media (max-width: 40rem) { .account span, .lang span:first-child { display: none; } .account svg, .lang span + span { display: block; } .account { padding-inline: .75rem; } .account[aria-current] { background: var(--tint); } }
 @media (max-width: 32rem) { .area small { display: none; } .bar { gap: .25rem; } .food, .lang { padding-inline: .5rem; } .lang { margin-inline-end: -.5rem; } .area { padding-inline: .75rem; } }
 @media (min-width: 60rem) { .bar { min-height: 4.5rem; } .logo { font-size: 2.5rem; } }
 @media (max-width: 24rem) { .area svg { display: none; } .logo { font-size: 1.625rem; } }
-@media (max-width: 22rem) { .logo { font-size: 1.5rem; } .food, .area, .lang { font-size: .9375rem; } .food { padding-inline: .25rem; } }
+@media (max-width: 22rem) { .logo { font-size: 1.5rem; } .food, .area, .account, .lang { font-size: .9375rem; } .food { padding-inline: .25rem; } }

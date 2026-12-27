@@ -1,0 +1,5 @@
+.ways { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; }
+.how h2 { font-size: 2rem; line-height: 1.1; }
+.how h2:lang(ar) { line-height: 1.35; }
+.how ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.how a { display: inline-block; padding-block: .5rem; color: var(--deep); font-weight: 700; text-decoration: underline 3px var(--blue); text-underline-offset: .3em; }

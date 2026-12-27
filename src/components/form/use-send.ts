@@ -27,3 +27,6 @@ export function useSend<Result extends ActionResult, Answers = FormData>(work: (
     },
   };
 }
+
+/** The same for a button without a form. */
+export const usePress = (work: () => Promise<ActionResult>, options?: Options<ActionResult>) => useSend<ActionResult, unknown>(work, options);

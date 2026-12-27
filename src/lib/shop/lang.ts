@@ -13,6 +13,11 @@ export function formatPrice(value: number, lang: Lang): string {
   return lang === "ar" ? `${formatNumber(value, lang)} ج.م` : `EGP ${formatNumber(value, lang)}`;
 }
 
+/** 27 December, or ٢٧ ديسمبر. The day is the one in Cairo, so the server and the browser write the same. */
+export function formatDate(value: string, lang: Lang): string {
+  return new Date(value).toLocaleDateString(LOCALE[lang].replace("en-EG", "en-GB"), { day: "numeric", month: "long", timeZone: "Africa/Cairo" });
+}
+
 /** ٠١٢ becomes 012, so an Arabic keyboard works in number fields. */
 export function toLatinDigits(text: string): string {
   return text.replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660));

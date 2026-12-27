@@ -3,6 +3,7 @@
 import { signUpAction } from "@/actions/auth-actions";
 import { Button } from "@/components/form/button";
 import { PasswordField, TextField } from "@/components/form/fields";
+import { SAY as PASSWORD } from "@/components/form/new-password";
 import { Trouble } from "@/components/form/trouble";
 import { useChecked } from "@/components/form/use-checked";
 import { useSend } from "@/components/form/use-send";
@@ -28,7 +29,7 @@ export function Register({ back }: { back?: string }) {
       <form {...form}>
         <TextField name="fullName" label={t(SAY.name)} error={wrong.fullName} autoComplete="name" maxLength={100} required />
         <TextField name="email" type="email" label={t(SAY.email)} error={wrong.email} autoComplete="email" maxLength={254} required />
-        <PasswordField name="password" label={t(SAY.password)} hint={wrong.password ? undefined : t(SAY.passwordHint)} error={wrong.password} autoComplete="new-password" maxLength={128} required />
+        <PasswordField name="password" label={t(SAY.password)} hint={wrong.password ? undefined : t(PASSWORD.rule)} error={wrong.password} autoComplete="new-password" maxLength={128} required />
         <Trouble result={result} refused={REFUSED.form} />
         <Button type="submit" busy={busy}>{t(SAY.register)}</Button>
       </form>

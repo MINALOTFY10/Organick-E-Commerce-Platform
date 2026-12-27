@@ -1,10 +1,9 @@
 "use server";
 
 import type { Address, Order } from "@/lib/account/account";
+import { knownArea, newAddress } from "@/lib/account/address-body";
 import { ApiError } from "@/lib/api/client";
-import { getShopData } from "@/lib/api/shop-data";
 import { authedSend } from "@/lib/session/authed-send";
-import { toLatinDigits } from "@/lib/shop/lang";
 
 export interface OrderAnswer {
   /** The id of the order. */
@@ -25,29 +24,19 @@ const statusOf = (error: unknown) => (error instanceof ApiError ? error.status :
 /** The shop understood, and said no. */
 const isRefusal = (status: number) => status >= 400 && status < 500 && status !== 429;
 
-const NOT_OURS = new ApiError(404, "This address or area is not known.");
-
 /** The id of the address that the order goes to. It saves a new address, and gives an address from before the areas its area. */
-async function saveAddress(read: (name: string) => string): Promise<string> {
-  const id = read("addressId"), area = read("area");
+async function saveAddress(answers: FormData): Promise<string> {
+  const id = String(answers.get("addressId") ?? ""), area = String(answers.get("area") ?? "");
   if (id && !area) return id;
-
-  const place = (await getShopData()).areas.find((one) => one.id === area);
-  if (!place) throw NOT_OURS;
   if (id) {
+    await knownArea(area);
     const saved = (await authedSend<Address[]>("GET", "/api/v{version}/addresses")).find((address) => address.id === id);
-    if (!saved) throw NOT_OURS;
+    if (!saved) throw new ApiError(404, "This address is not known.");
     const { fullName, phone, line1, line2, city, governorate, postalCode } = saved;
     await authedSend("PUT", "/api/v{version}/addresses/{id}", { params: { id }, body: { fullName, phone, line1, line2, city, governorate, postalCode, area } });
     return id;
   }
-  const { id: made } = await authedSend<Address>("POST", "/api/v{version}/addresses", {
-    body: {
-      fullName: read("fullName"), phone: toLatinDigits(read("phone")).replace(/\s/g, ""), line1: read("street"),
-      city: place.name.en, governorate: "Greater Cairo", area, isDefault: false,
-    },
-  });
-  return made;
+  return (await authedSend<Address>("POST", "/api/v{version}/addresses", { body: { ...(await newAddress(answers)), isDefault: false } })).id;
 }
 
 /** Orders what is in the saved basket, to pay in cash at the door. The API checks the prices, the stock and whose address it is. */
@@ -56,7 +45,7 @@ export async function placeOrder(answers: FormData): Promise<OrderAnswer> {
 
   let addressId: string;
   try {
-    addressId = await saveAddress(read);
+    addressId = await saveAddress(answers);
   } catch (error) {
     const status = statusOf(error);
     if (status === 401) return { problem: "signIn" };

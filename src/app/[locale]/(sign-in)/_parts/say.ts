@@ -4,7 +4,7 @@ import type { Text } from "@/lib/shop/lang";
 export const TITLE = {
   login: { en: "Welcome back", ar: "أهلاً تاني" },
   register: { en: "Come on in", ar: "اتفضل ادخل" },
-  inbox: { en: "Look in your mail", ar: "بص في إيميلك" },
+  inbox: { en: "Look in your mail", ar: "راجع إيميلك" },
   confirm: { en: "One press left", ar: "فاضل ضغطة" },
   password: { en: "New password", ar: "باسورد جديد" },
 } satisfies Record<string, Text>;
@@ -14,10 +14,8 @@ export const SAY = {
   email: { en: "Email", ar: "الإيميل" },
   password: { en: "Password", ar: "الباسورد" },
   newPassword: { en: "New password", ar: "الباسورد الجديد" },
-  passwordHint: { en: "8 letters or more, with a capital letter, a small letter and a number", ar: "٨ حروف إنجليزي أو أكتر، فيهم حرف كبير وحرف صغير ورقم" },
   needName: { en: "Write your name", ar: "اكتب اسمك" },
   needEmail: { en: "Write your email, for example mona@mail.com", ar: "اكتب إيميلك، زي mona@mail.com" },
-  needPassword: { en: "Write your password", ar: "اكتب الباسورد" },
   signIn: { en: "Sign in", ar: "ادخل" },
   forgot: { en: "I forgot my password", ar: "نسيت الباسورد" },
   isNew: { en: "I am new here", ar: "أنا جديد هنا" },

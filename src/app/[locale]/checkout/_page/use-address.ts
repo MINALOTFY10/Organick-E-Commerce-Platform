@@ -1,12 +1,11 @@
 import { useState } from "react";
+import { MOST_ADDRESSES } from "@/components/order/most-addresses";
 import { useShop } from "@/components/shop/shop-provider";
 import { useOrder } from "@/components/shop/use-order";
 import type { Address } from "@/lib/account/account";
 
 /** The answer for an address that is not saved yet. */
 export const NEW = "new";
-/** The API keeps this many for one customer. */
-const MOST_ADDRESSES = 10;
 
 /** Which address the order goes to, and in which area it is. */
 export function useAddress(addresses: Address[]) {

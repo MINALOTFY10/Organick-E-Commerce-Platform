@@ -68,7 +68,7 @@ describe("proxy", () => {
   it("renews an expired session and stores httpOnly cookies", async () => {
     fetchMock.mockImplementation(answer(200, tokens));
 
-    const response = await proxy(visit("/account", "og_refresh=old-1"));
+    const response = await proxy(visit("/en/account", "og_refresh=old-1"));
 
     expect(response.headers.get("location")).toBeNull();
     expect(response.cookies.get("og_access")).toMatchObject({ value: "new-access", httpOnly: true, sameSite: "lax" });

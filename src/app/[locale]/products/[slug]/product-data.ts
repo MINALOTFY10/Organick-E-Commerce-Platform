@@ -3,6 +3,7 @@
 import { photoOf, shopPhoto } from "@/lib/shop/food-photos";
 import type { Lang } from "@/lib/shop/lang";
 import { unsplash } from "@/lib/shop/photos";
+import type { Said } from "@/lib/shop/said";
 import type { ShelfProduct } from "@/lib/shop/shelf";
 import { SITE } from "@/lib/site";
 
@@ -14,12 +15,14 @@ function pictureOf(product: ShelfProduct) {
   return product.image && shopPhoto({ src: product.image, width: WIDTH });
 }
 
-export const productData = (product: ShelfProduct, lang: Lang) => ({
+export const productData = (product: ShelfProduct, lang: Lang, { average, count }: Said) => ({
   "@context": "https://schema.org",
   "@type": "Product",
   name: product.name[lang],
   description: product.about[lang],
   image: pictureOf(product),
+  // Without a review this must not be there
+  aggregateRating: count > 0 ? { "@type": "AggregateRating", ratingValue: average, reviewCount: count } : undefined,
   offers: {
     "@type": "Offer",
     url: `${SITE}/${lang}/products/${encodeURIComponent(product.slug)}`,

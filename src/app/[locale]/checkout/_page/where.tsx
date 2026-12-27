@@ -1,5 +1,7 @@
 import { Choices } from "@/components/form/choices";
-import { LongField, SelectField, TextField } from "@/components/form/fields";
+import { LongField } from "@/components/form/fields";
+import { AddressFields, AreaField } from "@/components/order/address-fields";
+import { SAY as ADDRESS } from "@/components/order/address-say";
 import { useShop } from "@/components/shop/shop-provider";
 import { useLang } from "@/lib/shop/use-lang";
 import { SAY } from "./say";
@@ -13,6 +15,7 @@ export function Where({ address: { addresses, chosen, isNew, needsArea, to, mayA
   const { t } = useLang();
   const { areas } = useShop();
   const nameOf = (id: string | null) => areas.find((area) => area.id === id)?.name;
+  const area = { value: to.id, onChange: setArea };
   return (
     <>
       {addresses.length > 0 && (
@@ -26,14 +29,7 @@ export function Where({ address: { addresses, chosen, isNew, needsArea, to, mayA
           />
         </div>
       )}
-      {isNew && (
-        <>
-          <TextField name="fullName" label={t(SAY.name)} error={wrong.fullName} autoComplete="name" maxLength={100} required />
-          <TextField name="phone" label={t(SAY.phone)} type="tel" hint={t(SAY.phoneHint)} error={wrong.phone} autoComplete="tel" maxLength={20} required />
-        </>
-      )}
-      {needsArea && <SelectField name="area" label={t(SAY.area)} hint={isNew ? undefined : t(SAY.areaHint)} options={areas.map(({ id, name }) => ({ value: id, label: t(name) }))} value={to.id} onChange={(event) => setArea(event.target.value)} required />}
-      {isNew && <TextField name="street" label={t(SAY.street)} error={wrong.street} autoComplete="street-address" maxLength={200} required />}
+      {isNew ? <AddressFields wrong={wrong} area={area} /> : needsArea && <AreaField {...area} hint={t(ADDRESS.areaHint)} />}
       <div className={s.across}><LongField name="note" label={t(SAY.note)} hint={t(SAY.noteHint)} maxLength={500} rows={2} /></div>
     </>
   );

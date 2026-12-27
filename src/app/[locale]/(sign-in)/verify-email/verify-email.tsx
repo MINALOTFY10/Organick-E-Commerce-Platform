@@ -4,7 +4,7 @@ import { confirmEmailAction, resendConfirmationAction } from "@/actions/auth-act
 import { Button, ButtonLink } from "@/components/form/button";
 import { Message } from "@/components/form/message";
 import { Trouble } from "@/components/form/trouble";
-import { useSend } from "@/components/form/use-send";
+import { usePress } from "@/components/form/use-send";
 import { useLang } from "@/lib/shop/use-lang";
 import { AskEmail } from "../_parts/ask-email";
 import { Door } from "../_parts/door";
@@ -27,7 +27,7 @@ export function Inbox({ email }: { email?: string }) {
 /** Behind the link in the mail. It takes a press, because programs that check mail open every link, and a link works one time. */
 export function Confirm({ userId, token }: { userId: string; token: string }) {
   const { t } = useLang();
-  const { send, busy, result } = useSend(() => confirmEmailAction(userId, token));
+  const { send, busy, result } = usePress(() => confirmEmailAction(userId, token));
   return (
     <Door title={TITLE.confirm} food="mangoes">
       {result?.success ? (

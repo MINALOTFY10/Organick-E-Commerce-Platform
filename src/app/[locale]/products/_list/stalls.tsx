@@ -8,7 +8,7 @@ import { useLang } from "@/lib/shop/use-lang";
 import { isPale } from "@/components/shop/food-picture";
 import { FoodStage, useFront } from "@/components/shop/food-stage";
 import { SAY } from "../_parts/say";
-import { Was } from "../_parts/tag";
+import { Was } from "@/components/shop/tag";
 import s from "./stalls.module.css";
 
 /** One stall fills the screen: its food, its name in giant letters, and its torn price list. Press a line and that food comes to the front. */

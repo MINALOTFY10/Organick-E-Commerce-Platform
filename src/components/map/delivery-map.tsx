@@ -34,7 +34,7 @@ export function DeliveryMap({ to, children }: DeliveryMapProps) {
   return (
     <section id="map" ref={map} className={s.map} aria-label={copy("deliverTo")} style={EDGES}>
       <div className={s.sheet}>
-        <div className={s.view}><CityInk roll={roll} /><i className={s.fade} /></div>
+        <div className={s.view}><CityInk roll={roll} chosen={area} choose={to ? undefined : order.setArea} /><i className={s.fade} /></div>
         <Ink className={s.grain} />
         <div className={s.folds} />
         <div className={`${s.view} ${s.over}`}><RollingOrange roll={roll} /></div>

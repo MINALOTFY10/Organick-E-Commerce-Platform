@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { useLang } from "@/lib/shop/use-lang";
 import type { ShelfProduct } from "@/lib/shop/shelf";
 import { SAY } from "../_parts/say";
-import { Was } from "../_parts/tag";
+import { Was } from "@/components/shop/tag";
 import s from "./facts.module.css";
 
 /** What there is to know about a product, printed like the lines of an order slip. */

@@ -57,6 +57,11 @@ describe("the top bar", () => {
     expect(screen.getByRole("link", { name: "الأكل" })).toHaveAttribute("aria-current", "page");
   });
 
+  it("goes to the account, and says it when only a picture shows", () => {
+    render(inShop("ar", <ShopFrame>page</ShopFrame>));
+    expect(goesTo("حسابي")).toBe("/ar/account");
+  });
+
   it("shows the area of the order", () => {
     const shop = inShop("ar", <ShopFrame>page</ShopFrame>);
     orderStore.change((order) => ({ ...order, area: "maadi" }));

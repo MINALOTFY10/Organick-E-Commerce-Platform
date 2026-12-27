@@ -26,6 +26,8 @@
 
 .price { position: absolute; z-index: 1; inset-block-start: calc(.625rem + var(--join) + var(--over)); inset-inline-end: calc(.625rem + var(--join)); }
 .was { position: absolute; z-index: 1; inset-block-start: calc(1rem + var(--join) + var(--over)); inset-inline-start: calc(1rem + var(--join)); }
+/* Under the middle of the star: a name never comes there */
+.tool { --size: 2.75rem; position: absolute; z-index: 1; inset-block-start: calc(1rem + var(--join) + var(--over) + var(--star-size)); inset-inline-end: calc(.625rem + var(--join) + (var(--star-size) - var(--size)) / 2); width: var(--size); height: var(--size); }
 .place[data-half] .was { inset-inline-start: calc(.5rem + var(--join)); }
 
 @media (min-width: 60rem) {
@@ -37,6 +39,7 @@
   .crate h3:lang(ar) { font-size: calc(min(var(--size), 24) * 1cqw); }
   .place[data-print] .crate h3 { font-size: calc(min(var(--size), 1.9 * var(--columns)) * 1cqw); }
   .price { inset-block-start: calc(1vw + var(--join) + var(--over)); inset-inline-end: calc(1vw + var(--join)); }
+  .tool { inset-block-start: calc(1.6vw + var(--join) + var(--over) + var(--star-size)); inset-inline-end: calc(1vw + var(--join) + (var(--star-size) - var(--size)) / 2); }
   .was { inset-block-start: calc(1.6vw + var(--join) + var(--over)); inset-inline-start: calc(1.6vw + var(--join)); }
 }
 @media (prefers-reduced-motion: no-preference) {

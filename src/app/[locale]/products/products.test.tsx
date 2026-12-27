@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Lang } from "@/lib/shop/lang";
 import { FOOD_PHOTOS } from "@/lib/shop/food-photos";
+import { NOTHING_SAID } from "@/lib/shop/said";
 import { BUILT_IN_SHELF, type Shelf } from "@/lib/shop/shelf";
 import { inShop } from "@/test/in-shop";
 import { ProductPage } from "./_page/product-page";
@@ -97,7 +98,7 @@ it("a stall keeps the photo in front until the next one is there", () => {
 describe("the page of a product", () => {
   const open = (slug: string, lang: Lang = "en") => {
     const product = BUILT_IN_SHELF.products.find((one) => one.slug === slug)!;
-    return render(inShop(lang, <ProductPage product={{ ...product, maker: "farid" }} shelf={BUILT_IN_SHELF} />));
+    return render(inShop(lang, <ProductPage product={{ ...product, maker: "farid" }} shelf={BUILT_IN_SHELF} said={NOTHING_SAID} />));
   };
 
   it("says what it is, what it costs, who makes it and when it comes", () => {

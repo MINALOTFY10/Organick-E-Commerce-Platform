@@ -57,7 +57,7 @@ export default function ProductDetailsView({ product, relatedProducts, reviews, 
     event.preventDefault();
     setSubmittingReview(true);
     setReviewMessage(null);
-    const result = await submitProductReview({ productId: product.id, productSlug: product.slug, rating: reviewRating, comment: reviewComment });
+    const result = await submitProductReview({ productId: product.id, rating: reviewRating, comment: reviewComment });
     setSubmittingReview(false);
     setReviewMessage({ success: result.success, message: result.message });
     if (result.success) router.refresh();
@@ -67,7 +67,7 @@ export default function ProductDetailsView({ product, relatedProducts, reviews, 
     if (!confirm("Delete your review? This cannot be undone.")) return;
     setDeletingReview(true);
     setReviewMessage(null);
-    const result = await deleteProductReview({ productId: product.id, productSlug: product.slug });
+    const result = await deleteProductReview(product.id);
     setDeletingReview(false);
     setReviewMessage({ success: result.success, message: result.message });
     if (result.success) {

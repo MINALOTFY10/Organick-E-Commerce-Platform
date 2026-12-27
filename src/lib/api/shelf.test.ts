@@ -30,7 +30,7 @@ describe("the shelf", () => {
     const { products, categories: groups } = await getShelf();
     expect(groups).toEqual([{ slug: "fruit", name: { en: "Fruit", ar: "فاكهة" } }]);
     expect(products).toEqual([{
-      slug: "mangoes", name: { en: "Mangoes", ar: "مانجو" }, about: { en: "Sweet", ar: "مسكرة" }, price: 75, was: 90, soldOut: false,
+      id: "p1", slug: "mangoes", name: { en: "Mangoes", ar: "مانجو" }, about: { en: "Sweet", ar: "مسكرة" }, price: 75, was: 90, soldOut: false,
       category: "fruit", size: { en: "1 kg", ar: "١ كجم" }, maker: "farid", image: "https://example.test/m.jpg",
     }]);
   });

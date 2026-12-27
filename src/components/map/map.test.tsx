@@ -69,6 +69,14 @@ describe("the section", () => {
   };
   const choose = (name: string) => { fireEvent.click(screen.getByRole("radio", { name })); act(() => { vi.advanceTimersByTime(50); }); };
 
+  it("writes the names around the area of the order, also when the top bar has another area", () => {
+    const heliopolis = AREAS.find(({ id }) => id === "heliopolis")!;
+    const { container } = render(inShop("en", <DeliveryMap to={heliopolis}>the order</DeliveryMap>));
+    act(() => { vi.advanceTimersByTime(50); });
+    const written = [...container.querySelectorAll("svg text")].map((text) => text.textContent);
+    expect(written).toEqual([...namesOf(heliopolis, AREAS, "en").map(({ area }) => area.name.en), "Organick", "Heliopolis"]);
+  });
+
   it("answers with the name and the time of the area that you choose", () => {
     show();
     choose("Maadi");

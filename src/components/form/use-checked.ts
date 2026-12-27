@@ -25,10 +25,13 @@ export function useChecked(rules: Rules, send: (answers: FormData) => void) {
       },
       onSubmit: (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        const answers = new FormData(event.currentTarget), found = wrongIn(rules, answers);
+        const form = event.currentTarget, answers = new FormData(form);
+        // The browser leaves out a question with choices when nothing is chosen
+        for (const name of Object.keys(rules)) if (!answers.has(name) && form.elements.namedItem(name)) answers.set(name, "");
+        const found = wrongIn(rules, answers);
         setWrong(found);
         // The keyboard goes to the first answer that needs work
-        if (found.length > 0) event.currentTarget.querySelector<HTMLElement>(`[name="${found[0]}"]`)?.focus();
+        if (found.length > 0) form.querySelector<HTMLElement>(`[name="${found[0]}"]`)?.focus();
         else send(answers);
       },
     },

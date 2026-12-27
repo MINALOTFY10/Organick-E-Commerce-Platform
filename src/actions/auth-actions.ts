@@ -2,6 +2,7 @@
 
 import { cookies, headers } from "next/headers";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { actionFailure } from "@/lib/api/action-failure";
 import { ApiError, apiSend } from "@/lib/api/client";
 import { mergeGuestCart } from "@/lib/cart/cart";
@@ -55,7 +56,8 @@ export async function signInAction(email: string, password: string, callbackUrl?
   }
 }
 
-export async function signOutAction(): Promise<void> {
+/** `to` is the page after it. */
+export async function signOutAction(to?: string): Promise<void> {
   const store = await cookies();
   const refreshToken = store.get(REFRESH_COOKIE)?.value;
 
@@ -69,6 +71,8 @@ export async function signOutAction(): Promise<void> {
   store.delete(ACCESS_COOKIE);
   store.delete(REFRESH_COOKIE);
   revalidatePath("/", "layout");
+  // Else the browser would draw the page of the account again, and that one asks for a sign-in
+  if (to) redirect(safeRedirectPath(to) ?? "/");
 }
 
 export async function signUpAction(fullName: string, email: string, password: string) {

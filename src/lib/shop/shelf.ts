@@ -7,6 +7,8 @@ import { normalise } from "./normalise";
 import { BREAKFASTS, type Goods } from "./shop-data";
 
 export interface ShelfProduct extends Goods {
+  /** Its id in the shop. The built-in shelf does not know it. */
+  id?: string;
   /** One line about it. */
   about: Text;
   category: string;

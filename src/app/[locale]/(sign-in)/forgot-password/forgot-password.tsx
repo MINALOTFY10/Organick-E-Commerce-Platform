@@ -11,7 +11,7 @@ import { Ways } from "../_parts/ways";
 export function ForgotPassword() {
   const { t } = useLang();
   return (
-    <Door title={TITLE.password} food="garlic">
+    <Door title={TITLE.password} food="olive-oil">
       <p className={s.lead}>{t(SAY.forgotText)}</p>
       <AskEmail button={SAY.sendLink} sendTo={forgotPasswordAction} />
       <Ways ways={[{ href: "/login", say: SAY.signIn }]} />

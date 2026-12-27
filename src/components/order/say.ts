@@ -19,3 +19,5 @@ export const SAY = {
 /** What the smallest order still needs. */
 export const more = (missing: string): Text => ({ en: `${missing} more`, ar: `ناقص ${missing}` });
 export const smallest = (minimum: string): Text => ({ en: `The smallest order is ${minimum}, without delivery.`, ar: `أقل طلب ${minimum} من غير التوصيل.` });
+
+export const CASH: Text = { en: "Keep the cash ready. You pay at the door.", ar: "جهّز الكاش. هتدفع على الباب." };

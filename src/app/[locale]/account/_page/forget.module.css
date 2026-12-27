@@ -1,0 +1,6 @@
+/* A small label of paper on the crate */
+.forget { display: grid; place-items: center; width: 100%; height: 100%; background: var(--pink); color: var(--blue); clip-path: polygon(0 4%, 48% 0, 100% 5%, 97% 52%, 100% 97%, 52% 100%, 3% 96%, 4% 50%); }
+.forget svg { stroke-width: 3; }
+.forget:hover { background: #fff; }
+.forget:focus-visible { background: var(--blue); color: #fff; outline: none; }
+.forget[aria-disabled] { opacity: .5; cursor: progress; }

@@ -134,8 +134,8 @@ describe("when it does not work", () => {
   it.each([
     ["silent", "The shop does not answer", null],
     ["address", "We cannot use this address", null],
-    ["signIn", "Please sign in again", "/login?callbackUrl=/en/checkout"],
-    ["unsure", "We are not sure it arrived", "/account/orders"],
+    ["signIn", "Please sign in again", "/en/login?callbackUrl=/en/checkout"],
+    ["unsure", "We are not sure it arrived", "/en/account"],
   ] as const)("%s: says it, and shows the way", async (problem, words, way) => {
     order.mockResolvedValue({ problem });
     await show([HOME]);
