@@ -26,8 +26,8 @@
 .button:active { scale: .98; }
 
 /* A solid block of ink */
-.button[data-kind="main"] { min-height: 5rem; min-width: min(100%, 26rem); padding-inline: 1rem; color: var(--paper); font-size: 2.25rem; }
-.button[data-kind="main"]:lang(ar) { font-size: 2.625rem; }
+.button[data-kind="main"] { min-height: 4.25rem; padding-inline: 2.25rem; color: var(--paper); font-size: 2rem; }
+.button[data-kind="main"]:lang(ar) { font-size: 2.375rem; }
 .button[data-kind="main"] .back { background: var(--ink); clip-path: polygon(var(--block)); }
 .button[data-kind="main"]:hover:not([data-busy], :disabled) .back { background: var(--pen); }
 /* The same print, but its bare words stay light in a dark fold. Mixed with the paper these are the blue of the titles, the dark ink and pink */
@@ -64,8 +64,9 @@
 .button:disabled .back { background: repeating-linear-gradient(1.5deg, var(--ink) 0 4px, #0000 4px 5px, var(--ink) 5px 7px, #0000 7px 10px); opacity: .28; }
 
 /* ---- Lines to write on ---- */
+/* The word stands above its line. The page puts two short fields side by side, and a long one over the whole width */
 /* minmax: a long answer in large letters must not make the field wider than its place */
-.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: .375rem 1.5rem; min-width: 0; }
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: .375rem; min-width: 0; }
 .name { color: var(--ink); font-family: var(--font-rakkas), serif; font-size: 1.875rem; line-height: 1.1; }
 .name:lang(ar) { font-size: 2.25rem; line-height: 1.35; }
 .name small { margin-inline-start: .25rem; font-family: var(--font-tajawal), sans-serif; font-size: 1rem; font-weight: 500; color: var(--pen); }
@@ -106,13 +107,14 @@ textarea.input { --line: 2.75rem; resize: vertical; min-height: calc(3 * var(--l
 .field[data-wrong] .box:has(.input:focus) .front { height: 16px; mask: var(--saw) 0 0 / 18px 16px round; }
 
 /* ---- A circle around the answer ---- */
+/* Without the float a legend is not a part of the grid */
 fieldset.field > .name { float: inline-start; }
-.choices { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-inline-start: -.75rem; }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .5rem 1rem; max-width: 42rem; margin-inline-start: -.75rem; }
 .choice, .tick { display: flex; align-items: center; min-height: 3.25rem; color: var(--pen); cursor: pointer; }
 .choice { gap: .875rem; padding-block: 1.125rem; padding-inline: 1.375rem 2.25rem; }
 .choice :is(b, small) { display: block; }
-.choice b { color: var(--ink); font-family: var(--font-rakkas), serif; font-size: 2.125rem; font-weight: 400; line-height: 1; }
-.choice b:lang(ar) { font-size: 2.375rem; line-height: 1.25; }
+.choice b { color: var(--ink); font-family: var(--font-rakkas), serif; font-size: 1.875rem; font-weight: 400; line-height: 1; }
+.choice b:lang(ar) { font-size: 2.125rem; line-height: 1.25; }
 .choice small { font-size: 1rem; line-height: 1.3; }
 .choice .front { background: var(--ink); opacity: 0; scale: 1.08; mask: var(--ring) 0 0 / 100% 100% no-repeat; }
 .choice:hover:not(:has(:disabled)) .front { opacity: .3; scale: 1; }
@@ -128,7 +130,7 @@ fieldset.field > .name { float: inline-start; }
 .dot[type="checkbox"]::before { width: 2.75rem; height: 2.75rem; margin: -.875rem 0 0 -.375rem; background: var(--pen); mask: var(--yes) 0 0 / 100% 100%; }
 .tick { gap: 1rem; font-size: 1.25rem; font-weight: 700; }
 .field[data-wrong] .dot { border-color: var(--alarm); border-width: 5px; }
-.field[data-wrong] .choices::after { content: ""; flex-basis: 100%; height: 12px; margin-inline-start: .75rem; background: var(--alarm); mask: var(--zigzag) 0 0 / 18px 12px round; }
+.field[data-wrong] .choices::after { content: ""; grid-column: 1 / -1; height: 12px; margin-inline-start: .75rem; background: var(--alarm); mask: var(--zigzag) 0 0 / 18px 12px round; }
 
 /* ---- News ---- */
 .message { display: flex; gap: .75rem; align-items: center; color: var(--pen); }
@@ -148,21 +150,8 @@ fieldset.field > .name { float: inline-start; }
 .message[data-kind="info"] .front { inset-block: auto 0; }
 
 @media (min-width: 60rem) {
-  .button[data-kind="main"] { min-height: 6rem; font-size: 2.75rem; }
-  .button[data-kind="main"]:lang(ar) { font-size: 3.125rem; }
-  /* The word and its line stand side by side, as on paper */
-  .field { grid-column: 1 / -1; grid-template-columns: fit-content(60%) minmax(0, 1fr); align-items: start; }
-  .field > :is(.hint, .error) { grid-column: 2; }
-  .field > :is(.name, .box, .choices), .input, .words { align-self: baseline; }
-  .field:has(textarea) > .name { align-self: start; }
-  .field > .tick { grid-column: 1 / -1; }
-  .name { font-size: clamp(2.5rem, 3.4vw, 3.5rem); line-height: 1; }
-  .name:lang(ar) { font-size: clamp(2.75rem, 3.7vw, 3.75rem); line-height: 1.3; }
-  .input { min-height: 4rem; font-size: 1.5rem; }
-  textarea.input { --line: 3rem; }
-  .choices { margin-inline-start: 0; }
-  .choice b { font-size: clamp(2.25rem, 2.9vw, 3rem); }
-  .choice b:lang(ar) { font-size: clamp(2.5rem, 3.1vw, 3.25rem); }
+  /* The circle of an answer reaches out over the edge, so that its dot stands under the words above it */
+  .choices { margin-inline-start: -1.375rem; }
   .message b { font-size: 2.125rem; }
   .message b:lang(ar) { font-size: 2.375rem; }
   .message[data-kind="good"] { padding-inline: 2.5rem 4.5rem; }
