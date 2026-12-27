@@ -11,12 +11,11 @@ import type { Lang } from "@/lib/shop/lang";
 import { BUILT_IN_SHELF } from "@/lib/shop/shelf";
 import { inShop } from "@/test/in-shop";
 import { Account } from "./_page/account";
-import { LOOKS } from "./_page/looks";
 import { foodIn } from "./_page/say";
 import { OrderPage } from "./orders/[order]/_page/order-page";
 
 const push = vi.hoisted(() => vi.fn());
-vi.mock("next/navigation", async (original) => ({ ...(await original<typeof import("next/navigation")>()), useRouter: () => ({ push }), usePathname: () => "/en/account", useSearchParams: () => new URLSearchParams("look=Table") }));
+vi.mock("next/navigation", async (original) => ({ ...(await original<typeof import("next/navigation")>()), useRouter: () => ({ push }), usePathname: () => "/en/account" }));
 vi.mock("@/actions/account-order-actions", () => ({ cancelOrder: vi.fn(), reorderItems: vi.fn() }));
 vi.mock("@/actions/address-actions", () => ({ deleteAddressAction: vi.fn(), saveAddressAction: vi.fn(), setDefaultAddressAction: vi.fn() }));
 vi.mock("@/actions/auth-actions", () => ({ changePasswordAction: vi.fn(), signOutAction: vi.fn() }));
@@ -30,7 +29,7 @@ const HOME = { id: "a1", fullName: "Mona Ali", phone: "01012345678", line1: "9 R
 const WORK = { ...HOME, id: "a2", line1: "3 Tahrir street", line2: null, area: "dokki", isDefault: false } as Address;
 
 const show = (part: Partial<React.ComponentProps<typeof Account>> = {}, lang: Lang = "en") =>
-  render(inShop(lang, <Account name="Mona Ali" email="mona@example.test" orders={[ORDER]} page={1} pages={1} liked={[]} addresses={[HOME, WORK]} look="Table" {...part} />));
+  render(inShop(lang, <Account name="Mona Ali" email="mona@example.test" orders={[ORDER]} page={1} pages={1} liked={[]} addresses={[HOME, WORK]} {...part} />));
 const press = (name: string | RegExp) => fireEvent.click(screen.getByRole("button", { name }));
 /** The name has its own, after the ones of the addresses. */
 const saves = () => screen.getAllByRole("button", { name: "Save it" });
@@ -46,9 +45,9 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
-describe.each(LOOKS)("the orders as %s", (look) => {
+describe("the orders", () => {
   it("say hello, where each order is, what was in it and what it cost", () => {
-    show({ look });
+    show();
     expect(screen.getByRole("heading", { level: 1 }).textContent!.replace(/\s+/g, " ").trim()).toBe("Hello, Mona");
     const order = screen.getByRole("link", { name: "On its way" });
     expect(order).toHaveAttribute("href", "/en/account/orders/o1");
@@ -59,7 +58,7 @@ describe.each(LOOKS)("the orders as %s", (look) => {
   });
 
   it("put the same food in the basket again", async () => {
-    show({ look });
+    show();
     press("The same again");
     await waitFor(() => expect(push).toHaveBeenCalledWith("/en/basket"));
     expect(reorderItems).toHaveBeenCalledWith("o1");
@@ -67,20 +66,20 @@ describe.each(LOOKS)("the orders as %s", (look) => {
 
   it("stay here when nothing of it is for sale", async () => {
     vi.mocked(reorderItems).mockResolvedValue({ success: false, message: "", status: 409 });
-    show({ look });
+    show();
     press("The same again");
     expect((await screen.findByRole("alert")).textContent).toContain("Nothing of this order is for sale any more");
     expect(push).not.toHaveBeenCalled();
   });
 
   it("show the way to the food before the first order", () => {
-    show({ look, orders: [] });
+    show({ orders: [] });
     expect(screen.getByText("Nothing ordered yet")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Look at the food" })).toHaveAttribute("href", "/en/products");
   });
 
   it("have a way to older and newer orders", () => {
-    show({ look, page: 2, pages: 3 });
+    show({ page: 2, pages: 3 });
     expect(screen.getByRole("link", { name: "Older orders" }).getAttribute("href")).toContain("page=3");
     expect(screen.getByRole("link", { name: "Newer orders" }).getAttribute("href")).toContain("page=1");
   });

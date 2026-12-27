@@ -10,22 +10,16 @@ import { useLang } from "@/lib/shop/use-lang";
 import s from "./account.module.css";
 import { Addresses } from "./addresses";
 import { Forget } from "./forget";
-import { LookSwitch } from "./look-switch";
-import type { Look } from "./looks";
+import { Orders } from "./orders";
 import { Pager } from "./pager";
 import { hello, SAY } from "./say";
-import { Table } from "./table";
-import { Tickets } from "./tickets";
 import { You } from "./you";
 
-const LOOK = { Table, Tickets };
-
-interface AccountProps { name: string; email: string; orders: PastOrder[]; page: number; pages: number; liked: ShelfProduct[]; addresses: Address[]; look: Look }
+interface AccountProps { name: string; email: string; orders: PastOrder[]; page: number; pages: number; liked: ShelfProduct[]; addresses: Address[] }
 
 /** Everything of one customer on one page: what they ordered, what they like, where they live and who they are. */
-export function Account({ name, email, orders, page, pages, liked, addresses, look }: AccountProps) {
+export function Account({ name, email, orders, page, pages, liked, addresses }: AccountProps) {
   const { t } = useLang();
-  const Orders = LOOK[look];
   return (
     <>
       <Orders title={t(hello(name.trim().split(/\s+/)[0]))} orders={orders} pager={<Pager page={page} pages={pages} />} />
@@ -37,7 +31,6 @@ export function Account({ name, email, orders, page, pages, liked, addresses, lo
           <You name={name} email={email} />
         </div>
       </Laid>
-      <LookSwitch look={look} />
     </>
   );
 }

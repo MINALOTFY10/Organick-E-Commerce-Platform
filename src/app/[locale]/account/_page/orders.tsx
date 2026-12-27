@@ -9,15 +9,15 @@ import { BUILT_IN_SHELF } from "@/lib/shop/shelf";
 import { useLang } from "@/lib/shop/use-lang";
 import { None } from "./none";
 import { foodIn } from "./say";
-import s from "./table.module.css";
+import s from "./orders.module.css";
 
-export interface OrdersProps { title: string; orders: PastOrder[]; pager: React.ReactNode }
+interface OrdersProps { title: string; orders: PastOrder[]; pager: React.ReactNode }
 
 /** On the table when there is no order with a photo. */
 const BREAD = BUILT_IN_SHELF.products.find(({ slug }) => slug === "whole-wheat-bread")!;
 
 /** Like the basket: the food of an order fills the screen, and all orders are on one slip. The order that you touch brings its food to the front. */
-export function Table({ title, orders, pager }: OrdersProps) {
+export function Orders({ title, orders, pager }: OrdersProps) {
   const { t, lang, price, number, date } = useLang();
   const fronts = orders.flatMap(({ front }) => front ?? []);
   const products = fronts.length > 0 ? fronts.filter((one, at) => fronts.findIndex(({ slug }) => slug === one.slug) === at) : [BREAD];
