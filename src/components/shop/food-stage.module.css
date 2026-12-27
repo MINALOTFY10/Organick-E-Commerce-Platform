@@ -1,5 +1,5 @@
-.food { position: absolute; inset: 0; isolation: isolate; opacity: 0; }
-.food[data-place] { opacity: 1; }
-.food[data-place="front"] { z-index: 1; }
-@media (prefers-reduced-motion: no-preference) { .food[data-place="front"] { animation: come .35s ease-out; } }
+.food { position: absolute; inset: 0; isolation: isolate; }
+/* Only made ready. Its photo loads, which it would not do with display: none */
+.food[hidden] { display: block; visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) { .food[data-front] { animation: come .35s ease-out; } }
 @keyframes come { from { opacity: 0; scale: 1.04; } }
