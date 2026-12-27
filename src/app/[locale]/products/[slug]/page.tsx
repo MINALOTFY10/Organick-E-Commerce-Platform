@@ -2,24 +2,29 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageLang } from "@/i18n/page-lang";
 import { getFromShelf } from "@/lib/api/shelf";
-import { looksFrom } from "../_parts/looks";
-import { ProductPage } from "../_pages/product-page";
+import { ProductPage } from "../_page/product-page";
+import { asScript, productData } from "./product-data";
 
-type Param = string | string[] | undefined;
-type Props = { params: Promise<{ locale: string; slug: string }>; searchParams: Promise<{ list?: Param; page?: Param }> };
+type Props = { params: Promise<{ locale: string; slug: string }> };
+
+const pathOf = (slug: string) => `products/${encodeURIComponent(slug)}`;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [lang, { slug }] = await Promise.all([pageLang(params), params]);
   const found = await getFromShelf(slug);
   if (!found) return {};
-  const { name, about } = found.product, path = `products/${encodeURIComponent(slug)}`;
+  const { name, about } = found.product, path = pathOf(slug);
   return { title: name[lang], description: about[lang], alternates: { canonical: `/${lang}/${path}`, languages: { en: `/en/${path}`, ar: `/ar/${path}` } } };
 }
 
-export default async function Page({ params, searchParams }: Props) {
-  await pageLang(params);
-  const [{ slug }, query] = await Promise.all([params, searchParams]);
+export default async function Page({ params }: Props) {
+  const [lang, { slug }] = await Promise.all([pageLang(params), params]);
   const found = await getFromShelf(slug);
   if (!found) notFound();
-  return <ProductPage {...found} looks={looksFrom(query)} />;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: asScript(productData(found.product, lang)) }} />
+      <ProductPage {...found} />
+    </>
+  );
 }

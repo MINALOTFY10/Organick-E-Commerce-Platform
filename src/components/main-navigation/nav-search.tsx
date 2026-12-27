@@ -81,7 +81,7 @@ export default function NavSearch({ onNavigate }: { onNavigate?: () => void }) {
     const trimmed = q.trim();
     if (!trimmed) return;
     pushRecent(trimmed);
-    router.push(`/products?search=${encodeURIComponent(trimmed)}`);
+    router.push(`/products?q=${encodeURIComponent(trimmed)}`);
     setQuery("");
     setSuggestions([]);
     setOpen(false);

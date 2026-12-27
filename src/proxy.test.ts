@@ -32,6 +32,11 @@ describe("the language in the address", () => {
     expect(goesTo(await visit("/?makers=Street", { "accept-language": "en" }))).toBe("/en?makers=Street");
   });
 
+  it("sends the old addresses of the products to the new ones", async () => {
+    expect(goesTo(await visit("/products?search=honey&category=Meat", { "accept-language": "ar" }))).toBe("/ar/products?search=honey&category=Meat");
+    expect(goesTo(await visit("/products/oranges", { "accept-language": "en" }))).toBe("/en/products/oranges");
+  });
+
   it("leaves an address with a language alone", async () => {
     for (const path of ["/en", "/ar", "/ar/anything"]) expect(goesTo(await visit(path)), path).toBeNull();
   });
@@ -42,7 +47,7 @@ describe("the language in the address", () => {
 });
 
 describe("pages that have no language yet", () => {
-  it.each(["/products", "/products/oranges", "/about", "/blog/one", "/designs/1", "/login", "/service/details"])("%s stays where it is", async (path) => {
+  it.each(["/about", "/blog/one", "/designs/1", "/login", "/service/details"])("%s stays where it is", async (path) => {
     expect(goesTo(await visit(path, { "accept-language": "ar" }))).toBeNull();
   });
 
@@ -78,7 +83,7 @@ describe("signing in", () => {
     expect(goesTo(await visit("/account", { cookie: `${ACCESS_COOKIE}=good` }))).toBeNull();
   });
 
-  it.each(["/ar", "/products"])("gives a renewed session to the page and to the browser (%s)", async (path) => {
+  it.each(["/ar", "/about"])("gives a renewed session to the page and to the browser (%s)", async (path) => {
     vi.mocked(refreshSession).mockResolvedValue({
       status: "refreshed",
       tokens: { accessToken: "new-access", refreshToken: "new-refresh", accessTokenExpiresAt: new Date(Date.now() + 60_000).toISOString(), refreshTokenExpiresAt: new Date(Date.now() + 600_000).toISOString() },

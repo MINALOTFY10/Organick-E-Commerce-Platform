@@ -1,10 +1,11 @@
 import { X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useId, useRef } from "react";
 import { cut } from "@/components/form/cut";
 import { Ink } from "@/components/paper/ink";
 import { OFFERS, isOffer, type Shelf, type Wish } from "@/lib/shop/shelf";
 import { useLang } from "@/lib/shop/use-lang";
-import { found, SAY } from "./say";
+import { found, SAY } from "../_parts/say";
 import s from "./finder.module.css";
 
 interface FinderProps { shelf: Shelf; wish: Wish; count: number; onChange: (part: Wish) => void }
@@ -12,6 +13,7 @@ interface FinderProps { shelf: Shelf; wish: Wish; count: number; onChange: (part
 /** The line that you write on, in the giant letters of the shop, and the kinds of food as words. */
 export function Finder({ shelf, wish, count, onChange }: FinderProps) {
   const { t, lang, number } = useLang();
+  const copy = useTranslations("shop");
   const id = useId(), line = useRef<HTMLInputElement>(null);
   const kinds = [
     { slug: undefined, name: SAY.everything },
@@ -23,7 +25,7 @@ export function Finder({ shelf, wish, count, onChange }: FinderProps) {
   return (
     <search className={s.finder}>
       <Ink className={s.blue} eager />
-      <h1 className={s.hidden}>{t(SAY.all)}</h1>
+      <h1 className={s.hidden}>{copy("allFood")}</h1>
       <form className={s.sentence} style={cut("finder")} onSubmit={(event) => { event.preventDefault(); line.current?.blur(); }}>
         <label htmlFor={id}>{t(SAY.need)}</label>
         <span className={s.line}>

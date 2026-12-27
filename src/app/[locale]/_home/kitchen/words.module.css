@@ -9,6 +9,8 @@
 .title .lift { filter: var(--lift); }
 .title h2 { position: relative; padding: calc(var(--top) + 2rem) var(--edge) calc(var(--top) + 1.25rem); font-size: var(--strip); line-height: .95; }
 .title h2:lang(ar) { padding-block: calc(var(--top) + 2.75rem) calc(var(--top) + .56em); line-height: 1.2; }
+.all { position: relative; margin: calc(-1 * var(--top) - 1.125rem) var(--edge) calc(var(--top) + .5rem); }
+.all:lang(ar) { margin-block-start: calc(-1 * var(--top) - .5em); }
 .pink { background: var(--pink); }
 .pink img { opacity: .6; }
 
@@ -54,6 +56,7 @@
 @media (min-width: 60rem) {
   .title h2 { padding-block: calc(var(--top) + 3vw) calc(var(--top) + 1.8vw); }
   .title h2:lang(ar) { padding-block: calc(var(--top) + 2.8vw) calc(var(--top) + .56em); }
+  .all { position: absolute; inset-block: var(--top); inset-inline-end: var(--edge); margin: 0; }
   .words ul { grid-template-columns: repeat(12, 1fr); }
   .words li, .words li[data-half] { --star-size: 7.4vw; --tall: 33vw; --label: 1.6vw; --price: 1vw; grid-column: span var(--columns); }
   .words li[data-low] { --star-size: 6.4vw; }

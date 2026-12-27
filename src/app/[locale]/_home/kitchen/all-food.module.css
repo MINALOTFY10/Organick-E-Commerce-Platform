@@ -1,0 +1,6 @@
+/* :where() is weak: the place that a design gives it always wins */
+:where(.link) { display: inline-flex; align-items: center; gap: .3em; min-height: 2.75rem; color: var(--blue); font-family: var(--font-rakkas), serif; font-size: 1.625rem; line-height: 1.3; text-decoration: underline .1em; text-underline-offset: .2em; }
+.link:hover { text-decoration-thickness: .17em; }
+.link svg { flex: none; width: .9em; height: .9em; stroke-width: 3; }
+.link svg:dir(rtl) { rotate: 180deg; }
+@media (min-width: 60rem) { :where(.link) { font-size: max(1.625rem, 2.4vw); } }

@@ -6,6 +6,7 @@ import { useShop } from "@/components/shop/shop-provider";
 import { Stepper } from "@/components/shop/stepper";
 import { FoodPhoto, viewOf, type View } from "./food-photo";
 import { foodOf, type FoodSlug } from "./foods";
+import { AllFood } from "./all-food";
 import { Title } from "./title";
 import s from "./sheets.module.css";
 
@@ -84,7 +85,7 @@ export function Sheets() {
     <section className={s.sheets} style={{ ...laidEdges(19, 1), ...JOIN } as React.CSSProperties}>
       <div className={s.lift}><div className={s.white} /></div>
       <div className={s.all}>
-        <div className={s.title} data-tone="pink"><Torn seed={2}><Ink className={s.ink} sizes="40rem" /><Title /></Torn></div>
+        <div className={s.title} data-tone="pink"><Torn seed={2}><Ink className={s.ink} sizes="40rem" /><Title /><AllFood className={s.food} /></Torn></div>
         <ul>{SHEETS.map((sheet, at) => <SheetOf key={sheet.slug} sheet={sheet} seed={at + 3} />)}</ul>
       </div>
     </section>

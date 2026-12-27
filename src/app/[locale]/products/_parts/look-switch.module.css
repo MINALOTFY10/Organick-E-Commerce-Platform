@@ -1,3 +1,0 @@
-.switch { position: fixed; z-index: 6; inset-block-end: calc(var(--bar, 0px) + .75rem); inset-inline-start: .75rem; direction: ltr; display: flex; background: #000; color: #fff; font-size: .875rem; font-weight: 700; }
-.switch a { padding: .5rem .75rem; }
-.switch a[aria-current] { background: #fff; color: #000; outline: 2px solid #000; }

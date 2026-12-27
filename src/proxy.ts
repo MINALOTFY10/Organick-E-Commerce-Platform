@@ -19,7 +19,7 @@ const PRIVATE_PAGES = ["/account", "/admin", "/checkout", "/profile"];
 
 /** Pages from before the new design. They are in English only and have no language in their address. */
 const OLD_PAGES = [
-  "/about", "/account", "/admin", "/blog", "/checkout", "/contact", "/designs", "/forgot-password", "/login", "/products", "/profile",
+  "/about", "/account", "/admin", "/blog", "/checkout", "/contact", "/designs", "/forgot-password", "/login", "/profile",
   "/register", "/reset-password", "/service", "/thankyou", "/unauthorized", "/verify-email",
 ];
 

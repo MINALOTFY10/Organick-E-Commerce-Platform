@@ -43,11 +43,9 @@
   .crate img { transition: scale .4s cubic-bezier(.2, .7, .2, 1); }
   .crate:hover img { scale: 1.05; }
 }
+/* On a wide screen all stand in one row, so all lie under the paper above and below */
 @media (max-width: 59.99rem) {
-  .place[data-first~="phone"] { --over: calc(.75 * var(--lap)); }
-  .place[data-last~="phone"] { --under: calc(.75 * var(--lap)); }
+  .place[data-first] { --over: calc(.75 * var(--lap)); }
+  .place[data-last] { --under: calc(.75 * var(--lap)); }
 }
-@media (min-width: 60rem) {
-  .place[data-first~="wide"] { --over: calc(.75 * var(--lap)); }
-  .place[data-last~="wide"] { --under: calc(.75 * var(--lap)); }
-}
+@media (min-width: 60rem) { .place { --over: calc(.75 * var(--lap)); --under: calc(.75 * var(--lap)); } }

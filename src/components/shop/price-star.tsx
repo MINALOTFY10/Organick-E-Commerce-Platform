@@ -3,7 +3,7 @@ import { Minus, Plus } from "lucide-react";
 import { useRef } from "react";
 import type { Goods } from "@/lib/shop/shop-data";
 import { useLang } from "@/lib/shop/use-lang";
-import { useOrder } from "@/components/shop/use-order";
+import { useOrder } from "./use-order";
 import s from "./price-star.module.css";
 
 /** The price sticker. Press it to take one. Then it shows how many you have. */

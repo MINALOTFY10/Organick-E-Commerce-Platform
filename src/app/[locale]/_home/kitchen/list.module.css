@@ -23,6 +23,7 @@
 .panel h2:lang(ar) { font-size: 11vw; line-height: 1.1; }
 
 .list ul { position: relative; padding-inline: var(--edge); }
+.all { position: relative; margin: .75rem var(--edge) 0; }
 .list li { display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 4.5rem; }
 .list h3 { grid-row: 1; grid-column: 1; font-size: 8.4vw; line-height: 1; }
 .list h3:lang(ar) { font-size: 9vw; line-height: 1.35; }

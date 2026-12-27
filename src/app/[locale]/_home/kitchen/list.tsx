@@ -7,6 +7,7 @@ import { useShop } from "@/components/shop/shop-provider";
 import { Stepper } from "@/components/shop/stepper";
 import { FoodPhoto, viewOf, type View } from "./food-photo";
 import { foodOf, type FoodSlug } from "./foods";
+import { AllFood } from "./all-food";
 import { Title } from "./title";
 import s from "./list.module.css";
 
@@ -91,6 +92,7 @@ export function List() {
           </div>
         </div>
         <ul>{ITEMS.map(({ slug }, at) => <Row key={slug} slug={slug} seed={31 + at * 17} shown={slug === shown} onShow={() => setShown(slug)} />)}</ul>
+        <AllFood className={s.all} />
       </div>
     </section>
   );

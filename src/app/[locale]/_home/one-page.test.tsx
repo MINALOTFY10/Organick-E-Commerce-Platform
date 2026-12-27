@@ -8,7 +8,7 @@ import { ORANGES_DESIGNS } from "./oranges/designs";
 import { laidEdges } from "@/components/paper/laid";
 import { Home } from "./home";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
+vi.mock("next/navigation", async (original) => ({ ...(await original<typeof import("next/navigation")>()), useRouter: () => ({ refresh: vi.fn() }) }));
 
 /** The heights of an edge in hundredths of the screen's width, from left to right. The last two points are the foot of the sheet. */
 const heights = (edge: string) => edge.split(", ").slice(0, -2).map((point) => Number(/\+ (-?[\d.]+)vw/.exec(point)![1]));

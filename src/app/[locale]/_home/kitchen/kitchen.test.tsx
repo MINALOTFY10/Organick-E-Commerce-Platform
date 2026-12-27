@@ -25,6 +25,11 @@ describe.each(KITCHEN_DESIGNS)("the %s design", (design) => {
     expect(PLACES[design].map(({ slug }) => slug).toSorted()).toEqual(SLUGS.toSorted());
   });
 
+  it("has a way to all the food", () => {
+    show(design);
+    expect(screen.getByRole("link", { name: "All our food" })).toHaveAttribute("href", "/en/products");
+  });
+
   it("shows the price of the shop, and no plus on what is sold out", () => {
     const { goods } = withoutGoods("tomatoes");
     render(inShop("en", <Kitchen design={design} />, { shop: { goods: { ...goods!, "forest-honey": { ...goods!["forest-honey"], price: 199 } } } }));

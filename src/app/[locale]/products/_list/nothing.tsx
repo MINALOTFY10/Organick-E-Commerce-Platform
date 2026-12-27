@@ -2,7 +2,7 @@ import { Button } from "@/components/form/button";
 import { useLang } from "@/lib/shop/use-lang";
 import { Ink } from "@/components/paper/ink";
 import { Laid } from "@/components/paper/laid";
-import { SAY } from "./say";
+import { SAY } from "../_parts/say";
 import s from "./nothing.module.css";
 
 /** No food fits the search. */

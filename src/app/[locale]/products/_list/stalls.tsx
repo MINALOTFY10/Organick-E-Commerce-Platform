@@ -9,13 +9,11 @@ import { useLang } from "@/lib/shop/use-lang";
 import { FoodPicture, isPale } from "../_parts/food-picture";
 import { SAY } from "../_parts/say";
 import { Was } from "../_parts/tag";
-import { useHref } from "../_parts/use-href";
 import s from "./stalls.module.css";
 
 /** One stall fills the screen: its food, its name in giant letters, and its torn price list. Press a line and that food comes to the front. */
 function Stall({ category, products, seed }: { category: Category; products: ShelfProduct[]; seed: number }) {
   const { t, price } = useLang();
-  const hrefOf = useHref();
   // The last one is in front. The one before it stays under it until its photo is there
   const [chosen, setChosen] = useState<string[]>([]);
   const [pointedAt, setPointedAt] = useState<string[]>([]);
@@ -43,7 +41,7 @@ function Stall({ category, products, seed }: { category: Category; products: She
               {product === front && (
                 <p>
                   {t(product.about)} {product.size && <span>{t(product.size)}.</span>} <Was product={product} />
-                  <Link href={hrefOf(product.slug)} aria-label={`${t(SAY.about)}: ${t(product.name)}`}>{t(SAY.about)}</Link>
+                  <Link href={`/products/${product.slug}`} aria-label={`${t(SAY.about)}: ${t(product.name)}`}>{t(SAY.about)}</Link>
                 </p>
               )}
             </li>

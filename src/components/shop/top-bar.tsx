@@ -17,7 +17,7 @@ export function TopBar() {
   const { t, number } = useLang();
   const copy = useTranslations("shop");
   const { area } = useOrder();
-  const isHome = usePathname() === "/";
+  const pathname = usePathname(), isHome = pathname === "/";
   return (
     <header className={s.bar}>
       <div className={s.sheet} style={EDGES} aria-hidden>
@@ -25,6 +25,7 @@ export function TopBar() {
         <Ink className={s.paper} eager />
       </div>
       <Link href="/" className={s.logo}>{copy("brand")}</Link>
+      <Link href="/products" className={s.food} aria-current={pathname === "/products" ? "page" : undefined}>{copy("food")}</Link>
       {/* A plain link on the home page, so that it only scrolls */}
       <Link href={isHome ? "#map" : "/#map"} className={s.area} aria-label={`${copy("deliverTo")}: ${t(area.name)}`}>
         <MapPin size={20} aria-hidden /> <span>{t(area.name)}</span> <small>{number(area.minutes)} {copy("minutes")}</small>

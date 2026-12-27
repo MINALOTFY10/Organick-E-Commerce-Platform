@@ -29,11 +29,12 @@
 .words > :last-child { width: max-content; }
 
 .sheets .title, .sheets [data-beside], .sheets li:last-child { grid-column: span 2; }
-.sheets .title { --tall: 46vw; --over: var(--top); }
+.sheets .title { --tall: calc(43vw + 3rem); --over: var(--top); }
 .sheets [data-beside], .sheets li:last-child { --tall: 66vw; }
 .sheets li:last-child { --past: var(--top); }
-.title h2 { position: absolute; inset-inline: calc(var(--start) + var(--edge)); inset-block: var(--over) 0; display: grid; align-content: center; color: var(--blue); font-size: 15vw; line-height: .9; }
+.title h2 { position: absolute; inset-inline: calc(var(--start) + var(--edge)); inset-block: var(--over) 2.5rem; display: grid; align-content: center; color: var(--blue); font-size: 15vw; line-height: .9; }
 .title h2:lang(ar) { font-size: 18vw; line-height: 1.1; }
+.food { position: absolute; inset-inline-start: calc(var(--start) + var(--edge)); inset-block-end: calc(var(--join) + .25rem); }
 
 @media (max-width: 59.99rem) {
   /* The sheets at the side of the page. Their words begin where all words begin */
@@ -50,7 +51,8 @@
   .sheets li:nth-child(4n + 2) { --end: calc(var(--join) + var(--out)); }
   .sheets .title { grid-column: span 4; }
   .sheets [data-beside] { grid-column: span 5; }
-  .title h2, .title h2:lang(ar) { inset-inline: calc(var(--start) + var(--edge)) auto; width: 27vw; font-size: 8vw; }
+  .title h2, .title h2:lang(ar) { inset-inline: calc(var(--start) + var(--edge)) auto; inset-block-end: 0; width: 27vw; font-size: 8vw; }
+  .food { inset-block-end: calc(var(--join) + 2vw); }
   .words { inset-block-start: calc(1.9vw + var(--join) + 1.5 * var(--over)); }
   .words h3, .words h3:lang(ar) { font-size: 4.2vw; }
   .words h3:lang(ar) { line-height: .98; }

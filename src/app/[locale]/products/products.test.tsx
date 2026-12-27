@@ -4,9 +4,8 @@ import type { Lang } from "@/lib/shop/lang";
 import { FOOD_PHOTOS } from "@/lib/shop/food-photos";
 import { BUILT_IN_SHELF, type Shelf } from "@/lib/shop/shelf";
 import { inShop } from "@/test/in-shop";
-import { LISTS, type Looks } from "../_parts/looks";
-import { ProductPage } from "../_pages/product-page";
-import { Products } from "./products";
+import { ProductPage } from "./_page/product-page";
+import { Products } from "./_list/products";
 
 vi.mock("next/navigation", async (original) => ({
   ...(await original<typeof import("next/navigation")>()),
@@ -23,19 +22,19 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-const show = (list: Looks["list"], lang: Lang = "en", shelf: Shelf = BUILT_IN_SHELF) => render(inShop(lang, <Products shelf={shelf} looks={{ list, page: "Full" }} />));
+const show = (lang: Lang = "en", shelf: Shelf = BUILT_IN_SHELF) => render(inShop(lang, <Products shelf={shelf} />));
 const names = () => screen.queryAllByRole("heading", { level: 3 }).map((one) => one.textContent!.trim());
 const line = () => screen.getByRole("textbox");
 
-describe.each(LISTS)("the list %s", (list) => {
+describe("the list", () => {
   it("shows everything first, in groups", () => {
-    show(list);
+    show();
     expect(names()).toHaveLength(36);
     expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(9);
   });
 
   it("finds food while you write, and says how much it found", async () => {
-    show(list);
+    show();
     fireEvent.change(line(), { target: { value: "strawberry" } });
     await waitFor(() => expect(names()).toEqual(["Strawberries", "Strawberry jam"]));
     expect(screen.getAllByRole("status")[0].textContent).toBe("2 things");
@@ -43,7 +42,7 @@ describe.each(LISTS)("the list %s", (list) => {
   });
 
   it("finds Arabic names, also with another letter form", async () => {
-    show(list, "ar");
+    show("ar");
     fireEvent.change(line(), { target: { value: "فراوله" } });
     await waitFor(() => expect(names()).toEqual(["فراولة", "مربى فراولة"]));
     expect(screen.getAllByRole("status")[0].textContent).toBe("حاجتين");
@@ -51,13 +50,13 @@ describe.each(LISTS)("the list %s", (list) => {
 
   it("begins with the search in the address", () => {
     window.history.replaceState(null, "", "/en/products?q=egg&in=dairy-and-eggs");
-    show(list);
+    show();
     expect(names()).toHaveLength(5);
     expect(screen.getByRole("button", { name: "Dairy and eggs" }).getAttribute("aria-pressed")).toBe("true");
   });
 
   it("does not leave you alone when nothing fits", async () => {
-    show(list);
+    show();
     fireEvent.change(line(), { target: { value: "kushari" } });
     fireEvent.click(await screen.findByRole("button", { name: "Show everything" }));
     await waitFor(() => expect(names()).toHaveLength(36));
@@ -65,7 +64,7 @@ describe.each(LISTS)("the list %s", (list) => {
 
   it("has one button that puts each food in the order", async () => {
     window.history.replaceState(null, "", "/en/products?q=garlic");
-    show(list);
+    show();
     const group = screen.getByRole("group", { name: "Garlic" });
     fireEvent.click(within(group).getByRole("button"));
     expect(await within(group).findByRole("button", { name: "One less: Garlic" })).toBeTruthy();
@@ -74,14 +73,14 @@ describe.each(LISTS)("the list %s", (list) => {
   it("does not sell what is sold out", () => {
     const products = BUILT_IN_SHELF.products.map((one) => ({ ...one, soldOut: true }));
     window.history.replaceState(null, "", "/en/products?q=garlic");
-    show(list, "en", { ...BUILT_IN_SHELF, products });
+    show("en", { ...BUILT_IN_SHELF, products });
     expect(within(screen.getByRole("group", { name: "Garlic" })).getByText("Sold out")).toBeTruthy();
   });
 });
 
 it("a stall keeps the photo in front until the next one is there", () => {
   window.history.replaceState(null, "", "/en/products?in=fruit");
-  const { container } = show("Stalls");
+  const { container } = show();
   const food = BUILT_IN_SHELF.products.filter(({ category }) => category === "fruit").map(({ slug }) => FOOD_PHOTOS[slug].id);
   const photos = () => [...container.querySelectorAll("img")].map((one) => food.find((id) => one.src.includes(id))).filter(Boolean);
   const [first, ...rest] = photos();
@@ -95,10 +94,10 @@ it("a stall keeps the photo in front until the next one is there", () => {
   expect(screen.getByRole("button", { name: "Oranges" }).getAttribute("aria-expanded")).toBe("true");
 });
 
-describe.each(["Full", "Half"] as const)("the page %s", (page) => {
+describe("the page of a product", () => {
   const open = (slug: string, lang: Lang = "en") => {
     const product = BUILT_IN_SHELF.products.find((one) => one.slug === slug)!;
-    return render(inShop(lang, <ProductPage product={{ ...product, maker: "farid" }} shelf={BUILT_IN_SHELF} looks={{ list: "Wall", page }} />));
+    return render(inShop(lang, <ProductPage product={{ ...product, maker: "farid" }} shelf={BUILT_IN_SHELF} />));
   };
 
   it("says what it is, what it costs, who makes it and when it comes", () => {

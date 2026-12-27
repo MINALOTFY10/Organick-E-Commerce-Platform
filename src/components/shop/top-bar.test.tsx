@@ -48,6 +48,15 @@ describe("the top bar", () => {
     expect(goesTo("Organick")).toBe("/en");
   });
 
+  it("goes to all the food, and says when you are there", () => {
+    const { rerender } = render(inShop("ar", <ShopFrame>page</ShopFrame>));
+    expect(goesTo("الأكل")).toBe("/ar/products");
+    expect(screen.getByRole("link", { name: "الأكل" })).not.toHaveAttribute("aria-current");
+    address.pathname = "/ar/products";
+    rerender(inShop("ar", <ShopFrame>page</ShopFrame>));
+    expect(screen.getByRole("link", { name: "الأكل" })).toHaveAttribute("aria-current", "page");
+  });
+
   it("shows the area of the order", () => {
     const shop = inShop("ar", <ShopFrame>page</ShopFrame>);
     orderStore.change((order) => ({ ...order, area: "maadi" }));

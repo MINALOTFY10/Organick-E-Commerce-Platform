@@ -2,7 +2,6 @@
 import type { Text } from "@/lib/shop/lang";
 
 export const SAY = {
-  all: { en: "All our food", ar: "كل الأكل" },
   need: { en: "I need", ar: "محتاج" },
   something: { en: "something fresh", ar: "حاجة طازة" },
   clear: { en: "Start again", ar: "ابدأ من الأول" },

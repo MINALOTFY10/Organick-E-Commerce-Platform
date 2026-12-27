@@ -1,0 +1,14 @@
+.more { position: relative; background: linear-gradient(transparent calc(1.5 * var(--lap)), var(--deep) 0); overflow-x: clip; margin-block-start: calc(-1 * var(--lap)); }
+/* The title lies over the slip above it and over the crates below it. Its tears run around the middle of --lap */
+.title { --top: calc(var(--lap) / 2); --bottom: calc(100% - var(--lap) / 2); position: relative; z-index: 2; margin-block: calc(-1 * var(--lap)); color: var(--pink); pointer-events: none; }
+.lift, .sheet { position: absolute; inset: 0; }
+.lift { filter: var(--lift); }
+.sheet { background: #fff; }
+.ink { background: var(--blue); }
+.ink img { opacity: .75; }
+.title h2 { position: relative; padding: calc(var(--top) + 1.75rem) var(--edge) calc(var(--top) + 1.125rem); font-size: calc(1.25 * var(--strip)); line-height: .95; }
+.title h2:lang(ar) { padding-block: calc(var(--top) + 1.25rem) calc(var(--top) + .3em); line-height: 1.2; }
+@media (min-width: 60rem) {
+  .title h2 { padding-block: calc(var(--top) + 2.4vw) calc(var(--top) + 1.4vw); }
+  .title h2:lang(ar) { padding-block: calc(var(--top) + 1.4vw) calc(var(--top) + .15em); }
+}
