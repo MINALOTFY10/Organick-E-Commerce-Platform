@@ -4,8 +4,8 @@ import { Ink } from "@/components/paper/ink";
 import type { Maker, MakerId } from "@/lib/shop/makers";
 import { useLang } from "@/lib/shop/use-lang";
 import { STORIES } from "../../_home/makers/stories";
-import { PosterLink } from "../_parts/maker-poster";
-import { SAY } from "../_parts/say";
+import { PosterLink } from "./maker-poster";
+import { SAY } from "./say";
 import s from "./makers-posters.module.css";
 
 /** A wall of posters, each as wide as the screen. The paper changes sides from one to the next. */

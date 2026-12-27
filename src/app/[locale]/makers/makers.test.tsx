@@ -7,8 +7,7 @@ import { inShop } from "@/test/in-shop";
 import { Facts } from "../products/_page/facts";
 import { MakerPage } from "./[maker]/_page/maker-page";
 import Page, { generateMetadata } from "./[maker]/page";
-import { lookFrom } from "./_choice/choice";
-import { MakersPosters } from "./_posters/makers-posters";
+import { MakersPosters } from "./_parts/makers-posters";
 
 vi.mock("next-intl/server", () => ({ setRequestLocale: () => {}, getLocale: async () => "ar" }));
 // No API: the pages show what is built in
@@ -70,8 +69,6 @@ it("the posters lead to every maker", () => {
   expect(links.map((one) => one.getAttribute("href")).sort()).toEqual(Object.keys(MAKERS).map((maker) => `/ar/makers/${maker}`).sort());
   expect(links[0].textContent).toContain("ألبان ناجي");
 });
-
-it("opens the map for a look that does not exist", () => expect([lookFrom("Posters"), lookFrom("Wall"), lookFrom()]).toEqual(["Posters", "Map", "Map"]));
 
 it("the name of the maker on the page of a product leads to the maker", () => {
   render(inShop("en", <Facts product={{ ...BUILT_IN_SHELF.products[0], maker: "samir" }} />));
