@@ -1,3 +1,5 @@
+import type { Text } from "@/lib/shop/lang";
+
 /**
  * The basket in the browser. It shows a change at once and tells the shop after that, one change at a time.
  * The shop's answer is the truth: what it refuses goes back. This tab remembers the basket, so that another page or language shows it at once.
@@ -5,6 +7,8 @@
 
 export interface Line {
   slug: string;
+  /** From the shop. It is needed for food that the shop does not sell any more. */
+  name?: Text;
   quantity: number;
   price: number;
   /** False when the shop does not have so many any more. It costs nothing then. */
@@ -13,7 +17,12 @@ export interface Line {
 
 export type Problem = "soldOut" | "notSaved";
 
-export interface BasketState { lines: Line[]; problem: Problem | null }
+export interface BasketState {
+  lines: Line[];
+  problem: Problem | null;
+  /** If the shop has told what is in the basket. Before that, an empty basket may only be one that is not here yet. */
+  shop: "waiting" | "answered" | "silent";
+}
 
 /** Both fail when the shop cannot be reached. */
 export interface BasketServer {
@@ -25,7 +34,7 @@ export interface BasketServer {
 const KEY = "og_basket";
 const PROBLEM_MS = 6_000;
 const LEAVING_MS = 300;
-const EMPTY: BasketState = { lines: [], problem: null };
+const EMPTY: BasketState = { lines: [], problem: null, shop: "waiting" };
 
 const isLine = (value: unknown): value is Line => {
   const line = value as Line | null;
@@ -47,6 +56,12 @@ function remembered(): { saved: Line[]; waiting: Line[] } {
 const withLine = (lines: Line[], line: Line) =>
   lines.some(({ slug }) => slug === line.slug) ? lines.map((old) => (old.slug === line.slug ? line : old)) : [...lines, line];
 
+/** The shop gives its lines in any order. On the page every food keeps its place, and a new one comes last. */
+function inPlace(lines: Line[], before: Line[]): Line[] {
+  const place = ({ slug }: Line) => { const at = before.findIndex((line) => line.slug === slug); return at < 0 ? before.length : at; };
+  return [...lines].sort((a, b) => place(a) - place(b));
+}
+
 export function createBasket(server: BasketServer) {
   const listeners = new Set<() => void>();
   /** What the shop said last. */
@@ -55,9 +70,10 @@ export function createBasket(server: BasketServer) {
   let waiting: Line[] = [];
   let state: BasketState | null = null;
   let busy = false;
+  let shop: BasketState["shop"] = "waiting";
   let forget: ReturnType<typeof setTimeout> | undefined;
 
-  const merge = (problem: Problem | null): BasketState => ({ lines: waiting.reduce(withLine, saved).filter(({ quantity }) => quantity > 0), problem });
+  const merge = (problem: Problem | null): BasketState => ({ lines: waiting.reduce(withLine, saved).filter(({ quantity }) => quantity > 0), problem, shop });
 
   function read(): BasketState {
     if (!state) {
@@ -83,7 +99,8 @@ export function createBasket(server: BasketServer) {
     let problem = read().problem;
     try {
       const { lines, soldOut } = await server.put(change.slug, change.quantity);
-      saved = lines;
+      saved = inPlace(lines, read().lines);
+      shop = "answered";
       if (soldOut) problem = "soldOut";
     } catch {
       // The browser also ends the question when the visitor leaves the page. Then this moment never passes, and the next page asks again
@@ -100,11 +117,13 @@ export function createBasket(server: BasketServer) {
     busy = true;
     if (ask && waiting.length === 0) {
       try {
-        saved = await server.read();
-        show(read().problem);
+        saved = inPlace(await server.read(), read().lines);
+        shop = "answered";
       } catch {
         // The last known basket stays on the page
+        shop = "silent";
       }
+      show(read().problem);
     }
     while (waiting.length > 0) await send(waiting[0]);
     busy = false;

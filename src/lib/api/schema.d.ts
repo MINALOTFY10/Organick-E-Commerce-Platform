@@ -3859,6 +3859,7 @@ export interface components {
             governorate: string;
             postalCode: null | string;
             isDefault: boolean;
+            area: null | string;
         };
         AddressRequest: {
             fullName: string;
@@ -3868,6 +3869,7 @@ export interface components {
             city: string;
             governorate: string;
             postalCode: null | string;
+            area?: null | string;
         };
         AdjustStockRequest: {
             /** Format: int32 */
@@ -4039,6 +4041,7 @@ export interface components {
             governorate: string;
             postalCode: null | string;
             isDefault: boolean;
+            area?: null | string;
         };
         CreateBlogCommand: {
             slug: null | string;
@@ -4455,6 +4458,7 @@ export interface components {
             city: string;
             governorate: string;
             postalCode: null | string;
+            area?: null | string;
         };
         StockResponse: {
             /** Format: int32 */

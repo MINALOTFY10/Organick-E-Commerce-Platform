@@ -5,10 +5,10 @@ import { Laid } from "@/components/paper/laid";
 import type { Shelf, ShelfProduct } from "@/lib/shop/shelf";
 import { useLang } from "@/lib/shop/use-lang";
 import { PriceStar } from "@/components/shop/price-star";
-import { FoodPicture, isPaleAtFoot, isPrint } from "../_parts/food-picture";
+import { FoodPicture, isPaleAtFoot, isPrint } from "@/components/shop/food-picture";
 import { Back } from "./back";
 import { Facts, TakeIt } from "./facts";
-import { letterSize, linesOf } from "./giant-name";
+import { letterSize, linesOf } from "@/components/shop/giant-name";
 import { More } from "./more";
 import s from "./product-page.module.css";
 

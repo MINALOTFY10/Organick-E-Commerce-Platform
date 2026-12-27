@@ -79,6 +79,17 @@ describe("signing in", () => {
     expect(goesTo(await visit("/account/orders?page=2"))).toBe("/login?callbackUrl=%2Faccount%2Forders%3Fpage%3D2");
   });
 
+  it("asks before the checkout and the page after it, in both languages", async () => {
+    expect(goesTo(await visit("/ar/checkout"))).toBe("/login?callbackUrl=%2Far%2Fcheckout");
+    expect(goesTo(await visit("/en/thanks/o-1"))).toBe("/login?callbackUrl=%2Fen%2Fthanks%2Fo-1");
+    expect(goesTo(await visit("/checkout"))).toBe("/login?callbackUrl=%2Fcheckout");
+    expect(goesTo(await visit("/ar/basket"))).toBeNull();
+  });
+
+  it("gives the old address of the checkout a language after signing in", async () => {
+    expect(goesTo(await visit("/checkout", { cookie: `${ACCESS_COOKIE}=good`, "accept-language": "ar" }))).toBe("/ar/checkout");
+  });
+
   it("lets a signed-in visitor through", async () => {
     expect(goesTo(await visit("/account", { cookie: `${ACCESS_COOKIE}=good` }))).toBeNull();
   });

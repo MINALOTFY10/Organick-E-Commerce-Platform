@@ -3,9 +3,9 @@ import { Link } from "@/i18n/navigation";
 import type { ShelfProduct } from "@/lib/shop/shelf";
 import { useLang } from "@/lib/shop/use-lang";
 import { PriceStar } from "@/components/shop/price-star";
-import { FoodPicture, isPaleAtFoot, isPrint, type Frame } from "../_parts/food-picture";
+import { FoodPicture, isPaleAtFoot, isPrint, type Frame } from "@/components/shop/food-picture";
 import { Was } from "../_parts/tag";
-import { letterSize, linesOf } from "./giant-name";
+import { letterSize, linesOf } from "@/components/shop/giant-name";
 import s from "./crate.module.css";
 
 export interface Place {

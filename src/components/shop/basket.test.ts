@@ -64,7 +64,7 @@ describe("the basket", () => {
     const { server, questions } = shelf(), basket = createBasket(server);
     basket.set(line("oranges", 1));
     await questions[0].fail();
-    await vi.waitFor(() => expect(basket.read()).toEqual({ lines: [], problem: "notSaved" }));
+    await vi.waitFor(() => expect(basket.read()).toMatchObject({ lines: [], problem: "notSaved" }));
     basket.set(line("oranges", 1));
     expect(basket.read().problem).toBeNull();
   });
@@ -87,6 +87,17 @@ describe("the basket", () => {
     expect(basket.read().lines).toEqual([line("bread", 2, 45)]);
   });
 
+  it("knows if an empty basket is really empty", async () => {
+    const { server, questions } = shelf(), basket = createBasket(server);
+    basket.refresh();
+    expect(basket.read()).toMatchObject({ lines: [], shop: "waiting" });
+    await questions[0].fail();
+    expect(basket.read()).toMatchObject({ lines: [], shop: "silent" });
+    basket.refresh();
+    await questions[1].answer();
+    expect(basket.read()).toMatchObject({ lines: [], shop: "answered" });
+  });
+
   it("keeps a change that is made while the page still asks", async () => {
     const { server, questions } = shelf([line("bread", 2)]), basket = createBasket(server);
     basket.refresh();
@@ -95,6 +106,20 @@ describe("the basket", () => {
     expect(amounts(basket)).toEqual({ bread: 2, oranges: 1 });
     await questions[1].answer();
     expect(amounts(basket)).toEqual({ bread: 2, oranges: 1 });
+  });
+
+  it("keeps every food in its place, whatever order the shop gives", async () => {
+    // The shop puts the line that changed last at the end
+    const { server, questions } = shelf([line("bread", 1), line("oranges", 1), line("eggs", 1)]), basket = createBasket(server);
+    basket.refresh();
+    await questions[0].answer();
+    basket.set(line("bread", 2));
+    await questions[1].answer();
+    basket.set(line("honey", 1));
+    await questions[2].answer();
+    basket.set(line("oranges", 3));
+    await questions[3].answer();
+    expect(basket.read().lines.map(({ slug }) => slug)).toEqual(["bread", "oranges", "eggs", "honey"]);
   });
 
   it("removes a line at zero", async () => {
@@ -116,7 +141,7 @@ describe("the next page in this tab", () => {
     expect(amounts(after)).toEqual({ oranges: 2 });
     after.refresh();
     await second.questions[0].fail();
-    expect(after.read()).toEqual({ lines: [line("oranges", 2)], problem: null });
+    expect(after.read()).toEqual({ lines: [line("oranges", 2)], problem: null, shop: "silent" });
   });
 
   it("sends a change again that the page before could not finish", async () => {

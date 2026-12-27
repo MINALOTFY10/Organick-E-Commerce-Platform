@@ -1,0 +1,31 @@
+.checkout { position: relative; }
+.where { position: relative; isolation: isolate; padding: 1.25rem var(--edge) calc(var(--lap) + 2.5rem); }
+.pink, .blue { z-index: -1; }
+.pink { background: var(--pink); }
+.pink img { opacity: .6; }
+/* The area is as large as its number of letters allows, so nobody orders to the wrong one */
+.where h1 { --most: 24vw; --wide: calc(100vw - 2 * var(--edge)); margin-block-end: 1.25rem; font-size: min(var(--most), calc(var(--wide) / var(--letters))); line-height: 1; white-space: nowrap; }
+.where h1:lang(ar) { line-height: 1.35; }
+.questions { display: grid; gap: 1.75rem; }
+
+.pay { --top: calc(var(--lap) / 2); position: relative; isolation: isolate; display: grid; gap: 1.25rem; margin-block-start: calc(-1 * var(--lap)); padding: calc(var(--lap) + 2rem) var(--edge) calc(var(--lap) + 2.5rem); color: var(--pink); }
+.shadow { position: absolute; z-index: -1; inset: 0; filter: var(--lift); }
+.white { position: absolute; inset: 0; background: #fff; clip-path: polygon(var(--sheet)); }
+.blue { background: var(--blue); clip-path: polygon(var(--print)); }
+.cash { color: #fff; font-size: var(--lead); font-weight: 700; }
+.way { color: #fff; font-weight: 700; text-decoration: underline 3px; text-underline-offset: .25em; }
+
+@media (min-width: 60rem) {
+  .checkout { display: grid; grid-template-columns: 1fr 34vw; min-height: calc(100svh - 4.5rem + var(--lap)); }
+  .where { padding-block: 2vw calc(var(--lap) + 3vw); padding-inline-end: 3.5vw; }
+  .where h1 { --most: 13vw; --wide: calc(66vw - var(--edge) - 3.5vw); margin-block-end: 1.5vw; }
+  .where h1:lang(ar) { --most: 12vw; }
+  .questions { grid-template-columns: 1fr 1fr; gap: 1.75rem 2.5rem; align-items: start; }
+  .across { grid-column: 1 / -1; }
+  .pay { align-content: start; margin-block-start: 0; padding: 3vw var(--edge) calc(var(--lap) + 3vw) 3.5vw; }
+  .pay:dir(rtl) { padding-inline: 3.5vw var(--edge); }
+  .white { clip-path: polygon(var(--side-sheet)); }
+  .blue { clip-path: polygon(var(--side-print)); }
+  /* The tear is drawn for the left side */
+  .pay:dir(rtl) :is(.white, .blue) { scale: -1 1; }
+}

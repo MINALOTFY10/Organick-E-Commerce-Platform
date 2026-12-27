@@ -5,9 +5,6 @@
 .lift { position: absolute; z-index: -2; inset: 0 0 auto; height: calc(3 * var(--lap)); filter: var(--lift); }
 .white { position: absolute; inset: 0; background: #fff; clip-path: var(--edge-white); }
 .photos { position: absolute; z-index: -1; inset: 0; background: var(--deep); clip-path: var(--edge-photo); }
-.photos > div { position: absolute; inset: 0; isolation: isolate; opacity: 0; }
-.photos > div[data-place] { opacity: 1; }
-.photos > div[data-place="front"] { z-index: 1; }
 .stall h2 { min-height: 62vw; padding: 1rem var(--edge) 0; color: #fff; font-size: 21vw; line-height: .9; filter: drop-shadow(0 .05em .12em #070b2eb3); }
 .stall h2:lang(ar) { line-height: 1.2; }
 .stall[data-pale] h2 { color: var(--blue); filter: none; }
@@ -42,7 +39,5 @@
   .slip li p { font-size: 1.125rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .photos > div[data-place="front"] { animation: come .35s ease-out; }
   .slip h3 svg { transition: rotate .2s; }
 }
-@keyframes come { from { opacity: 0; scale: 1.04; } }

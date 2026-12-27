@@ -1,0 +1,22 @@
+.title { position: relative; isolation: isolate; padding: 1.25rem var(--edge) calc(var(--lap) + 1rem); }
+.title h1 { color: var(--pink); font-size: 21vw; line-height: 1; white-space: nowrap; }
+.title h1:lang(ar) { font-size: 21vw; line-height: 1.2; }
+.blue, .pink { z-index: -1; }
+.blue { background: var(--blue); }
+.pink { background: var(--pink); }
+.pink img { opacity: .6; }
+.plain { position: relative; isolation: isolate; padding: calc(var(--lap) + 2.5rem) var(--edge); }
+.facts { display: grid; gap: 2rem; }
+.words { display: grid; justify-items: start; align-content: start; gap: .75rem; font-size: var(--lead); }
+.words p:not(.number) { color: var(--deep); }
+.number { font-family: var(--font-rakkas), serif; font-size: 2.25rem; line-height: 1.1; }
+.number:lang(ar) { line-height: 1.35; }
+/* The number never breaks: people read it out loud on the phone */
+.number b { display: inline-block; font-size: min(1em, 7.8vw); font-weight: 400; white-space: nowrap; }
+@media (min-width: 60rem) {
+  .title { padding-block: 1vw calc(var(--lap) + .5vw); }
+  .title h1 { font-size: 13vw; }
+  .title h1:lang(ar) { font-size: 13vw; line-height: 1; }
+  .facts { grid-template-columns: 1fr 1fr; gap: 6vw; }
+  .number { font-size: 3vw; }
+}

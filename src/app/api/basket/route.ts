@@ -5,7 +5,7 @@
 
 import type { Line } from "@/components/shop/basket";
 import { ApiError } from "@/lib/api/client";
-import { getShopProducts } from "@/lib/api/shop-data";
+import { getShopProducts, text } from "@/lib/api/shop-data";
 import { getCart, setCartQuantity } from "@/lib/cart/cart";
 import { toDollars } from "@/lib/constants/currency";
 
@@ -13,7 +13,7 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MOST = 99;
 
 const getLines = async (): Promise<Line[]> =>
-  (await getCart()).items.map(({ slug, quantity, unitPrice, isAvailable }) => ({ slug, quantity, price: toDollars(unitPrice), available: isAvailable }));
+  (await getCart()).items.map(({ slug, name, nameAr, quantity, unitPrice, isAvailable }) => ({ slug, name: text(name, nameAr), quantity, price: toDollars(unitPrice), available: isAvailable }));
 
 /** What is for sale has an id in the product list. What the shop stopped selling can still be in a basket. */
 async function variantOf(slug: string, quantity: number) {

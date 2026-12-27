@@ -1,0 +1,17 @@
+.sum { display: grid; justify-items: start; gap: 1.25rem; }
+.amounts, .lines { --second: var(--deep); }
+.sum > * { max-width: 100%; }
+:global([data-ground="blue"]) :is(.amounts, .lines) { --second: #fff; }
+.lines { width: 100%; }
+.lines li { display: grid; grid-template-columns: 2ch 1fr auto; gap: .5rem; padding-block: .25rem; color: var(--second); }
+.lines b { font-weight: 800; white-space: nowrap; }
+.amounts { width: 100%; }
+.amounts > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: .5rem; }
+.amounts dt { font-weight: 700; }
+.amounts dt small { margin-inline-start: .5rem; color: var(--second); font-size: 1rem; font-weight: 500; }
+.amounts dd { color: var(--second); font-weight: 800; white-space: nowrap; }
+/* The total is the big number of the page */
+.amounts > :last-child { margin-block-start: .25rem; padding-block-start: .75rem; border-block-start: 3px solid; font-family: var(--font-rakkas), serif; font-size: 2.25rem; line-height: 1.1; }
+.amounts > :last-child:lang(ar) { padding-block-start: 2.25rem; line-height: 1.35; }
+.amounts > :last-child :is(dt, dd) { color: inherit; font-weight: 400; }
+@media (min-width: 60rem) { .amounts > :last-child { font-size: 3vw; } }

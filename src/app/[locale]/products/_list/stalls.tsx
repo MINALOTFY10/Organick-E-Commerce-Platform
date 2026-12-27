@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Ink } from "@/components/paper/ink";
 import { SHEET_RIM, tornSheet, SEAM, tornTop } from "@/components/paper/torn";
@@ -6,7 +5,8 @@ import { Stepper } from "@/components/shop/stepper";
 import { Link } from "@/i18n/navigation";
 import { inGroups, type Category, type Shelf, type ShelfProduct } from "@/lib/shop/shelf";
 import { useLang } from "@/lib/shop/use-lang";
-import { FoodPicture, isPale } from "../_parts/food-picture";
+import { isPale } from "@/components/shop/food-picture";
+import { FoodStage, useFront } from "@/components/shop/food-stage";
 import { SAY } from "../_parts/say";
 import { Was } from "../_parts/tag";
 import s from "./stalls.module.css";
@@ -14,18 +14,13 @@ import s from "./stalls.module.css";
 /** One stall fills the screen: its food, its name in giant letters, and its torn price list. Press a line and that food comes to the front. */
 function Stall({ category, products, seed }: { category: Category; products: ShelfProduct[]; seed: number }) {
   const { t, price } = useLang();
-  // The last one is in front. The one before it stays under it until its photo is there
-  const [chosen, setChosen] = useState<string[]>([]);
-  const [pointedAt, setPointedAt] = useState<string[]>([]);
-  const front = products.find(({ slug }) => slug === chosen.at(-1)) ?? products[0], before = chosen.at(-2) ?? products[0].slug;
+  const { choose, point, ...stage } = useFront(products), { front } = stage;
   const edges = { "--edge-white": `polygon(${tornTop(SEAM.lean, seed)})`, "--edge-photo": `polygon(${tornTop(SEAM.lean, seed + 24, SEAM.rim)})` } as React.CSSProperties;
   return (
     <section className={s.stall} style={edges} aria-labelledby={`kind-${category.slug}`} data-pale={isPale(front) || undefined}>
       <div className={s.lift}><div className={s.white} /></div>
       <div className={s.photos}>
-        {products.filter((product) => product === front || product.slug === before || pointedAt.includes(product.slug)).map((product) => (
-          <div key={product.slug} data-place={product === front ? "front" : product.slug === before ? "before" : undefined}><FoodPicture product={product} frame={{ phone: [100, 120], wide: [100, 60] }} /></div>
-        ))}
+        <FoodStage {...stage} products={products} frame={{ phone: [100, 120], wide: [100, 60] }} />
       </div>
       <h2 id={`kind-${category.slug}`}>{t(category.name)}</h2>
       <div className={s.slip}>
@@ -34,8 +29,7 @@ function Stall({ category, products, seed }: { category: Category; products: She
         <ul>
           {products.map((product) => (
             <li key={product.slug} data-chosen={product === front || undefined}>
-              <h3><button type="button" aria-expanded={product === front} onClick={() => product !== front && setChosen((all) => [...all, product.slug])}
-                onPointerEnter={() => setPointedAt((all) => (all.includes(product.slug) ? all : [...all, product.slug]))}>{t(product.name)} <ChevronDown aria-hidden /></button></h3>
+              <h3><button type="button" aria-expanded={product === front} onClick={() => choose(product.slug)} onPointerEnter={() => point(product.slug)}>{t(product.name)} <ChevronDown aria-hidden /></button></h3>
               <b>{price(product.price)}</b>
               <Stepper product={product} />
               {product === front && (

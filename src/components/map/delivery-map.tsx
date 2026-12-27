@@ -8,6 +8,7 @@ import { SEAM, tornTop } from "@/components/paper/torn";
 import { useOrder } from "@/components/shop/use-order";
 import { Answer } from "./answer";
 import { AreaPicker } from "./area-picker";
+import type { Area } from "./cairo";
 import { CityInk } from "./city-ink";
 import s from "./delivery-map.module.css";
 import { RollingOrange } from "./rolling-orange";
@@ -16,11 +17,18 @@ import { useRoll } from "./use-roll";
 const EDGES = { "--sheet": tornTop(-SEAM.lean, 31), "--ink": tornTop(-SEAM.lean, 47, SEAM.rim) } as React.CSSProperties;
 const CREDIT = { en: "Map data from OpenStreetMap", ar: "بيانات الخريطة من OpenStreetMap" };
 
-/** A folded map over the whole page. Choose an area, and half an orange rolls along the real road to your door. */
-export function DeliveryMap() {
+interface DeliveryMapProps {
+  /** Where an order goes. Without it, the visitor chooses. */
+  to?: Area;
+  /** Stands on the pink sheet, in the place of the choice. */
+  children?: React.ReactNode;
+}
+
+/** A folded map over the whole page. Half an orange rolls along the real road to the area. */
+export function DeliveryMap({ to, children }: DeliveryMapProps) {
   const { t } = useLang();
   const copy = useTranslations("shop");
-  const { area } = useOrder();
+  const order = useOrder(), area = to ?? order.area;
   const map = useRef<HTMLElement>(null);
   const roll = useRoll(area, map);
   return (
@@ -30,11 +38,11 @@ export function DeliveryMap() {
         <Ink className={s.grain} />
         <div className={s.folds} />
         <div className={`${s.view} ${s.over}`}><RollingOrange roll={roll} /></div>
-        <Answer />
+        <Answer area={area} />
       </div>
       <div className={s.table}>
         <div className={s.lift}><div className={s.white}><Ink className={s.pink} /></div></div>
-        <AreaPicker />
+        {children ?? <AreaPicker />}
         <a className={s.credit} href="https://www.openstreetmap.org/copyright">© {t(CREDIT)}</a>
       </div>
     </section>

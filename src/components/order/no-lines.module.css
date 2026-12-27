@@ -1,0 +1,6 @@
+.none { position: relative; isolation: isolate; display: grid; align-content: center; justify-items: start; gap: 1.25rem; min-height: min(36rem, 78svh); padding: 3rem var(--edge) calc(var(--lap) + 3rem); }
+.pink { z-index: -1; background: var(--pink); }
+.pink img { opacity: .6; }
+.none h1 { font-size: calc(1.25 * var(--strip)); line-height: 1; }
+.none h1:lang(ar) { line-height: 1.25; }
+.none p { color: var(--deep); font-size: var(--lead); }

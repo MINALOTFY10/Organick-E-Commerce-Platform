@@ -6,9 +6,9 @@ import { EMPTY_CART, type CartLineView } from "@/mappers/api-cart-mapper";
 import { GET, PUT } from "./basket/route";
 
 vi.mock("@/lib/cart/cart", () => ({ getCart: vi.fn(), setCartQuantity: vi.fn() }));
-vi.mock("@/lib/api/shop-data", () => ({ getShopProducts: async () => [{ slug: "oranges", defaultVariantId: "v-oranges" }] }));
+vi.mock("@/lib/api/shop-data", () => ({ text: (en: string, ar?: string | null) => ({ en, ar: ar || en }), getShopProducts: async () => [{ slug: "oranges", defaultVariantId: "v-oranges" }] }));
 
-const ORANGES = { variantId: "v-oranges", slug: "oranges", quantity: 2, unitPrice: 2500, isAvailable: true } as CartLineView;
+const ORANGES = { variantId: "v-oranges", slug: "oranges", name: "Oranges", nameAr: "برتقال", quantity: 2, unitPrice: 2500, isAvailable: true } as CartLineView;
 const HIDDEN = { ...ORANGES, variantId: "v-hidden", slug: "hidden", isAvailable: false };
 
 const change = (body: unknown) => PUT(new Request("https://shop.example.test/api/basket", { method: "PUT", body: typeof body === "string" ? body : JSON.stringify(body) }));
@@ -20,9 +20,9 @@ beforeEach(() => {
 });
 
 describe("the address of the basket", () => {
-  it("gives the lines with prices in pounds", async () => {
+  it("gives the lines with both names, and prices in pounds", async () => {
     const answer = await GET();
-    expect(await answer.json()).toEqual({ lines: [{ slug: "oranges", quantity: 2, price: 25, available: true }] });
+    expect(await answer.json()).toEqual({ lines: [{ slug: "oranges", name: { en: "Oranges", ar: "برتقال" }, quantity: 2, price: 25, available: true }] });
   });
 
   it("changes one line by the name of the product", async () => {

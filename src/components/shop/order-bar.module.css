@@ -6,13 +6,18 @@
 .white { background: #fff; clip-path: polygon(var(--sheet)); }
 .paper { background: var(--deep); clip-path: polygon(var(--ink)); }
 .count { display: grid; place-items: center; min-width: 2.25rem; height: 2.25rem; padding-inline: .5rem; border-radius: 2rem; background: var(--pink); color: var(--deep); font-weight: 800; }
-.bar p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .625rem; }
+.go { display: flex; flex: 1; align-items: center; gap: .75rem; }
+.words { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .625rem; }
+.arrow { flex: none; width: 1.5rem; height: 1.5rem; margin-inline-start: auto; transition: translate .2s; }
+.arrow:dir(rtl) { rotate: 180deg; }
+.go:hover .arrow { translate: .25rem; }
+.go:hover .arrow:dir(rtl) { translate: -.25rem; }
 .bar strong { font-weight: 800; font-size: 1.25rem; }
 @keyframes rise { from { translate: 0 100%; } }
 @media (min-width: 60rem) {
   /* On a wide screen it sits in the top bar, so it never covers a button */
-  .bar { inset-inline: 15rem auto; inset-block: .625rem auto; min-height: 3.25rem; padding-inline: .5rem 1.5rem; border-radius: 3rem; background: var(--deep); animation-name: fall; }
-  .bar:not(:has(.count)) { padding-inline-start: 1.5rem; }
+  .bar { inset-inline: 15rem auto; inset-block: .625rem auto; min-height: 3.25rem; padding-inline: .5rem 1rem; border-radius: 3rem; background: var(--deep); animation-name: fall; }
+  .bar:not(:has(.count)) { padding-inline: 1.5rem; }
   .sheet { display: none; }
 }
 @keyframes fall { from { translate: 0 -150%; } }

@@ -6,6 +6,7 @@ import { toCents } from "@/lib/constants/currency";
 export interface CartLineView {
   variantId: string;
   name: string;
+  nameAr?: string | null;
   slug: string;
   imageUrl: string | null;
   unitPrice: number;
@@ -29,6 +30,7 @@ export function toCart(dto: components["schemas"]["CartDto"]): CartView {
     items: dto.items.map((item) => ({
       variantId: item.variantId,
       name: item.productName,
+      nameAr: item.productNameAr,
       slug: item.slug,
       imageUrl: item.imageUrl || null,
       unitPrice: toCents(item.unitPrice),
