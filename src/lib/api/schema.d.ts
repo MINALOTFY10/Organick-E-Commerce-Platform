@@ -4248,7 +4248,7 @@ export interface components {
             quantity: number | string;
         };
         /** @enum {unknown} */
-        OrderStatus: "Pending" | "Confirmed" | "Shipped" | "Delivered" | "Cancelled" | null;
+        OrderStatus: "Pending" | "Confirmed" | "Shipped" | "Delivered" | "Cancelled" | "NotDelivered" | null;
         PagedResultOfAdminBlogListItemDto: {
             items: components["schemas"]["AdminBlogListItemDto"][];
             /** Format: int32 */

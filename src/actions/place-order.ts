@@ -1,5 +1,6 @@
 "use server";
 
+import { speaks } from "@/i18n/speaks";
 import type { Address, Order } from "@/lib/account/account";
 import { knownArea, newAddress } from "@/lib/account/address-body";
 import { ApiError } from "@/lib/api/client";
@@ -55,7 +56,7 @@ export async function placeOrder(answers: FormData): Promise<OrderAnswer> {
   }
 
   try {
-    const order = await authedSend<Order>("POST", "/api/v{version}/orders", { body: { addressId, customerNote: read("note") || null } });
+    const order = await authedSend<Order>("POST", "/api/v{version}/orders", { body: { addressId, customerNote: read("note") || null }, headers: await speaks() });
     return { order: order.id };
   } catch (error) {
     const status = statusOf(error), saved = addressId === read("addressId") ? {} : { addressId };

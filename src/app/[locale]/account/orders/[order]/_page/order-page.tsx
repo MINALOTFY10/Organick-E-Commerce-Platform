@@ -10,6 +10,7 @@ import { OrderAgain } from "@/components/order/order-again";
 import { OrderSheet, type ShownOrder } from "@/components/order/order-sheet";
 import { CASH } from "@/components/order/say";
 import { isComing } from "@/components/order/status";
+import { useLiveStatus } from "@/components/order/use-live-status";
 import { Link } from "@/i18n/navigation";
 import type { Text } from "@/lib/shop/lang";
 import { useLang } from "@/lib/shop/use-lang";
@@ -23,6 +24,7 @@ const SAY = {
   sureText: { en: "Then nobody comes, and you pay nothing.", ar: "محدش هييجي، ومش هتدفع حاجة." },
   yes: { en: "Yes, cancel it", ar: "أيوه الغيه" },
   no: { en: "No, I want it", ar: "لأ عايزه" },
+  missed: { en: "We came to your door, and nobody opened. Do you still want it? Order it again.", ar: "جينالك ومحدش فتح. لسه عايزه؟ اطلبه تاني." },
   how: { en: "How was it?", ar: "كان عامل إيه؟" },
 } satisfies Record<string, Text>;
 const REFUSED = { title: { en: "It is too late to cancel", ar: "فات وقت الإلغاء" }, text: { en: "We are wrapping it already.", ar: "إحنا بنلفه خلاص." } };
@@ -47,11 +49,13 @@ interface OrderPageProps { id: string; status: string; title: Text; at: string; 
 /** One order of the account: where it is, and what the customer can do with it. */
 export function OrderPage({ id, status, title, at, note, order, food }: OrderPageProps) {
   const { t, date } = useLang();
+  useLiveStatus(id, status);
   return (
     <OrderSheet {...order} title={title} rolls={isComing(status)}>
       <p>{date(at)}</p>
       {note && <p>{t(SAY.note)} <bdi>{note}</bdi></p>}
       {isComing(status) && <p>{t(CASH)}</p>}
+      {status === "NotDelivered" && <p>{t(SAY.missed)}</p>}
       {status === "Delivered" && food.length > 0 && (
         <div className={s.how}>
           <h2>{t(SAY.how)}</h2>

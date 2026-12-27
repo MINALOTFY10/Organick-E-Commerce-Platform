@@ -21,5 +21,5 @@ export default async function Page({ params }: Props) {
   if (!order) notFound();
   // Later the order is on its way, at the door or cancelled. The account tells that
   if (order.status !== "Pending") redirect(`/${lang}/account/orders/${order.id}`);
-  return <Thanks order={shownOrder(order)} />;
+  return <Thanks id={order.id} order={shownOrder(order)} />;
 }

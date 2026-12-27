@@ -6,6 +6,7 @@ const STATUS: Record<string, Text> = {
   Confirmed: { en: "Wrapping it", ar: "بنلفه" },
   Shipped: { en: "On its way", ar: "في السكة" },
   Delivered: { en: "It arrived", ar: "وصلك" },
+  NotDelivered: { en: "Nobody was there", ar: "محدش هنا" },
   Cancelled: { en: "Cancelled", ar: "اتلغى" },
 };
 

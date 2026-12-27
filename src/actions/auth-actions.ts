@@ -3,6 +3,7 @@
 import { cookies, headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { speaks } from "@/i18n/speaks";
 import { actionFailure } from "@/lib/api/action-failure";
 import { ApiError, apiSend } from "@/lib/api/client";
 import { mergeGuestCart } from "@/lib/cart/cart";
@@ -19,7 +20,7 @@ export type AuthResult = ActionResult & {
 };
 
 async function post<T = void>(path: AuthPath, body: unknown, accessToken?: string): Promise<T> {
-  return apiSend<T>("POST", path, { body, accessToken, headers: clientHeaders(await headers()) });
+  return apiSend<T>("POST", path, { body, accessToken, headers: { ...clientHeaders(await headers()), ...(await speaks()) } });
 }
 
 async function run(request: () => Promise<unknown>, message: string): Promise<ActionResult> {

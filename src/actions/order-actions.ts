@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { withAdmin } from "@/lib/action-auth";
-import type { OrderStatus } from "@/lib/admin/order-status";
+import { statusLabel, type OrderStatus } from "@/lib/admin/order-status";
 import { actionFailure } from "@/lib/api/action-failure";
 import { body } from "@/lib/api/body";
 import { authedSend } from "@/lib/session/authed-send";
@@ -39,7 +39,7 @@ export const bulkUpdateOrderStatus = withAdmin(
     revalidatePath("/admin/orders", "layout");
 
     const updated = ids.length - failures.length;
-    const summary = `${updated} of ${ids.length} updated to ${status}.`;
+    const summary = `${updated} of ${ids.length} updated to ${statusLabel(status)}.`;
     return failures.length
       ? { success: false, message: `${summary} ${failures[0]}` }
       : { success: true, message: summary };

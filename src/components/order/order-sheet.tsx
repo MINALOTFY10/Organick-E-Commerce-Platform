@@ -39,7 +39,7 @@ export function OrderSheet({ title, rolls, number, area, street, subtotal, deliv
   );
   return (
     <>
-      <div className={s.title}><Ink className={s.blue} eager /><h1>{t(title)}</h1></div>
+      <div className={s.title}><Ink className={s.blue} eager /><h1 aria-live="polite">{t(title)}</h1></div>
       <Laid seed={3} lean={1}>
         {to && rolls ? <DeliveryMap to={to}>{facts}</DeliveryMap> : <div className={s.plain}><Ink className={s.pink} />{facts}</div>}
       </Laid>

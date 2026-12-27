@@ -4,6 +4,7 @@ import { authedSend } from "@/lib/session/authed-send";
 import { placeOrder } from "./place-order";
 
 vi.mock("@/lib/session/authed-send", () => ({ authedSend: vi.fn() }));
+vi.mock("next-intl/server", () => ({ getLocale: async () => "ar" }));
 vi.mock("@/lib/api/shop-data", () => ({ getShopData: async () => ({ areas: [{ id: "maadi", name: { en: "Maadi", ar: "المعادي" }, minutes: 35 }] }) }));
 
 const send = vi.mocked(authedSend);
@@ -39,10 +40,11 @@ describe("placing an order", () => {
     ]);
   });
 
-  it("orders to a saved address with one call", async () => {
+  // The emails about the order are in the language of the page
+  it("orders to a saved address with one call, and says the language", async () => {
     api({ "POST orders": { id: "o-1" } });
     expect(await placeOrder(form({ addressId: "a-2", note: " Ring twice " }))).toEqual({ order: "o-1" });
-    expect(send).toHaveBeenCalledExactlyOnceWith("POST", "/api/v{version}/orders", { body: { addressId: "a-2", customerNote: "Ring twice" } });
+    expect(send).toHaveBeenCalledExactlyOnceWith("POST", "/api/v{version}/orders", { body: { addressId: "a-2", customerNote: "Ring twice" }, headers: { "Accept-Language": "ar" } });
   });
 
   it("gives an old address its area, and changes nothing else in it", async () => {

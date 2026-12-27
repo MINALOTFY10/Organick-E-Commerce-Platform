@@ -10,7 +10,14 @@ const LABELS: Record<OrderStatus, string> = {
   Confirmed: "Confirm order",
   Shipped: "Mark as shipped",
   Delivered: "Mark as delivered",
+  NotDelivered: "Nobody was there",
   Cancelled: "Cancel order",
+};
+
+/** Asked first, because these cannot be undone. */
+const SURE: Partial<Record<OrderStatus, string>> = {
+  NotDelivered: "Close this order as not delivered? This cannot be undone. The stock stays as it is.",
+  Cancelled: "Cancel this order? This cannot be undone.",
 };
 
 export function UpdateOrderStatusButton({ orderId, currentStatus }: { orderId: string; currentStatus: string }) {
@@ -18,7 +25,8 @@ export function UpdateOrderStatusButton({ orderId, currentStatus }: { orderId: s
   const [error, setError] = useState("");
 
   const move = (status: OrderStatus) => {
-    if (status === "Cancelled" && !confirm("Cancel this order? This cannot be undone.")) return;
+    const question = SURE[status];
+    if (question && !confirm(question)) return;
     startTransition(async () => {
       const result = await updateOrderStatus(orderId, status);
       setError(result.success ? "" : result.message);
@@ -35,7 +43,7 @@ export function UpdateOrderStatusButton({ orderId, currentStatus }: { orderId: s
           onClick={() => move(status)}
           disabled={pending}
           className={`px-4 py-2 rounded-lg font-bold cursor-pointer disabled:opacity-50 ${
-            status === "Cancelled" ? "bg-red-500/20 text-red-300 hover:bg-red-500/30" : "bg-[#00ff7f] text-slate-800"
+            SURE[status] ? "bg-red-500/20 text-red-300 hover:bg-red-500/30" : "bg-[#00ff7f] text-slate-800"
           }`}
         >
           {LABELS[status]}

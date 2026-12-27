@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { DataTable, Column } from "@/components/admin/data-table";
 import { formatCents, toCents } from "@/lib/constants/currency";
 import { OrderStatusBadge, formatOrderDate } from "@/app/(old)/admin/orders/_components/order-status";
-import { ORDER_STATUSES, type OrderStatus } from "@/lib/admin/order-status";
+import { ORDER_STATUSES, statusLabel, type OrderStatus } from "@/lib/admin/order-status";
 import type { AdminOrderSummary } from "@/lib/admin/orders";
 import { bulkUpdateOrderStatus } from "@/actions/order-actions";
 
@@ -21,7 +21,7 @@ export default function OrderTable({ orders }: { orders: AdminOrderSummary[] }) 
   const [bulkMessage, setBulkMessage] = useState<{ success: boolean; text: string } | null>(null);
 
   const handleBulkUpdate = async () => {
-    if (!confirm(`Set ${selectedIds.size} order${selectedIds.size === 1 ? "" : "s"} to ${bulkStatus}?`)) return;
+    if (!confirm(`Set ${selectedIds.size} order${selectedIds.size === 1 ? "" : "s"} to ${statusLabel(bulkStatus)}?`)) return;
     setBulkLoading(true);
     setBulkMessage(null);
     const result = await bulkUpdateOrderStatus(Array.from(selectedIds), bulkStatus);
@@ -78,7 +78,7 @@ export default function OrderTable({ orders }: { orders: AdminOrderSummary[] }) 
               className="bg-[#1a3d32] border border-[#2a4d42] text-gray-300 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-1 focus:ring-[#00ff7f] cursor-pointer"
             >
               {TARGET_STATUSES.map((s) => (
-                <option key={s} value={s}>{s}</option>
+                <option key={s} value={s}>{statusLabel(s)}</option>
               ))}
             </select>
             <button

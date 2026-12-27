@@ -22,6 +22,15 @@ export async function reorderItems(orderId: string): Promise<ActionResult> {
   }
 }
 
+/** Where the order is now. Null when the shop does not answer: then the page keeps what it shows. */
+export async function orderStatus(orderId: string): Promise<string | null> {
+  try {
+    return (await getMyOrder(orderId))?.status ?? null;
+  } catch {
+    return null;
+  }
+}
+
 /** Allowed by the API only while the order is still pending. */
 export async function cancelOrder(orderId: string): Promise<ActionResult> {
   try {

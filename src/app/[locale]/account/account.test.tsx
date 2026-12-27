@@ -16,7 +16,7 @@ import { OrderPage } from "./orders/[order]/_page/order-page";
 
 const push = vi.hoisted(() => vi.fn());
 vi.mock("next/navigation", async (original) => ({ ...(await original<typeof import("next/navigation")>()), useRouter: () => ({ push }), usePathname: () => "/en/account" }));
-vi.mock("@/actions/account-order-actions", () => ({ cancelOrder: vi.fn(), reorderItems: vi.fn() }));
+vi.mock("@/actions/account-order-actions", () => ({ cancelOrder: vi.fn(), orderStatus: vi.fn(), reorderItems: vi.fn() }));
 vi.mock("@/actions/address-actions", () => ({ deleteAddressAction: vi.fn(), saveAddressAction: vi.fn(), setDefaultAddressAction: vi.fn() }));
 vi.mock("@/actions/auth-actions", () => ({ changePasswordAction: vi.fn(), signOutAction: vi.fn() }));
 vi.mock("@/actions/favourite-actions", () => ({ setFavourite: vi.fn() }));
@@ -194,9 +194,16 @@ describe("one order", () => {
     expect((await screen.findByRole("alert")).textContent).toContain("It is too late to cancel");
   });
 
-  it.each(["Confirmed", "Shipped", "Delivered", "Cancelled"])("cannot be cancelled when it is %s", (status) => {
+  it.each(["Confirmed", "Shipped", "Delivered", "NotDelivered", "Cancelled"])("cannot be cancelled when it is %s", (status) => {
     one(status);
     expect(screen.queryByRole("button", { name: "Cancel this order" })).toBeNull();
+  });
+
+  it("says it when nobody opened the door, and can be ordered again", () => {
+    one("NotDelivered");
+    expect(screen.getByText(/nobody opened/)).toBeInTheDocument();
+    expect(screen.queryByText("How was it?")).toBeNull();
+    expect(screen.getByRole("button", { name: /again/i })).toBeInTheDocument();
   });
 
   it("asks how the food was only when it arrived", () => {
