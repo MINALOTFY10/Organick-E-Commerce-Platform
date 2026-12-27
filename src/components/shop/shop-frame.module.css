@@ -27,7 +27,8 @@
 }
 .frame:lang(ar) { --strip: 15vw; }
 .frame[data-order] { --bar: 3.75rem; }
-.frame h1, .frame h2, .frame h3 { font-family: var(--font-rakkas), serif; font-weight: 400; text-wrap: balance; }
+/* The weakest rule there is: a title's own style always wins, whatever file loads first */
+:where(.frame) :is(h1, h2, h3) { font-family: var(--font-rakkas), serif; font-weight: 400; text-wrap: balance; }
 @layer base { .frame button { cursor: pointer; } }
 /* What a link or the keyboard goes to stays clear of the top bar and the order bar */
 .frame :is(h2, a, button) { scroll-margin-block: 5.5rem; }

@@ -19,7 +19,7 @@
 .frame { position: absolute; inset: 0 0 0 auto; width: 62%; container-type: size; }
 .food { opacity: 0; transition: opacity .35s; }
 .food[data-shown] { opacity: 1; }
-.panel h2 { position: absolute; inset-block-start: calc(var(--top) + 1.75rem); inset-inline-start: var(--edge); width: 34vw; font-size: 9.4vw; line-height: .92; text-wrap: wrap; }
+.panel h2 { position: absolute; inset-block-start: calc(var(--top) + 1.75rem); inset-inline-start: var(--edge); width: 34vw; font-size: 9.4vw; line-height: .92; }
 .panel h2:lang(ar) { font-size: 11vw; line-height: 1.1; }
 
 .list ul { position: relative; padding-inline: var(--edge); }
