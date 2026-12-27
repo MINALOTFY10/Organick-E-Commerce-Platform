@@ -1,0 +1,3 @@
+.silent { --title: 20vw; --title-ar: 25vw; --title-wide: 10.4; --title-wide-ar: 13; }
+.orange { filter: drop-shadow(.5rem 1.2rem 1.1rem #070b2e80); }
+.orange img { display: block; width: 100%; height: auto; }

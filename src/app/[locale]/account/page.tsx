@@ -16,7 +16,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params, searchParams }: Props) {
   const { user } = await requireAuth(`/${await pageLang(params)}/account`);
   const [query, shelf] = await Promise.all([searchParams, getShelf()]);
-  const page = Math.max(1, Math.trunc(Number(query.page)) || 1);
+  // The API cannot read a page number with twenty digits
+  const page = Math.min(1e6, Math.max(1, Math.trunc(Number(query.page)) || 1));
   const [{ orders, pages }, addresses, favourites] = await Promise.all([getPastOrders(page, shelf), getAddresses(), getFavourites()]);
   return (
     <Account

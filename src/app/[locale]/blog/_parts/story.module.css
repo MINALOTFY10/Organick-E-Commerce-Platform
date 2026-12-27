@@ -1,0 +1,45 @@
+/* Pink and blue sheets, one after the other */
+.story { --ground: var(--pink); --title: var(--blue); --text: var(--deep); --fold: .6; position: relative; isolation: isolate; container-type: inline-size; background: var(--ground); color: var(--text); }
+.story[data-ink="blue"] { --ground: var(--blue); --title: var(--pink); --text: #fff; --fold: .75; }
+/* --high is how high the photo of a phone is */
+.story { --high: 92vw; }
+.photo { position: absolute; z-index: -2; inset: 0 0 auto; height: var(--high); overflow: clip; background: var(--deep); }
+.paper { position: absolute; z-index: -1; inset: calc(var(--high) - var(--lap)) 0 0; }
+.lift, .white, .sheet { position: absolute; inset: 0; }
+.lift { filter: var(--lift); }
+.white, .sheet { --top: calc(var(--lap) / 2); clip-path: var(--over); }
+.white { background: #fff; }
+.sheet { isolation: isolate; }
+.ink { background: var(--ground); }
+.ink img { opacity: var(--fold); }
+
+.words { container-type: inline-size; padding: calc(var(--high) + 1.75rem) var(--edge) calc(var(--lap) + 2.25rem); }
+/* A letter is about --letter wide. The title takes about --lines lines, and its longest word always fits */
+.words h2 { --letter: .56; --lines: 4; color: var(--title); font-size: max(2.25rem, min(21cqw, 100cqw / var(--letter) / var(--longest), 100cqw * var(--lines) / var(--letter) / var(--length) / 1.2)); line-height: .95; overflow-wrap: break-word; }
+/* English on an Arabic page stands on the side of the page */
+.words h2, .words .about { text-align: match-parent; }
+.words h2:lang(ar) { --letter: .42; line-height: 1.2; }
+.words h2 a::after { content: ""; position: absolute; z-index: 1; inset: 0; }
+.words h2 a:focus-visible { outline: none; }
+.words h2 a:focus-visible::after { outline: 5px solid var(--title); outline-offset: calc(-1 * var(--lap) - 5px); }
+.words .about { margin-block: 1rem .75rem; font-size: var(--lead); font-weight: 700; line-height: 1.4; text-wrap: balance; }
+.label { margin-block-end: .5rem; font-size: var(--lead); font-weight: 800; }
+.words time { font-size: var(--small); }
+
+.star { --star-size: var(--press); position: absolute; inset-inline-end: 1rem; inset-block-start: calc(var(--high) - .8 * var(--star-size)); display: grid; place-content: center; width: var(--star-size); aspect-ratio: 1; clip-path: var(--star); background: #fff; color: var(--blue); font-family: var(--font-rakkas), serif; font-size: calc(var(--star-size) * .22); line-height: 1; text-align: center; rotate: 8deg; }
+.star span { width: min-content; }
+
+@media (min-width: 60rem) {
+  .story { display: grid; align-items: center; min-height: calc(var(--story, 43vw) + var(--lap)); }
+  .photo { inset: 0 0 0 auto; width: calc((108 - var(--paper)) * 1vw); height: auto; }
+  /* The paper is drawn over the left side. Where the words stand on the right it is turned around */
+  .paper { --tear: calc(var(--paper) / 100); inset: 0; }
+  .white, .sheet { clip-path: var(--beside); }
+  .story:dir(ltr)[data-turned] .photo, .story:dir(rtl):not([data-turned]) .photo { inset: 0 auto 0 0; }
+  .story:dir(ltr)[data-turned] .paper, .story:dir(rtl):not([data-turned]) .paper { transform: scaleX(-1); }
+  .words { width: calc((var(--paper) - 1) * 1vw); padding-block: calc(var(--lap) + 1vw); padding-inline: var(--edge) 1.5vw; }
+  .story[data-turned] .words { justify-self: end; padding-inline: 3vw var(--edge); }
+  .words h2 { --lines: 4; font-size: max(2.5rem, min(20cqw, 100cqw / var(--letter) / var(--longest), 100cqw * var(--lines) / var(--letter) / var(--length) / 1.2)); }
+  .words h2:lang(ar) { font-size: max(2.5rem, min(17cqw, 100cqw / var(--letter) / var(--longest), 100cqw * var(--lines) / var(--letter) / var(--length) / 1.2)); }
+  .star { inset-inline-end: var(--edge); inset-block: auto calc(var(--lap) + 2vw); }
+}

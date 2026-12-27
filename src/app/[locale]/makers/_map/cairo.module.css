@@ -1,0 +1,9 @@
+/* The light of a magnifying glass: from the dot on the big map to both sides of the circle */
+.beam { position: absolute; inset: 0; background: #ffffff8c; clip-path: polygon(calc(521.1 * var(--u)) calc(215.6 * var(--u)), var(--cairo-x) calc(var(--cairo-y) - var(--cairo) * .97), var(--cairo-x) calc(var(--cairo-y) + var(--cairo) * .97)); }
+.city { position: absolute; left: calc(var(--cairo-x) - var(--cairo)); top: calc(var(--cairo-y) - var(--cairo)); width: calc(2 * var(--cairo)); aspect-ratio: 1; filter: var(--lift-small); }
+.white, .paper { position: absolute; inset: 0; clip-path: polygon(var(--sheet)); background: #fff; }
+.paper { clip-path: polygon(var(--paper)); background: var(--tint); }
+.name, .shop { position: absolute; direction: ltr; font-family: var(--font-rakkas), serif; line-height: 1; white-space: nowrap; color: var(--deep); }
+.name { left: 54%; top: 38%; font-size: calc(var(--cairo) * .3); color: var(--blue); }
+.shop i { position: absolute; width: calc(var(--cairo) * .35); aspect-ratio: 1; translate: -50% -50%; background: var(--deep); clip-path: var(--star); }
+.shop span { position: absolute; left: calc(var(--cairo) * .24); translate: 0 -50%; font-size: max(14px, calc(var(--cairo) * .2)); }

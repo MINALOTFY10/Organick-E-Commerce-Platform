@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Save, Loader2, ArrowLeft, Plus, Trash2, GripVertical } from "lucide-react";
 import Link from "next/link";
 import { createBlog, updateBlog } from "@/actions/blog-actions";
-import { isList, type SectionForm, type SectionType } from "@/lib/admin/blog-input";
+import { isList, sectionForms, type ItemForm, type SectionForm, type SectionType } from "@/lib/admin/blog-input";
 import type { components } from "@/lib/api/schema";
 
 interface BlogFormProps {
@@ -20,7 +20,7 @@ const SECTION_TYPES: { value: SectionType; label: string }[] = [
   { value: "OrderedList", label: "Numbered List" },
 ];
 
-const emptySection = (): SectionForm => ({ type: "Paragraph", content: "", items: [] });
+const emptySection = (): SectionForm => ({ type: "Paragraph", content: "", contentAr: "", items: [] });
 
 export default function BlogForm({ blog }: BlogFormProps) {
   const router = useRouter();
@@ -30,15 +30,15 @@ export default function BlogForm({ blog }: BlogFormProps) {
 
   const [formData, setFormData] = useState({
     title: blog?.title || "",
+    titleAr: blog?.titleAr || "",
     subtitle: blog?.subtitle || "",
+    subtitleAr: blog?.subtitleAr || "",
     author: blog?.author || "",
     heroImageUrl: blog?.heroImageUrl || "",
   });
 
   const [sections, setSections] = useState<SectionForm[]>(
-    blog?.sections.length
-      ? blog.sections.map((s) => ({ type: s.type, content: s.content ?? "", items: [...s.items] }))
-      : [emptySection()],
+    blog?.sections.length ? sectionForms(blog.sections) : [emptySection()],
   );
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -75,13 +75,12 @@ export default function BlogForm({ blog }: BlogFormProps) {
   // List item helpers
   const addListItem = (sectionIdx: number) => {
     updateSection(sectionIdx, {
-      items: [...sections[sectionIdx].items, ""],
+      items: [...sections[sectionIdx].items, { en: "", ar: "" }],
     });
   };
 
-  const updateListItem = (sectionIdx: number, itemIdx: number, value: string) => {
-    const items = [...sections[sectionIdx].items];
-    items[itemIdx] = value;
+  const updateListItem = (sectionIdx: number, itemIdx: number, patch: Partial<ItemForm>) => {
+    const items = sections[sectionIdx].items.map((item, i) => (i === itemIdx ? { ...item, ...patch } : item));
     updateSection(sectionIdx, { items });
   };
 
@@ -155,6 +154,20 @@ export default function BlogForm({ blog }: BlogFormProps) {
               </div>
 
               <div>
+                <label htmlFor="titleAr" className="block text-sm font-semibold text-gray-300 mb-2">Title in Arabic</label>
+                <input
+                  type="text"
+                  id="titleAr"
+                  name="titleAr"
+                  lang="ar"
+                  dir="rtl"
+                  value={formData.titleAr}
+                  onChange={handleChange}
+                  className="w-full px-4 py-3 bg-[#0d2820] border border-[#2a4d42] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#00ff7f] transition-colors"
+                />
+              </div>
+
+              <div>
                 <label className="block text-sm font-semibold text-gray-300 mb-2">Subtitle *</label>
                 <textarea
                   name="subtitle"
@@ -164,6 +177,20 @@ export default function BlogForm({ blog }: BlogFormProps) {
                   rows={3}
                   className="w-full px-4 py-3 bg-[#0d2820] border border-[#2a4d42] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#00ff7f] transition-colors resize-none"
                   placeholder="A brief summary of the blog post"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="subtitleAr" className="block text-sm font-semibold text-gray-300 mb-2">Subtitle in Arabic</label>
+                <textarea
+                  id="subtitleAr"
+                  name="subtitleAr"
+                  lang="ar"
+                  dir="rtl"
+                  value={formData.subtitleAr}
+                  onChange={handleChange}
+                  rows={3}
+                  className="w-full px-4 py-3 bg-[#0d2820] border border-[#2a4d42] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#00ff7f] transition-colors resize-none"
                 />
               </div>
 
@@ -260,7 +287,7 @@ export default function BlogForm({ blog }: BlogFormProps) {
                           type: e.target.value as SectionType,
                           // Reset content/items when switching between list and non-list
                           ...(isList(e.target.value as SectionType) !== isList(section.type)
-                            ? { content: "", items: [] }
+                            ? { content: "", contentAr: "", items: [] }
                             : {}),
                         })
                       }
@@ -294,10 +321,24 @@ export default function BlogForm({ blog }: BlogFormProps) {
                         </span>
                         <input
                           type="text"
-                          value={item}
-                          onChange={(e) => updateListItem(idx, itemIdx, e.target.value)}
-                          className="flex-1 px-3 py-2 bg-[#1a3d32] border border-[#2a4d42] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#00ff7f] transition-colors text-sm"
+                          value={item.en}
+                          onChange={(e) => updateListItem(idx, itemIdx, { en: e.target.value })}
+                          // Arabic without English cannot be saved
+                          required={item.ar.trim() !== ""}
+                          className="flex-1 min-w-0 px-3 py-2 bg-[#1a3d32] border border-[#2a4d42] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#00ff7f] transition-colors text-sm"
                           placeholder="List item..."
+                        />
+                        <input
+                          type="text"
+                          lang="ar"
+                          dir="rtl"
+                          aria-label={`Item ${itemIdx + 1} in Arabic`}
+                          value={item.ar}
+                          onChange={(e) => updateListItem(idx, itemIdx, { ar: e.target.value })}
+                          // A list is in Arabic as a whole, or not at all
+                          required={item.en.trim() !== "" && section.items.some(({ ar }) => ar.trim())}
+                          className="flex-1 min-w-0 px-3 py-2 bg-[#1a3d32] border border-[#2a4d42] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#00ff7f] transition-colors text-sm"
+                          placeholder="بالعربي..."
                         />
                         <button
                           type="button"
@@ -318,19 +359,31 @@ export default function BlogForm({ blog }: BlogFormProps) {
                     </button>
                   </div>
                 ) : (
-                  <textarea
-                    value={section.content}
-                    onChange={(e) => updateSection(idx, { content: e.target.value })}
-                    rows={section.type === "Heading" ? 1 : 4}
-                    className="w-full px-4 py-3 bg-[#1a3d32] border border-[#2a4d42] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#00ff7f] transition-colors resize-none"
-                    placeholder={
-                      section.type === "Heading"
-                        ? "Section heading..."
-                        : section.type === "Quote"
-                          ? "Quote text..."
-                          : "Paragraph content..."
-                    }
-                  />
+                  <div className="grid gap-2">
+                    <textarea
+                      value={section.content}
+                      onChange={(e) => updateSection(idx, { content: e.target.value })}
+                      rows={section.type === "Heading" ? 1 : 4}
+                      className="w-full px-4 py-3 bg-[#1a3d32] border border-[#2a4d42] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#00ff7f] transition-colors resize-none"
+                      placeholder={
+                        section.type === "Heading"
+                          ? "Section heading..."
+                          : section.type === "Quote"
+                            ? "Quote text..."
+                            : "Paragraph content..."
+                      }
+                    />
+                    <textarea
+                      lang="ar"
+                      dir="rtl"
+                      aria-label={`Section ${idx + 1} in Arabic`}
+                      value={section.contentAr}
+                      onChange={(e) => updateSection(idx, { contentAr: e.target.value })}
+                      rows={section.type === "Heading" ? 1 : 4}
+                      className="w-full px-4 py-3 bg-[#1a3d32] border border-[#2a4d42] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#00ff7f] transition-colors resize-none"
+                      placeholder="بالعربي..."
+                    />
+                  </div>
                 )}
               </div>
             ))}

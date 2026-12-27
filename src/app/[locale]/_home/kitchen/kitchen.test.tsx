@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { findProduct } from "@/lib/shop/catalog";
+import { PRODUCTS } from "@/lib/shop/catalog";
 import { inShop, withoutGoods } from "@/test/in-shop";
 import { BREAD, ORANGES } from "../banner/posters";
 import { JOIN, SHEET_RIM, tornSheet } from "@/components/paper/torn";
@@ -56,7 +56,7 @@ describe.each(KITCHEN_DESIGNS)("the %s design", (design) => {
 
 it("sells only products that exist, and not those of the banners", () => {
   for (const slug of SLUGS) {
-    expect(findProduct(slug), slug).toBeDefined();
+    expect(PRODUCTS.map((product) => product.slug)).toContain(slug);
     expect([ORANGES.slug, BREAD.slug]).not.toContain(slug);
   }
 });

@@ -2,7 +2,6 @@
 
 import { refresh } from "next/cache";
 import { newAddress } from "@/lib/account/address-body";
-import { readAddress } from "@/lib/account/address-form";
 import { actionFailure } from "@/lib/api/action-failure";
 import { authedSend } from "@/lib/session/authed-send";
 import type { ActionResult } from "@/types/action-result";
@@ -26,20 +25,6 @@ export async function saveAddressAction(answers: FormData) {
       ? authedSend("PUT", "/api/v{version}/addresses/{id}", { params: { id }, body })
       : authedSend("POST", "/api/v{version}/addresses", { body: { ...body, isDefault: false } }));
   }, "Address saved.");
-}
-
-export async function addAddressAction(formData: FormData) {
-  return mutate(
-    () => authedSend("POST", "/api/v{version}/addresses", { body: { ...readAddress(formData), isDefault: false } }),
-    "Address added successfully.",
-  );
-}
-
-export async function updateAddressAction(id: string, formData: FormData) {
-  return mutate(
-    () => authedSend("PUT", "/api/v{version}/addresses/{id}", { params: { id }, body: readAddress(formData) }),
-    "Address updated successfully.",
-  );
 }
 
 export async function setDefaultAddressAction(id: string) {

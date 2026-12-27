@@ -1,0 +1,21 @@
+/* The lines of the order slip */
+.steps, .points { border-block-end: 2px solid var(--blue); font-weight: 700; }
+.steps li, .points li { border-block-start: 2px solid var(--blue); padding-block: .75rem; line-height: 1.5; }
+.steps { counter-reset: step; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); align-items: center; }
+.steps li::before { content: counter(step); color: var(--blue); font-family: var(--font-rakkas), serif; font-size: 2.75rem; font-weight: 400; line-height: 1; }
+.steps:lang(ar) li::before { content: counter(step, arabic-indic); }
+
+.note { position: relative; isolation: isolate; margin-block: 1rem; padding: 2rem min(2rem, 7vw) 2.25rem; color: #fff; font-size: 1.25em; font-weight: 700; line-height: 1.5; rotate: -1.2deg; }
+.lift, .sheet { position: absolute; z-index: -1; inset: 0; }
+.lift { filter: var(--lift-small); }
+.sheet { background: #fff; }
+.ink { background: var(--blue); }
+.ink img { opacity: .75; }
+.note[data-short] { color: var(--pink); font-family: var(--font-rakkas), serif; font-size: min(2.25rem, 10vw); font-weight: 400; line-height: 1.1; text-wrap: balance; }
+.note[data-short]:lang(ar) { font-size: min(2.5rem, 11vw); line-height: 1.4; }
+@media (min-width: 60rem) {
+  .note { margin-inline: -2.5rem; padding: 2.75rem 2.5rem 3rem; }
+  .note[data-short] { font-size: 3.2vw; }
+  .note[data-short]:lang(ar) { font-size: 3.6vw; }
+}

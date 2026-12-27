@@ -3945,6 +3945,8 @@ export interface components {
             /** Format: date-time */
             publishedAt: string;
             sections: components["schemas"]["BlogSectionDto"][];
+            titleAr: null | string;
+            subtitleAr: null | string;
         };
         BlogListItemDto: {
             /** Format: uuid */
@@ -3956,11 +3958,22 @@ export interface components {
             heroImageUrl: string;
             /** Format: date-time */
             publishedAt: string;
+            titleAr: null | string;
+            subtitleAr: null | string;
         };
         BlogSectionDto: {
             type: components["schemas"]["SectionType"];
             content: null | string;
             items: string[];
+            contentAr: null | string;
+            itemsAr: string[];
+        };
+        BlogSectionRequest: {
+            type: components["schemas"]["SectionType"];
+            content: null | string;
+            items: string[];
+            contentAr?: null | string;
+            itemsAr?: null | string[];
         };
         /** @enum {unknown} */
         BlogStatus: "Draft" | "Published";
@@ -4049,8 +4062,10 @@ export interface components {
             subtitle: string;
             author: string;
             heroImageUrl: string;
-            sections: components["schemas"]["BlogSectionDto"][];
+            sections: components["schemas"]["BlogSectionRequest"][];
             publish: boolean;
+            titleAr?: null | string;
+            subtitleAr?: null | string;
         };
         CreateCategoryCommand: {
             name: string;
@@ -4485,7 +4500,9 @@ export interface components {
             subtitle: string;
             author: string;
             heroImageUrl: string;
-            sections: components["schemas"]["BlogSectionDto"][];
+            sections: components["schemas"]["BlogSectionRequest"][];
+            titleAr?: null | string;
+            subtitleAr?: null | string;
         };
         UpdateCategoryCommand: {
             /** Format: uuid */

@@ -1,0 +1,43 @@
+/* On a phone the food ends at --food of the height, and the words stand under it. --name-room and --text-room are what the words need.
+   Text that is twice as large also breaks into twice as many lines: that is the second number in each max() */
+.poster { --food: .55; --name-room: 45vw; --text-room: max(6.5rem, 16rem - 152px); --big: 21vw; --share: calc(var(--food) / .625); height: max(146vw, (var(--name-room) + var(--text-room)) / (1 - var(--food))); overflow: clip; }
+.poster[data-title="h2"] { --food: .5; --text-room: max(9.6rem, 19rem - 150px); }
+.poster[data-title="h2"]:has(.before) { --text-room: max(11.6rem, 22rem - 166px); }
+.poster:lang(ar) { --name-room: 53vw; --big: 20vw; }
+.wide { display: none; }
+.wide, .tall { position: absolute; inset: 0; }
+
+/* The last --lap is under the next section */
+.words { position: absolute; inset-inline: var(--edge); inset-block-end: calc(1.25rem + var(--lap)); }
+.words :is(h1, h2) { margin-block-end: .16em; color: var(--name); font-size: var(--big); line-height: .86; }
+/* The tail of the g must not run into the dot of the i below it */
+.poster[data-maker="nagy"] :is(h1, h2) { line-height: 1; }
+.poster:lang(ar) :is(h1, h2) { line-height: 1.15; }
+.words span { display: block; white-space: nowrap; }
+.words p { font-size: var(--lead); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+.words .place { margin-block-start: .375rem; font-size: var(--small); font-weight: 500; }
+.words .before { margin-block-end: .5rem; }
+
+.words .go { display: inline-flex; align-items: center; gap: .625rem; margin-block-start: .75rem; color: var(--name); font-family: var(--font-rakkas), serif; font-size: 1.75rem; font-weight: 400; line-height: 1.2; }
+.go:lang(ar) { font-size: 2rem; line-height: 1.4; }
+.go svg { width: .9em; height: .9em; }
+.go svg:dir(rtl) { rotate: 180deg; }
+
+.link { display: block; }
+.link:hover .go { text-decoration: underline 3px; text-underline-offset: .2em; }
+.link:focus-visible { outline: none; }
+.link:focus-visible h2 { outline: 4px solid currentcolor; outline-offset: .1em; }
+
+@media (min-width: 60rem) {
+  .poster { --share: 1; --big: 11.4vw; height: min(50vw, 100svh - 4rem); min-height: max(38vw, 26rem); }
+  .poster:lang(ar) { --big: 13vw; }
+  .poster[data-title="h2"] { --big: 9.6vw; height: max(44vw, 29rem); }
+  .poster[data-title="h2"]:lang(ar) { --big: 9.2vw; }
+  .wide { display: block; }
+  .tall { display: none; }
+  .wide:dir(rtl), [data-flip] .wide:dir(ltr) { transform: scaleX(-1); }
+  [data-flip] .wide:dir(rtl) { transform: none; }
+  .words { inset-block: var(--lap); inset-inline: var(--edge) auto; display: grid; align-content: center; justify-items: start; width: 40vw; }
+  [data-flip] .words { inset-inline: 60vw var(--edge); width: auto; }
+  .words .go { font-size: 2.2vw; }
+}

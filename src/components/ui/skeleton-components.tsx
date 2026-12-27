@@ -161,43 +161,6 @@ export function SkeletonTable({
 }
 
 /**
- * Skeleton for product/item in a table with image
- */
-export function SkeletonProductTableRow() {
-  return (
-    <tr className="border-b border-[#2a4d42] last:border-0">
-      <td className="px-6 py-4">
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 bg-[#2a4d42] rounded-lg" />
-          <div className="space-y-2">
-            <div className="h-4 w-32 bg-[#2a4d42] rounded" />
-            <div className="h-3 w-24 bg-[#2a4d42] rounded" />
-          </div>
-        </div>
-      </td>
-      <td className="px-6 py-4">
-        <div className="h-6 bg-[#2a4d42] rounded w-20" />
-      </td>
-      <td className="px-6 py-4">
-        <div className="h-4 bg-[#2a4d42] rounded w-16" />
-      </td>
-      <td className="px-6 py-4">
-        <div className="h-4 bg-[#2a4d42] rounded w-12" />
-      </td>
-      <td className="px-6 py-4">
-        <div className="h-6 bg-[#2a4d42] rounded w-20" />
-      </td>
-      <td className="px-6 py-4">
-        <div className="flex items-center justify-end gap-2">
-          <div className="w-9 h-9 bg-[#2a4d42] rounded-lg" />
-          <div className="w-9 h-9 bg-[#2a4d42] rounded-lg" />
-        </div>
-      </td>
-    </tr>
-  );
-}
-
-/**
  * Skeleton for a form field
  */
 export function SkeletonFormField({ 
@@ -211,59 +174,6 @@ export function SkeletonFormField({
     <div className="space-y-2">
       {hasLabel && <SkeletonText className="w-20" />}
       <Skeleton className={clsx("w-full", inputHeight)} />
-    </div>
-  );
-}
-
-/**
- * Skeleton for a chart/graph area
- */
-export function SkeletonChart({ 
-  height = "h-[300px]",
-  title,
-  showControls = false
-}: { 
-  height?: string;
-  title?: string;
-  showControls?: boolean;
-}) {
-  return (
-    <div className="bg-[#1a3d32] rounded-2xl border border-[#2a4d42] p-6 animate-pulse lg:col-span-2">
-      {(title || showControls) && (
-        <div className="flex items-center justify-between mb-6">
-          {title && (
-            <div className="space-y-2">
-              <div className="h-5 w-40 bg-[#2a4d42] rounded" />
-              <div className="h-4 w-56 bg-[#2a4d42] rounded" />
-            </div>
-          )}
-          {showControls && <div className="h-9 w-24 bg-[#2a4d42] rounded-lg" />}
-        </div>
-      )}
-      <div className={clsx(height, "w-full bg-[#2a4d42] rounded-xl relative overflow-hidden")}>
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent animate-shimmer" />
-      </div>
-    </div>
-  );
-}
-
-/**
- * Skeleton for a list item with icon and text
- */
-export function SkeletonListItem({ 
-  hasIcon = true,
-  hasSecondaryText = false 
-}: { 
-  hasIcon?: boolean;
-  hasSecondaryText?: boolean;
-}) {
-  return (
-    <div className="flex items-center gap-3 p-4">
-      {hasIcon && <Skeleton className="w-10 h-10 rounded-lg flex-shrink-0" />}
-      <div className="flex-1 space-y-2">
-        <Skeleton className="h-4 w-3/4" />
-        {hasSecondaryText && <Skeleton className="h-3 w-1/2" />}
-      </div>
     </div>
   );
 }
@@ -291,33 +201,6 @@ export function SkeletonFilters({
         ))}
       </div>
     </div>
-  );
-}
-
-/**
- * Skeleton for sidebar info cards
- */
-export function SkeletonInfoCard({ 
-  rows = 3,
-  title 
-}: { 
-  rows?: number;
-  title?: string;
-}) {
-  return (
-    <SkeletonCard>
-      {title && <div className="h-6 bg-[#2a4d42] rounded w-32 mb-4" />}
-      <div className="space-y-3">
-        {Array.from({ length: rows }).map((_, i) => (
-          <div key={i} className="flex items-start gap-3">
-            <div className="flex-1 space-y-1">
-              <div className="h-3 bg-[#2a4d42] rounded w-16" />
-              <div className="h-5 bg-[#2a4d42] rounded w-full" />
-            </div>
-          </div>
-        ))}
-      </div>
-    </SkeletonCard>
   );
 }
 
@@ -476,53 +359,6 @@ export function SpecificSkeletonPageLayout({
     </div>
   );
 }
-
-/**
- * Dashboard-specific skeleton layout
- */
-export function SkeletonDashboard() {
-  return (
-    <div className="space-y-6">
-      <h1 className="h-9 w-32 bg-[#2a4d42] rounded animate-pulse" />
-      
-      <SkeletonStatCards count={4} />
-      
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2">
-          <SkeletonChart showControls title="Sales Overview" />
-        </div>
-        <SkeletonCard>
-          <div className="h-6 w-48 bg-[#2a4d42] rounded mb-6" />
-          <div className="space-y-4">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 rounded-full bg-[#2a4d42]" />
-                  <div className="h-4 w-24 bg-[#2a4d42] rounded" />
-                </div>
-                <div className="h-4 w-16 bg-[#2a4d42] rounded" />
-              </div>
-            ))}
-          </div>
-        </SkeletonCard>
-      </div>
-      
-      <SkeletonTable 
-        headers={["PRODUCT", "CATEGORY", "PRICE", "SOLD", "STATUS"]}
-        rows={5}
-        columns={[
-          { width: "w-48" },
-          { width: "w-24" },
-          { width: "w-16" },
-          { width: "w-10" },
-          { width: "w-16" }
-        ]}
-      />
-    </div>
-  );
-}
-
-
 
 /**
  * Table page skeleton (for products, orders, users lists)

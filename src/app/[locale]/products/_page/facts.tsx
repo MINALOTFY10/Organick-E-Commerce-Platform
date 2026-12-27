@@ -2,6 +2,7 @@ import { useShop } from "@/components/shop/shop-provider";
 import { Stepper } from "@/components/shop/stepper";
 import { useOrder } from "@/components/shop/use-order";
 import { Button } from "@/components/form/button";
+import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { useLang } from "@/lib/shop/use-lang";
 import type { ShelfProduct } from "@/lib/shop/shelf";
@@ -18,7 +19,7 @@ export function Facts({ product }: { product: ShelfProduct }) {
   const lines = [
     [SAY.price, <>{price(product.price)} <Was product={product} /></>],
     product.size && [SAY.size, t(product.size)],
-    maker && [SAY.from, `${t(maker.name)}${copy("comma")}${t(maker.place)}`],
+    maker && [SAY.from, <><Link href={`/makers/${product.maker}`}>{t(maker.name)}</Link>{copy("comma")}{t(maker.place)}</>],
     [SAY.brings, `${t(area.name)}${copy("comma")}${number(area.minutes)} ${copy("minutes")}`],
   ].filter(Boolean) as [typeof SAY.price, React.ReactNode][];
   return <dl className={s.facts}>{lines.map(([name, fact]) => <div key={name.en}><dt>{t(name)}</dt><dd>{fact}</dd></div>)}</dl>;

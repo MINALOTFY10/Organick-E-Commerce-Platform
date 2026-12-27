@@ -1,0 +1,38 @@
+/* Deep blue, between the pink slip and the blue foot of the page */
+.answers { --line: 3px solid var(--blue); position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.75rem .5rem; align-items: center; padding: calc(var(--lap) + 2rem) var(--edge) calc(var(--lap) + 3rem); color: var(--pink); /* A star that is turned is wider than it looks */ overflow-x: clip; }
+.deep { z-index: -1; background: var(--deep); }
+/* Its longest word is 2.25 times as wide as its letters are high, and beside it stands the star */
+.answers h2 { font-size: min(1.6 * var(--strip), (61vw - 2 * var(--edge)) / 2.25); line-height: .9; }
+.answers h2:lang(ar) { line-height: 1.15; }
+/* The answers stand in the columns of the section */
+.answers dl { display: contents; }
+.answers dl > div:not(.star) { display: grid; grid-column: 1 / -1; align-content: start; gap: .25rem; align-self: stretch; padding-block-start: 1.25rem; border-block-start: var(--line); }
+.answers :is(dt, small, p, li span) { color: #fff; font-family: var(--font-tajawal), sans-serif; line-height: 1.4; }
+.answers dt { font-size: var(--lead); font-weight: 700; }
+.answers dd { font-family: var(--font-rakkas), serif; font-size: 2.25rem; line-height: 1.15; }
+.answers dd:lang(ar) { line-height: 1.4; }
+.answers small { font-size: 1.0625rem; font-weight: 500; }
+.answers p { margin-block-end: 1rem; font-size: 1.0625rem; font-weight: 500; }
+/* With large letters the areas stand under their minutes */
+.answers li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .75rem; padding-block: .375rem; }
+.answers li + li { border-block-start: 1px solid var(--blue); }
+.answers li b { flex: 0 0 6rem; font-weight: 400; white-space: nowrap; }
+.answers li span { flex: 1 1 9rem; min-width: 0; font-size: 1.125rem; font-weight: 700; }
+.answers .star { display: grid; place-content: center; width: 38vw; aspect-ratio: 1; background: #fff; clip-path: var(--star); text-align: center; rotate: 8deg; }
+.answers .star :is(dt, dd) { color: var(--blue); line-height: 1.15; }
+.answers .star dt { font-size: max(.875rem, 4.4vw); }
+.answers .star dd { font-size: 7.5vw; white-space: nowrap; }
+
+@media (min-width: 60rem) {
+  .answers { grid-template-columns: minmax(0, 1fr) auto minmax(0, 44vw); gap: 2vw 0; padding-block: calc(var(--lap) + 3vw) calc(var(--lap) + 4vw); }
+  .answers h2 { font-size: calc(1.6 * var(--strip)); }
+  .answers h2:lang(ar) { font-size: calc(1.45 * var(--strip)); }
+  .answers dl > div:not(.star) { grid-column: 1 / span 2; }
+  .answers dl > .places.places { grid-column: 3; grid-row: 1 / span 4; margin-inline-start: 4vw; }
+  .answers dd { font-size: 3vw; }
+  .answers li b { flex-basis: 9vw; }
+  .answers li span { font-size: var(--lead); }
+  .answers .star { width: 15vw; }
+  .answers .star dt { font-size: 1.6vw; }
+  .answers .star dd { font-size: 2.8vw; }
+}

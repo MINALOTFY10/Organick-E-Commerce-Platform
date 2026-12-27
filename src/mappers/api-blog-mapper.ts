@@ -1,6 +1,7 @@
 import type { components } from "@/lib/api/schema";
 import type Blog from "@/types/blog";
 import type BlogSection from "@/types/blog-section";
+import type { Written } from "@/types/blog-section";
 
 type Schemas = components["schemas"];
 
@@ -12,19 +13,17 @@ const SECTION_TYPES: Record<Schemas["SectionType"], BlogSection["type"]> = {
   Quote: "QUOTE",
 };
 
-export function toBlogSummary(dto: Schemas["BlogListItemDto"]): Blog {
-  const date = new Date(dto.publishedAt ?? 0);
+const written = (en: string, ar: string | null | undefined): Written => ({ en, ar: ar || null });
 
+export function toBlogSummary(dto: Schemas["BlogListItemDto"]): Blog {
   return {
     id: dto.id,
     slug: dto.slug,
     heroImage: dto.heroImageUrl,
-    publishDate: date.toISOString().split("T")[0],
-    month: date.toLocaleString("en-US", { month: "short", timeZone: "UTC" }),
-    day: date.toLocaleString("en-US", { day: "2-digit", timeZone: "UTC" }),
+    publishDate: dto.publishedAt,
     author: dto.author,
-    title: dto.title,
-    subtitle: dto.subtitle,
+    title: written(dto.title, dto.titleAr),
+    subtitle: written(dto.subtitle, dto.subtitleAr),
     sections: [],
   };
 }
@@ -32,13 +31,12 @@ export function toBlogSummary(dto: Schemas["BlogListItemDto"]): Blog {
 export function toBlog(dto: Schemas["BlogDto"]): Blog {
   return {
     ...toBlogSummary(dto),
-    // The API returns sections already in display order.
-    sections: dto.sections.map((section, index) => ({
+    // The API returns sections already in display order, and an Arabic item for every English one or for none
+    sections: dto.sections.map(({ type, content, contentAr, items, itemsAr }, index) => ({
       id: `${dto.id}-${index}`,
-      type: SECTION_TYPES[section.type],
-      content: section.content,
-      items: section.items,
-      order: index,
+      type: SECTION_TYPES[type],
+      content: content === null ? null : written(content, contentAr),
+      items: items.map((item, at) => written(item, itemsAr?.[at])),
     })),
   };
 }

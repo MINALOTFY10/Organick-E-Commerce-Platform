@@ -22,7 +22,7 @@ Prices are in Egyptian pounds (EGP).
 
 ## Technology
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Framer Motion, Vitest.
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Vitest.
 
 ## Running locally
 

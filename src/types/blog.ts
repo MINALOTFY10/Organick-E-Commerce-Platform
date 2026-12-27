@@ -1,14 +1,13 @@
-import BlogSection from "./blog-section";
+import type BlogSection from "./blog-section";
+import type { Written } from "./blog-section";
 
 export default interface Blog {
-    id: string;
-    slug: string;
-    heroImage: string;
-    publishDate: string;
-    month: string;
-    day: string;
-    author: string;
-    title: string;
-    subtitle: string;
-    sections: BlogSection[];
+  id: string;
+  slug: string;
+  heroImage: string;
+  publishDate: string;
+  author: string;
+  title: Written;
+  subtitle: Written;
+  sections: BlogSection[];
 }

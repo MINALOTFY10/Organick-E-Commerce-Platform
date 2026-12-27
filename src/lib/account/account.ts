@@ -9,7 +9,6 @@ type Schemas = components["schemas"];
 export type Address = Schemas["AddressDto"];
 export type Order = Schemas["OrderDto"];
 export type FavouriteProduct = Schemas["FavouriteProductDto"];
-export type OrderSummary = Schemas["OrderListItemDto"];
 export type MyReview = Schemas["MyReviewDto"];
 
 export function getAddresses() {

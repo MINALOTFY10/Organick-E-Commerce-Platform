@@ -2,7 +2,7 @@
 
 import { CATEGORIES, PRODUCTS, type CategoryId } from "./catalog";
 import type { Text } from "./lang";
-import type { MakerId } from "./makers";
+import { MADE_BY, type MakerId } from "./makers";
 import { normalise } from "./normalise";
 import { BREAKFASTS, type Goods } from "./shop-data";
 
@@ -68,5 +68,5 @@ export const BUILT_IN_SHELF: Shelf = {
   products: [
     ...BREAKFASTS.map((one) => ({ ...one, category: "breakfast", soldOut: false })),
     ...PRODUCTS.map(({ slug, name, price, size, was, about, category }) => ({ slug, name, price, size, was, about, category: slugOf(category), soldOut: false })),
-  ],
+  ].map((one) => ({ ...one, maker: MADE_BY[one.slug] })),
 };

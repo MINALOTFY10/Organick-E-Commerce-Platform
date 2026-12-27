@@ -1,13 +1,11 @@
 /** Everything that is for sale, for the product pages (server side only). */
 
 import { inShopOrder } from "@/lib/shop/food-photos";
-import { MAKERS, type MakerId } from "@/lib/shop/makers";
+import { isMaker } from "@/lib/shop/makers";
 import { BUILT_IN_SHELF, type Shelf, type ShelfProduct } from "@/lib/shop/shelf";
 import { apiGet } from "./client";
 import { inTime } from "./in-time";
 import { getShopProducts, REVALIDATE_SECONDS, text } from "./shop-data";
-
-const isMaker = (slug?: string | null): slug is MakerId => !!slug && slug in MAKERS;
 
 async function readShelf(): Promise<Shelf> {
   const [products, categories] = await Promise.all([getShopProducts(), apiGet("/api/v{version}/Categories", { revalidate: REVALIDATE_SECONDS })]);
@@ -19,7 +17,7 @@ async function readShelf(): Promise<Shelf> {
       id: one.id, slug: one.slug, name: text(one.name, one.nameAr), about: text(one.summary, one.summaryAr),
       price: Number(one.startingPrice), was: one.compareAtPrice == null ? undefined : Number(one.compareAtPrice), soldOut: !one.isInStock,
       category: slugs.get(one.categoryId) ?? "", size: one.size ? text(one.size, one.sizeAr) : undefined,
-      maker: isMaker(one.makerSlug) ? one.makerSlug : undefined, image: one.imageUrl,
+      maker: one.makerSlug && isMaker(one.makerSlug) ? one.makerSlug : undefined, image: one.imageUrl,
     }))),
   };
 }

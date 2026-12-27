@@ -1,0 +1,16 @@
+.paper { background: var(--deep); }
+.all { position: relative; padding: calc(var(--lap) + 1.75rem) var(--edge) calc(var(--lap) + 2rem); }
+.all a { display: grid; padding-block: .75rem; color: #fff; }
+.all b { font-family: var(--font-rakkas), serif; font-weight: 400; font-size: 12vw; line-height: 1; color: var(--pink); transition: color .2s; }
+.all b:lang(ar) { font-size: 14vw; line-height: 1.2; }
+.all span { font-size: 1.0625rem; font-weight: 500; }
+.all b + span { font-weight: 700; }
+.all a:hover b { color: #fff; }
+.all a:focus-visible { outline-color: #fff; }
+
+@media (min-width: 60rem) {
+  .all { padding-block: calc(var(--lap) + 1.5vw) calc(var(--lap) + 1.5vw); }
+  .all a { grid-template-columns: 39vw 17.5vw 1fr; align-items: baseline; gap: 1.5vw; padding-block: .35vw; }
+  .all b, .all b:lang(ar) { font-size: 5.6vw; }
+  .all span { font-size: var(--small); }
+}

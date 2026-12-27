@@ -1,45 +1,23 @@
+/* The admin area. The shop has its own styles, see [locale]/shop.css. */
 @import "tailwindcss";
-@import "./animations.css";
 
-/* ============================================================================
-   DESIGN TOKENS
-   ============================================================================ */
 :root {
-  /* Core Surface Colors */
   --background: #F9F8F8;
   --foreground: #171717;
-
-  /* Brand Colors (consolidated — use these everywhere) */
   --primary-color: #274C5B;
   --secondary-color: #7EB693;
-  --color-primary: #274C5B;
-  --color-secondary: #7EB693;
-
-  /* Accent & UI Colors */
-  --accent-color: #EFD372;
-  --muted-color: #D4D4D4;
   --muted-foreground: #525C60;
 
-  /* Consistent Border Radius */
+  /* They take the place of the sizes behind rounded-lg and the others of Tailwind */
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 1rem;
   --radius-xl: 1.5rem;
   --radius-2xl: 1.875rem;
-
-  /* Consistent Shadows */
-  --shadow-card: 0 4px 24px rgba(39, 76, 91, 0.08);
-  --shadow-card-hover: 0 12px 40px rgba(39, 76, 91, 0.14);
-  --shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.1);
-
-  /* Transition defaults */
-  --transition-base: 200ms ease;
-  --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ============================================================================
-   BASE STYLES
-   ============================================================================ */
+html { scroll-behavior: smooth; }
+
 body {
   overflow-x: hidden;
   position: relative;
@@ -51,151 +29,35 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ============================================================================
-   ACCESSIBILITY
-   ============================================================================ */
+*:focus-visible { outline: 2px solid var(--secondary-color); outline-offset: 2px; }
+*:focus:not(:focus-visible) { outline: none; }
 
-/* Skip to content link — hidden until focused */
-.skip-to-content {
-  position: absolute;
-  top: -100%;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 9999;
-  padding: 0.75rem 1.5rem;
-  background: var(--primary-color);
-  color: white;
-  font-weight: 700;
-  border-radius: var(--radius-md);
-  text-decoration: none;
-  transition: top var(--transition-smooth);
-}
-.skip-to-content:focus {
-  top: 1rem;
+/* A calmer animate-pulse than the one of Tailwind */
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
 }
 
-/* Improved focus-visible ring (global) */
-*:focus-visible {
-  outline: 2px solid var(--secondary-color);
-  outline-offset: 2px;
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 8px; }
+::-webkit-scrollbar-thumb { background: var(--primary-color); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #1f3d40; }
+
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-track { background: #1a1a1a; }
+  ::-webkit-scrollbar-thumb { background: #4a4a4a; }
+  ::-webkit-scrollbar-thumb:hover { background: #5a5a5a; }
 }
 
-/* Remove focus outline for mouse users */
-*:focus:not(:focus-visible) {
-  outline: none;
-}
-
-/* Visually hidden but accessible to screen readers */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
-}
-
-/* ============================================================================
-   SCROLLBAR UTILITY
-   ============================================================================ */
-@layer utilities {
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-/* ============================================================================
-   SKELETON ANIMATIONS
-   ============================================================================ */
-
-/* Shimmer animation for charts and large content areas */
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-.animate-shimmer {
-  animation: shimmer 2s infinite;
-}
-
-/* Optional: Customize pulse animation speed */
-@keyframes custom-pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
-
-/* If you want faster/slower pulse, override Tailwind's default */
-.animate-pulse-fast {
-  animation: custom-pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-.animate-pulse-slow {
-  animation: custom-pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-/* Optional: Wave animation for progressive loading effect */
-@keyframes wave {
-  0% {
-    transform: translateX(-100%);
-  }
-  50% {
-    transform: translateX(100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-.animate-wave {
-  position: relative;
-  overflow: hidden;
-}
-
-.animate-wave::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  transform: translateX(-100%);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.1),
-    transparent
-  );
-  animation: wave 2s infinite;
-}
-
-/* ============================================================================
-   CUSTOM UTILITIES
-   ============================================================================ */
-@layer utilities {
-  .scrollbar-hide {
-    /* Firefox */
-    scrollbar-width: none;
-    /* IE and Edge */
-    -ms-overflow-style: none;
-  }
-  
-  .scrollbar-hide::-webkit-scrollbar {
-    /* Chrome, Safari, and Opera */
-    display: none;
-  }
+@media print {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

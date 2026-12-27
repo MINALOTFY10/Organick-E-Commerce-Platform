@@ -18,11 +18,3 @@ export function toCents(dollars: number | string): number {
 export function toDollars(cents: number): number {
   return cents / 100;
 }
-
-/**
- * Return the effective selling price in cents.
- * Uses salePrice when it is a positive number, otherwise falls back to price.
- */
-export function effectivePrice(price: number, salePrice?: number | null): number {
-  return typeof salePrice === "number" && salePrice > 0 ? salePrice : price;
-}

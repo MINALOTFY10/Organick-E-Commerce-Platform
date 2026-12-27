@@ -1,5 +1,6 @@
 "use server";
 
+import { isRight, QUESTIONS, readLetter } from "@/lib/shop/letter";
 import { withAdmin } from "@/lib/action-auth";
 import { actionFailure } from "@/lib/api/action-failure";
 import { body } from "@/lib/api/body";
@@ -12,64 +13,20 @@ import type { ActionResult } from "@/types/action-result";
 
 // ── Public mutations ──────────────────────────────────────────────────────────
 
-/** Submit a contact form (no auth required). */
-export async function submitContactForm(formData: FormData): Promise<ActionResult> {
-  const fullName = formData.get("fullName") as string | null;
-  const email = formData.get("email") as string | null;
-  const company = formData.get("company") as string | null;
-  const phone = formData.get("phone") as string | null;
-  const message = formData.get("message") as string | null;
-
-  // Basic validation
-  const errors: Record<string, string[]> = {};
-
-  if (!fullName || fullName.trim().length < 2) {
-    errors.fullName = ["Full name is required (min 2 characters)."];
-  } else if (fullName.length > 200) {
-    errors.fullName = ["Full name is too long (max 200 characters)."];
-  }
-
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    errors.email = ["A valid email address is required."];
-  } else if (email.length > 320) {
-    errors.email = ["Email address is too long."];
-  }
-
-  if (!message || message.trim().length < 10) {
-    errors.message = ["Message must be at least 10 characters."];
-  } else if (message.length > 5000) {
-    errors.message = ["Message is too long (max 5000 characters)."];
-  }
-
-  if (company && company.length > 200) {
-    errors.company = ["Company name is too long (max 200 characters)."];
-  }
-
-  if (phone && phone.length > 30) {
-    errors.phone = ["Phone number is too long (max 30 characters)."];
-  }
-
-  if (Object.keys(errors).length > 0) {
-    return {
-      success: false,
-      message: "Please fix the highlighted errors.",
-      errors,
-    };
+/** Sends the message of a visitor to the shop. Nobody needs an account for it. */
+export async function submitContactForm(answers: FormData): Promise<ActionResult> {
+  const letter = readLetter(answers);
+  if (!QUESTIONS.every((question) => isRight(question, letter[question]))) {
+    return { success: false, message: "Please look at your answers again.", status: 400 };
   }
 
   try {
     await apiSend("POST", "/api/v{version}/contact", {
-      body: {
-        fullName: fullName!.trim(),
-        email: email!.trim(),
-        company: company?.trim() || null,
-        phone: phone?.trim() || null,
-        message: message!.trim(),
-      },
+      body: body("SubmitContactMessageCommand", { ...letter, phone: letter.phone || null, company: null }),
       // The API limits how many messages one visitor can send.
       headers: clientHeaders(await headers()),
     });
-    return { success: true, message: "Your message has been sent successfully! We'll get back to you soon." };
+    return { success: true, message: "We have your message." };
   } catch (error) {
     return actionFailure(error);
   }

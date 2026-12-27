@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { generateMetadata as lostPage } from "@/app/[locale]/not-found";
 import { pageLang } from "@/i18n/page-lang";
 import { getSaid } from "@/lib/api/said";
 import { getFromShelf } from "@/lib/api/shelf";
@@ -13,7 +14,7 @@ const pathOf = (slug: string) => `products/${encodeURIComponent(slug)}`;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [lang, { slug }] = await Promise.all([pageLang(params), params]);
   const found = await getFromShelf(slug);
-  if (!found) return {};
+  if (!found) return lostPage();
   const { name, about } = found.product, path = pathOf(slug);
   return { title: name[lang], description: about[lang], alternates: { canonical: `/${lang}/${path}`, languages: { en: `/en/${path}`, ar: `/ar/${path}` } } };
 }

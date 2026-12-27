@@ -5,7 +5,7 @@
  *    write cookies while they render.
  * 2. Sends signed-out visitors away from private pages. This is a convenience:
  *    the pages, actions and the API check permissions themselves.
- * 3. Gives every page of the new shop a language in its address: /en or /ar.
+ * 3. Gives every page of the shop a language in its address: /en or /ar.
  */
 
 import createMiddleware from "next-intl/middleware";
@@ -15,12 +15,10 @@ import { clientHeaders } from "@/lib/session/client-headers";
 import { ACCESS_COOKIE, REFRESH_COOKIE, sessionCookies } from "@/lib/session/cookies";
 import { refreshSession, type RefreshOutcome } from "@/lib/session/refresh";
 
-const PRIVATE_PAGES = ["/account", "/admin", "/checkout", "/profile", "/thanks"];
+const PRIVATE_PAGES = ["/account", "/admin", "/checkout", "/thanks"];
 
-/** Pages from before the new design. They are in English only and have no language in their address. */
-const OLD_PAGES = [
-  "/about", "/admin", "/blog", "/contact", "/designs", "/profile", "/service", "/thankyou", "/unauthorized",
-];
+/** The admin area is in English only. `/api` and `/_next` are not pages. */
+const WITHOUT_LANGUAGE = ["/admin", "/api", "/_next"];
 
 const isUnder = (pathname: string, pages: string[]) => pages.some((page) => pathname === page || pathname.startsWith(`${page}/`));
 
@@ -29,8 +27,8 @@ const LANGUAGE = new RegExp(`^/(${routing.locales.join("|")})(?=/|$)`);
 /** The same address without its language: /ar/checkout and /checkout are the same page. */
 const withoutLanguage = (pathname: string) => pathname.replace(LANGUAGE, "") || "/";
 
-/** The pages of the new shop. `/robots.txt` and other files have a dot, and `/api` and `/_next` are not pages. */
-const hasLanguage = (pathname: string) => !isUnder(pathname, ["/api", "/_next", ...OLD_PAGES]) && !pathname.includes(".");
+/** The pages of the shop. `/robots.txt` and other files have a dot. */
+const hasLanguage = (pathname: string) => !isUnder(pathname, WITHOUT_LANGUAGE) && !pathname.includes(".");
 
 /** An Arabic address that was cut in the middle of a letter, such as /ar/%D8, cannot be read. */
 const isReadable = (pathname: string) => {

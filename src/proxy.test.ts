@@ -52,9 +52,20 @@ describe("the links in our mails, which have no language", () => {
   });
 });
 
-describe("pages that have no language yet", () => {
-  it.each(["/about", "/blog/one", "/designs/1", "/service/details"])("%s stays where it is", async (path) => {
-    expect(goesTo(await visit(path, { "accept-language": "ar" }))).toBeNull();
+describe("the pages from before the new design", () => {
+  it.each(["/blog", "/blog/one", "/contact", "/makers"])("%s has a language now", async (path) => {
+    expect(goesTo(await visit(path, { "accept-language": "ar" }))).toBe(`/ar${path}`);
+  });
+
+  // The shop answers 404 to these, in a language
+  it.each(["/service", "/service/details", "/designs", "/designs/1", "/designs/home", "/thankyou", "/profile"])("%s is gone, and does not ask for a sign-in", async (path) => {
+    expect(goesTo(await visit(path, { "accept-language": "ar" }))).toBe(`/ar${path}`);
+  });
+});
+
+describe("addresses that have no language", () => {
+  it.each(["/admin", "/admin/orders/o-1"])("%s stays where it is", async (path) => {
+    expect(goesTo(await visit(path, { "accept-language": "ar", cookie: `${ACCESS_COOKIE}=good` }))).toBeNull();
   });
 
   it.each(["/api/categories", "/robots.txt", "/sitemap.xml", "/_next/something"])("%s is not a page", async (path) => {
@@ -101,7 +112,7 @@ describe("signing in", () => {
     expect(goesTo(await visit("/account", { cookie: `${ACCESS_COOKIE}=good`, "accept-language": "ar" }))).toBe("/ar/account");
   });
 
-  it.each(["/ar", "/about"])("gives a renewed session to the page and to the browser (%s)", async (path) => {
+  it.each(["/ar", "/admin"])("gives a renewed session to the page and to the browser (%s)", async (path) => {
     vi.mocked(refreshSession).mockResolvedValue({
       status: "refreshed",
       tokens: { accessToken: "new-access", refreshToken: "new-refresh", accessTokenExpiresAt: new Date(Date.now() + 60_000).toISOString(), refreshTokenExpiresAt: new Date(Date.now() + 600_000).toISOString() },

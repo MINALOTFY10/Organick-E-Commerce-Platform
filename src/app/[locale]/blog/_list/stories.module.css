@@ -1,0 +1,15 @@
+/* The next sheet lies --lap over its foot */
+.head { position: relative; isolation: isolate; margin-block-start: calc(-1 * var(--lap)); padding: calc(var(--lap) + 1.25rem) var(--edge) calc(var(--lap) + 1rem); color: var(--pink); }
+.ink { z-index: -1; background: var(--blue); }
+.ink img { opacity: .75; }
+.head h1 { font-size: 19vw; line-height: .95; }
+.head h1:lang(ar) { font-size: 20vw; line-height: 1.2; }
+.head[data-empty] { display: grid; align-content: center; justify-items: start; gap: 1.25rem; min-height: min(36rem, 78svh); }
+.head p { color: #fff; font-size: var(--lead); font-weight: 700; }
+@media (min-width: 60rem) {
+  .head { padding-block: calc(var(--lap) + 2.2vw) calc(var(--lap) + .2vw); }
+  .head h1 { font-size: 11vw; line-height: .85; white-space: nowrap; }
+  .head h1:lang(ar) { font-size: 11.5vw; line-height: 1.1; }
+  /* The newest story ends where a normal screen ends */
+  .newest { --story: clamp(31vw, 100svh - 4.5rem - 16.5vw, 43vw); }
+}

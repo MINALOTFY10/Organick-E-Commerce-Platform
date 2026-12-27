@@ -1,0 +1,22 @@
+/* The title stands in the tea. The cup is 312 parts from the top and 408 from the start of a photo of 862 high, so its place is known on every screen.
+   The photo is turned around with the page */
+.tea { object-fit: cover; object-position: 100% 0; }
+.tea:lang(en) { transform: scaleX(-1); }
+/* Doubled names: these win over the sizes in slip-page.module.css, whatever file loads first */
+.contact.contact h1 { padding-block-start: calc(14vw - 1rem); padding-inline: 20vw 36vw; text-align: center; }
+.contact.contact h1:lang(ar) { padding-block-start: calc(18.5vw - 1rem); font-size: 19vw; line-height: .95; }
+
+.form, .sent { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); align-items: start; gap: 1.5rem; }
+.lead { color: var(--deep); font-weight: 700; text-wrap: pretty; }
+.ways { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 2rem; }
+/* The news stays clear of the top bar when the focus goes there */
+.sent > :first-child { scroll-margin-block: 7rem; outline: none; }
+.sent blockquote { padding-block: 1.25rem; border-block: 3px solid; color: var(--deep); font-size: 1.25rem; font-weight: 700; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
+
+@media (min-width: 60rem) {
+  /* The same part of the photo is cut off as stands before the middle of the cup, so the cup stays there on a high screen too */
+  .tea { object-position: 68.4% 0; }
+  .contact.contact h1 { --middle: max(24.2vw, 36.2svh); inset-block-start: 2.5vw; padding-block-start: calc(var(--middle) - 14.8vw); padding-inline: calc(18.6vw - var(--edge)) calc(9.4vw - var(--edge)); font-size: 14.5vw; }
+  .contact.contact h1:lang(ar) { padding-block-start: calc(var(--middle) - 11.9vw); font-size: 14.5vw; }
+}

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { MESSAGES } from "@/i18n/messages";
 import { inShop } from "@/test/in-shop";
@@ -37,5 +37,10 @@ describe.each(["en", "ar"] as const)("the footer (%s)", (lang) => {
     expect(text).toContain({ en: "Pay with cash or card", ar: "ادفع كاش أو بالكارت" }[lang]);
     expect(text).toContain({ en: "A portfolio project.", ar: "مشروع تجريبي." }[lang]);
     expect(text).toContain("Unsplash");
+  });
+
+  it("leads to the small pages, in the same language", () => {
+    const links = within(footer()).getAllByRole("link");
+    expect(links.map((link) => link.getAttribute("href"))).toEqual(["/makers", "/blog", "/contact"].map((page) => `/${lang}${page}`));
   });
 });

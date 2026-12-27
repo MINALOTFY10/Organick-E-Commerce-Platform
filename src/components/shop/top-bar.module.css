@@ -26,3 +26,5 @@
 @media (min-width: 60rem) { .bar { min-height: 4.5rem; } .logo { font-size: 2.5rem; } }
 @media (max-width: 24rem) { .area svg { display: none; } .logo { font-size: 1.625rem; } }
 @media (max-width: 22rem) { .logo { font-size: 1.5rem; } .food, .area, .account, .lang { font-size: .9375rem; } .food { padding-inline: .25rem; } }
+/* Letters twice as large on a phone: two rows, and the bar goes away with the page */
+@media (max-width: 18rem) { .bar { position: relative; flex-wrap: wrap; justify-content: space-between; } }

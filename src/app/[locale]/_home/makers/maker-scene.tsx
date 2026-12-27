@@ -37,9 +37,18 @@ const WIDE: Record<MakerId, Place> = {
   warda: { wide: 118, from: [0.48, 0.52], to: [0.51, 0.52], tear: 0.53, slope: 5 },
   farid: { wide: 118, from: [0.255, 0.755], to: [0.56, 0.6], tear: 0.55, slope: 5 },
 };
+/** The same as wide, for a poster that goes from side to side of the screen. */
+const PAGE: Record<MakerId, Place> = {
+  samir: { wide: 88, from: [0.49, 0.66], to: [0.715, 0.57], tear: 0.555, slope: 3 },
+  hoda: { wide: 78, from: [0.5, 0.48], to: [0.74, 0.5], tear: 0.53, slope: 3 },
+  nagy: { wide: 84, from: [0.52, 0.6], to: [0.7, 0.55], tear: 0.5, slope: 3 },
+  warda: { wide: 100, from: [0.48, 0.52], to: [0.59, 0.5], tear: 0.54, slope: 3 },
+  farid: { wide: 85, from: [0.255, 0.755], to: [0.55, 0.55], tear: 0.53, slope: 3 },
+};
 const SHAPES = {
   tall: { places: TALL, torn: tornOver, rim: 2.6, sizes: "(min-width: 60rem) 50vw, 200vw" },
   wide: { places: WIDE, torn: tornBeside, rim: 0.9, sizes: "80vw" },
+  page: { places: PAGE, torn: tornBeside, rim: 0.5, sizes: "100vw" },
 };
 
 /** A height in the scene. A design whose foot lies under the next section says in --share how much of the scene is in sight. */
@@ -51,7 +60,7 @@ export function MakerScene({ story, shape, seed }: { story: Story; shape: keyof 
   const { places, torn, rim, sizes } = SHAPES[shape];
   const { wide, from, to, tear, slope } = places[maker];
   const height = HEIGHTS[maker], id = `food-${shape}-${maker}`;
-  const outline = OUTLINES[shape === "wide" && maker === "warda" ? "wardaSide" : maker];
+  const outline = OUTLINES[shape !== "tall" && maker === "warda" ? "wardaSide" : maker];
   const place = { "--wide": wide, "--ratio": height / 1250, "--from-x": from[0], "--from-y": from[1], "--to-x": to[0], "--to-y": inSight(to[1]), "--tear": shape === "tall" ? inSight(tear) : tear } as React.CSSProperties;
   const picture = (food?: "shadow" | "top") => (
     <div className={`${s.photo} ${food === "shadow" ? s.shadow : ""}`}>

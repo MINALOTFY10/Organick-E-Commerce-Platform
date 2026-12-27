@@ -17,3 +17,16 @@ export const MAKERS = {
 } satisfies Record<string, Maker>;
 
 export type MakerId = keyof typeof MAKERS;
+
+/** Not every word: "toString" is in every object, but it is no maker. */
+export const isMaker = (id: string): id is MakerId => Object.hasOwn(MAKERS, id);
+
+/** Who makes what in the built-in shelf. The API says it for everything that it knows. */
+export const MADE_BY: Record<string, MakerId | undefined> = {
+  "taameya-breakfast": "samir",
+  "feteer-breakfast": "hoda", "whole-wheat-bread": "hoda", "cardamom-rusk": "hoda",
+  "eggs-breakfast": "nagy", "fresh-cow-milk": "nagy", "free-range-eggs": "nagy", "natural-yogurt": "nagy", "cheddar-block": "nagy", "unsalted-butter": "nagy",
+  "forest-honey": "warda", "medjool-dates": "warda", "strawberry-jam": "warda",
+  "pomegranates": "farid", "mangoes": "farid", "oranges": "farid", "strawberries": "farid", "watermelon": "farid", "bananas": "farid",
+  "tomatoes": "farid", "bell-peppers": "farid", "cucumbers": "farid", "red-onions": "farid", "potatoes": "farid", "garlic": "farid",
+};

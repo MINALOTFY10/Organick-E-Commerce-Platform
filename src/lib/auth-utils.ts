@@ -47,7 +47,3 @@ export async function requireAdmin(): Promise<Session> {
   if (session.user.role !== "ADMIN") redirect("/unauthorized");
   return session;
 }
-
-export async function getUserId(): Promise<string | null> {
-  return (await getServerSession())?.user.id ?? null;
-}

@@ -59,7 +59,7 @@ describe("proxy", () => {
   });
 
   it("lets a public page through without calling the API", async () => {
-    const response = await proxy(visit("/about"));
+    const response = await proxy(visit("/en/blog"));
 
     expect(response.headers.get("location")).toBeNull();
     expect(fetchMock).not.toHaveBeenCalled();

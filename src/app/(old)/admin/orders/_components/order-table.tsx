@@ -5,7 +5,7 @@ import { CheckSquare, Loader2, ShoppingBag } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { DataTable, Column } from "@/components/admin/data-table";
 import { formatCents, toCents } from "@/lib/constants/currency";
-import { OrderStatusBadge, formatOrderDate } from "@/app/(old)/account/orders/_components/order-status";
+import { OrderStatusBadge, formatOrderDate } from "@/app/(old)/admin/orders/_components/order-status";
 import { ORDER_STATUSES, type OrderStatus } from "@/lib/admin/order-status";
 import type { AdminOrderSummary } from "@/lib/admin/orders";
 import { bulkUpdateOrderStatus } from "@/actions/order-actions";

@@ -1,6 +1,6 @@
-/* The place around it chooses --star-size. For a narrow place: --direction, and the --less-* margins that push the minus into the star */
+/* The place around it chooses --star-size, and the smallest letters with --least. For a narrow place: --direction, and the --less-* margins that push the minus into the star */
 .price { display: flex; flex-direction: var(--direction, row); align-items: center; }
-.star { display: grid; place-content: center; justify-items: center; width: var(--star-size); aspect-ratio: 1; clip-path: var(--star); background: #fff; color: var(--blue); font-weight: 800; font-size: calc(var(--star-size) * .175); line-height: 1.1; rotate: 8deg; transition: rotate .3s, background .2s; }
+.star { display: grid; place-content: center; justify-items: center; width: var(--star-size); aspect-ratio: 1; clip-path: var(--star); background: #fff; color: var(--blue); font-weight: 800; font-size: max(var(--least, 0px), calc(var(--star-size) * .175)); line-height: 1.1; rotate: 8deg; transition: rotate .3s, background .2s; }
 .star svg { width: calc(var(--star-size) * .3); height: auto; stroke-width: 2.6; }
 .star b { font-family: var(--font-rakkas), serif; font-weight: 400; font-size: calc(var(--star-size) * .38); line-height: .85; }
 .star:hover { rotate: -4deg; }

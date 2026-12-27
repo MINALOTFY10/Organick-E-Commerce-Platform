@@ -1,0 +1,10 @@
+.title { position: relative; isolation: isolate; padding: 2rem var(--edge) calc(var(--lap) + 1rem); }
+.pink { z-index: -1; background: var(--pink); }
+.pink img { opacity: .6; }
+.title h1 { font-size: 17vw; line-height: .9; }
+.title h1:lang(ar) { font-size: 19vw; line-height: 1.15; }
+@media (min-width: 60rem) {
+  .title { padding-block: 2vw calc(var(--lap) + .5vw); }
+  .title h1 { font-size: 7.4vw; white-space: nowrap; }
+  .title h1:lang(ar) { font-size: 9vw; line-height: 1.1; }
+}

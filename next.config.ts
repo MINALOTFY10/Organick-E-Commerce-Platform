@@ -7,11 +7,11 @@ const nextConfig: NextConfig = {
   // Remove the X-Powered-By header for security
   poweredByHeader: false,
 
-  // The home page used to be a design preview. Links to it still work
+  // Links to pages that moved still work
   async redirects() {
     const parts = ":part(orders|addresses|favourites|change_password)";
     return [
-      { source: "/designs/home", destination: "/", permanent: false },
+      { source: "/about", destination: "/makers", permanent: false },
       // The account was four pages. Now it is one
       { source: `/account/${parts}`, destination: "/account", permanent: false },
       { source: `/:lang(en|ar)/account/${parts}`, destination: "/:lang/account", permanent: false },

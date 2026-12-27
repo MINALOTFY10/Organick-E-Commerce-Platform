@@ -1,0 +1,4 @@
+.choice { direction: ltr; display: flex; justify-content: center; padding-block-start: .75rem; background: #000; color: #fff; font-size: .875rem; font-weight: 700; }
+.choice a { padding: .5rem 1rem; }
+.choice a[aria-current] { background: #fff; color: #000; }
+.choice a:focus-visible { outline: 3px solid var(--pink); outline-offset: -3px; }

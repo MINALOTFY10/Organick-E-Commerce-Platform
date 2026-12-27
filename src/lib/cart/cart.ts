@@ -22,17 +22,6 @@ export async function getCart(): Promise<CartView> {
   return toCart(await apiSend<CartDto>("GET", "/api/v{version}/cart", { accessToken }));
 }
 
-/** The number in the navigation bar. It must never break a page. */
-export async function getCartCount(): Promise<number> {
-  try {
-    if (await getAccessToken()) return (await getCart()).itemCount;
-    return (await readGuestCart()).reduce((total, line) => total + line.quantity, 0);
-  } catch (error) {
-    console.error("Could not count the cart:", (error as Error).message);
-    return 0;
-  }
-}
-
 /** Sets the exact quantity of one product; 0 removes it. */
 export async function setCartQuantity(variantId: string, quantity: number): Promise<void> {
   const accessToken = await getAccessToken();
@@ -57,13 +46,6 @@ export async function setCartQuantity(variantId: string, quantity: number): Prom
     }
   }
   await writeGuestCart(next);
-}
-
-/** Adds to (or, with a negative number, takes from) what is already in the cart. */
-export async function changeCartQuantity(variantId: string, delta: number): Promise<void> {
-  const items = (await getAccessToken()) ? (await getCart()).items : await readGuestCart();
-  const current = items.find((item) => item.variantId === variantId)?.quantity ?? 0;
-  await setCartQuantity(variantId, Math.max(0, current + delta));
 }
 
 /** Right after sign-in: move the browser cart into the saved cart. */

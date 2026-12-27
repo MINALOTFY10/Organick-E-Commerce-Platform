@@ -1,0 +1,7 @@
+.staff { --title: 36vw; --title-ar: 33vw; --title-wide: 16.5; --title-wide-ar: 14.5; }
+/* Two short words: with the usual height the way out would not be on the first screen */
+.staff.staff h1:lang(ar) { line-height: 1.15; }
+
+/* The orange fills 92.5% of its photo */
+.orange { position: absolute; inset: -4%; filter: drop-shadow(.5rem 1.2rem 1.1rem #070b2e80); }
+.orange img { display: block; width: 100%; max-width: none; height: auto; filter: saturate(1.12) contrast(1.04); }

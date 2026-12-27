@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowLeft, MapPin, Package } from "lucide-react";
-import { OrderStatusBadge, formatOrderDate } from "@/app/(old)/account/orders/_components/order-status";
-import OrderLines from "@/app/(old)/account/orders/_components/order-lines";
+import { OrderStatusBadge, formatOrderDate } from "@/app/(old)/admin/orders/_components/order-status";
+import OrderLines from "@/app/(old)/admin/orders/_components/order-lines";
 import { UpdateOrderStatusButton } from "@/app/(old)/admin/orders/_components/update-order-status-button";
 import { SkeletonPageLayout } from "@/components/ui/skeleton-components";
 import { getAdminOrder } from "@/lib/admin/orders";

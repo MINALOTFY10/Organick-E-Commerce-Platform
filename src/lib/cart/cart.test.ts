@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError, apiSend } from "@/lib/api/client";
-import { changeCartQuantity, getCartCount, mergeGuestCart, setCartQuantity } from "./cart";
+import { mergeGuestCart, setCartQuantity } from "./cart";
 import { parseGuestCart, withQuantity } from "./guest-cart";
 
 const jar = new Map<string, string>();
@@ -63,10 +63,9 @@ describe("a visitor's cart", () => {
     jar.set("og_cart", `${APPLE}:1`);
     send.mockResolvedValue(apiCart([{ variantId: APPLE, quantity: 3 }]));
 
-    await changeCartQuantity(APPLE, 2);
+    await setCartQuantity(APPLE, 3);
 
     expect(jar.get("og_cart")).toBe(`${APPLE}:3`);
-    expect(await getCartCount()).toBe(3);
   });
 
   it("refuses more than the stock and keeps the cart as it was", async () => {
@@ -80,11 +79,10 @@ describe("a visitor's cart", () => {
 });
 
 describe("a signed-in customer's cart", () => {
-  it("adds to what the API already holds", async () => {
+  it("is saved by the API, and not in the cookie", async () => {
     jar.set("og_access", "token");
-    send.mockResolvedValue(apiCart([{ variantId: APPLE, quantity: 2 }]));
 
-    await changeCartQuantity(APPLE, 1);
+    await setCartQuantity(APPLE, 3);
 
     expect(send).toHaveBeenLastCalledWith("PUT", "/api/v{version}/cart/items/{variantId}", {
       params: { variantId: APPLE },

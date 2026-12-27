@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
+import { routing } from "@/i18n/routing";
+import { SITE } from "@/lib/site";
 
-const BASE_URL =
-  process.env.NEXT_PUBLIC_BASE_URL ?? "http://localhost:3000";
+/** Pages of one person. They have an address in each language, and an old one without. */
+const PRIVATE = ["/account", "/checkout", "/thanks", "/unauthorized"];
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -10,22 +12,9 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         // Without a slash at the end: "/admin/" would leave out "/admin" itself
-        disallow: [
-          "/admin",
-          "/account",
-          "/en/account",
-          "/ar/account",
-          "/checkout",
-          "/en/checkout",
-          "/ar/checkout",
-          "/en/thanks",
-          "/ar/thanks",
-          "/thankyou",
-          "/unauthorized",
-          "/api",
-        ],
+        disallow: ["/admin", "/api", ...["", ...routing.locales.map((language) => `/${language}`)].flatMap((start) => PRIVATE.map((page) => start + page))],
       },
     ],
-    sitemap: `${BASE_URL}/sitemap.xml`,
+    sitemap: `${SITE}/sitemap.xml`,
   };
 }
