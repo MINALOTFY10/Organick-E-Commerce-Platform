@@ -5,7 +5,6 @@ import type { Lang } from "@/lib/shop/lang";
 import { BUILT_IN_SHELF } from "@/lib/shop/shelf";
 import { inShop } from "@/test/in-shop";
 import { Basket } from "./_page/basket";
-import { LOOKS, type Look } from "./_page/looks";
 
 const ORANGES: Line = { slug: "oranges", quantity: 4, price: 25, available: true };
 const BREAD: Line = { slug: "whole-wheat-bread", quantity: 1, price: 45, available: false };
@@ -22,22 +21,22 @@ function shopWith(...start: Line[]): BasketServer & { put: ReturnType<typeof vi.
     }),
   };
 }
-const show = (server: BasketServer, look: Look = "Slip", lang: Lang = "en") => render(inShop(lang, <Basket shelf={BUILT_IN_SHELF} look={look} />, { server }));
+const show = (server: BasketServer, lang: Lang = "en") => render(inShop(lang, <Basket shelf={BUILT_IN_SHELF} />, { server }));
 const amount = (label: string) => within(screen.getByText(label, { selector: "dt" }).parentElement!).getByRole("definition").textContent;
 
 beforeEach(() => sessionStorage.clear());
 afterEach(cleanup);
 
-describe.each(LOOKS)("the basket: %s", (look) => {
+describe("the basket", () => {
   it("shows the food, what it costs with the delivery, and the way to the checkout", async () => {
-    show(shopWith(ORANGES), look);
+    show(shopWith(ORANGES));
     expect(await screen.findByRole("heading", { level: 2, name: /^Oranges/ })).toBeTruthy();
     expect([amount("Food"), amount("Total")]).toEqual(["EGP 100", "EGP 125"]);
     expect(screen.getByRole("link", { name: "Order it" }).getAttribute("href")).toBe("/en/checkout");
   });
 
   it("changes an amount, and the last one takes the food out", async () => {
-    show(shopWith({ ...ORANGES, quantity: 3 }), look);
+    show(shopWith({ ...ORANGES, quantity: 3 }));
     fireEvent.click(await screen.findByRole("button", { name: /^One more: Oranges|^Add to basket: Oranges/ }));
     expect(amount("Food")).toBe("EGP 100");
     for (let i = 0; i < 4; i++) fireEvent.click(screen.getByRole("button", { name: /^One less: Oranges/ }));
@@ -46,7 +45,7 @@ describe.each(LOOKS)("the basket: %s", (look) => {
 
   it("does not order gone food: it costs nothing, and one press takes it out", async () => {
     const server = shopWith(ORANGES, BREAD, HIDDEN);
-    show(server, look);
+    show(server);
     expect(await screen.findByRole("heading", { level: 2, name: /^Old cheese/ })).toBeTruthy();
     expect(amount("Food")).toBe("EGP 100");
     expect(screen.queryByRole("link", { name: "Order it" })).toBeNull();
@@ -56,7 +55,7 @@ describe.each(LOOKS)("the basket: %s", (look) => {
   });
 
   it("says what a small order still needs", async () => {
-    show(shopWith({ ...ORANGES, quantity: 1 }), look);
+    show(shopWith({ ...ORANGES, quantity: 1 }));
     expect(await screen.findByText("EGP 35 more")).toBeTruthy();
     expect(screen.queryByRole("link", { name: "Order it" })).toBeNull();
     expect(screen.getByRole("link", { name: "Add something" }).getAttribute("href")).toBe("/en/products");
@@ -78,7 +77,7 @@ describe("no food on the page", () => {
   });
 
   it("speaks Arabic", async () => {
-    show(shopWith(ORANGES), "Slip", "ar");
+    show(shopWith(ORANGES), "ar");
     expect(await screen.findByRole("heading", { level: 2, name: /^برتقال/ })).toBeTruthy();
     expect(amount("المجموع")).toBe("١٢٥ ج.م");
   });
