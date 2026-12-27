@@ -46,8 +46,14 @@ describe("the language in the address", () => {
   });
 });
 
+describe("the links in our mails, which have no language", () => {
+  it.each(["/verify-email?userId=u-1&token=t%2B1", "/reset-password?email=a%40b.c&token=t"])("%s keeps its whole question", async (path) => {
+    expect(goesTo(await visit(path, { "accept-language": "ar" }))).toBe(`/ar${path}`);
+  });
+});
+
 describe("pages that have no language yet", () => {
-  it.each(["/about", "/blog/one", "/designs/1", "/login", "/service/details"])("%s stays where it is", async (path) => {
+  it.each(["/about", "/blog/one", "/designs/1", "/service/details"])("%s stays where it is", async (path) => {
     expect(goesTo(await visit(path, { "accept-language": "ar" }))).toBeNull();
   });
 
@@ -80,8 +86,8 @@ describe("signing in", () => {
   });
 
   it("asks before the checkout and the page after it, in both languages", async () => {
-    expect(goesTo(await visit("/ar/checkout"))).toBe("/login?callbackUrl=%2Far%2Fcheckout");
-    expect(goesTo(await visit("/en/thanks/o-1"))).toBe("/login?callbackUrl=%2Fen%2Fthanks%2Fo-1");
+    expect(goesTo(await visit("/ar/checkout"))).toBe("/ar/login?callbackUrl=%2Far%2Fcheckout");
+    expect(goesTo(await visit("/en/thanks/o-1"))).toBe("/en/login?callbackUrl=%2Fen%2Fthanks%2Fo-1");
     expect(goesTo(await visit("/checkout"))).toBe("/login?callbackUrl=%2Fcheckout");
     expect(goesTo(await visit("/ar/basket"))).toBeNull();
   });
@@ -91,7 +97,8 @@ describe("signing in", () => {
   });
 
   it("lets a signed-in visitor through", async () => {
-    expect(goesTo(await visit("/account", { cookie: `${ACCESS_COOKIE}=good` }))).toBeNull();
+    expect(goesTo(await visit("/ar/account", { cookie: `${ACCESS_COOKIE}=good` }))).toBeNull();
+    expect(goesTo(await visit("/account", { cookie: `${ACCESS_COOKIE}=good`, "accept-language": "ar" }))).toBe("/ar/account");
   });
 
   it.each(["/ar", "/about"])("gives a renewed session to the page and to the browser (%s)", async (path) => {

@@ -4222,6 +4222,15 @@ export interface components {
             customerName: string;
             /** Format: date-time */
             createdAt: string;
+            lines: components["schemas"]["OrderListLineDto"][];
+        };
+        OrderListLineDto: {
+            /** Format: uuid */
+            productId: string;
+            productName: string;
+            productNameAr: null | string;
+            /** Format: int32 */
+            quantity: number | string;
         };
         /** @enum {unknown} */
         OrderStatus: "Pending" | "Confirmed" | "Shipped" | "Delivered" | "Cancelled" | null;

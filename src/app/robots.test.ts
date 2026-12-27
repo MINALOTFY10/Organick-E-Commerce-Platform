@@ -11,7 +11,7 @@ describe("robots.txt", () => {
   });
 
   // Our addresses have no slash at the end, so a rule for "/admin/" does not cover "/admin"
-  it.each(["/admin", "/admin/orders", "/account", "/account/orders", "/checkout", "/en/checkout", "/ar/checkout", "/en/thanks/o-1", "/ar/thanks/o-1", "/thankyou", "/unauthorized", "/api/categories"])("keeps them out of %s", (path) => {
+  it.each(["/admin", "/admin/orders", "/account", "/account/orders", "/checkout", "/en/checkout", "/ar/checkout", "/en/thanks/o-1", "/ar/thanks/o-1", "/en/account", "/ar/account/orders/o-1", "/thankyou", "/unauthorized", "/api/categories"])("keeps them out of %s", (path) => {
     expect(mayVisit(path)).toBe(false);
   });
 });

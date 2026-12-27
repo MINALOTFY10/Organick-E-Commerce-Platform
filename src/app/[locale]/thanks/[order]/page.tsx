@@ -15,12 +15,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
-  await pageLang(params);
-  await requireAuth();
-  const order = await getMyOrder((await params).order);
+  const [lang, { order: id }] = await Promise.all([pageLang(params), params]);
+  await requireAuth(`/${lang}/thanks/${id}`);
+  const order = await getMyOrder(id);
   if (!order) notFound();
   // Later the order is on its way, at the door or cancelled. The account tells that
-  if (order.status !== "Pending") redirect(`/account/orders/${order.id}`);
+  if (order.status !== "Pending") redirect(`/${lang}/account/orders/${order.id}`);
   return (
     <Thanks
       number={order.orderNumber} area={order.shippingAddress.area ?? null} street={order.shippingAddress.line1}

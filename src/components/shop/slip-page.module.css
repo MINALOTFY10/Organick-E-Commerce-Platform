@@ -1,0 +1,26 @@
+.page { --button: var(--blue); --on-button: #fff; position: relative; isolation: isolate; overflow-x: clip; padding-block-start: 1rem; }
+/* On a phone the photo stands above the slip, and the slip goes over its foot */
+.photos { position: absolute; z-index: -1; inset: 0; background: var(--pink); }
+.photos > div { position: relative; height: 88vw; background: var(--deep); }
+/* As large as its longest word allows. A letter is about --letter wide */
+.page h1 { --letter: .57; min-height: 66vw; padding-inline: var(--edge); color: #fff; font-size: min(19vw, 89vw / var(--letter) / var(--longest)); line-height: .95; filter: drop-shadow(0 .05em .12em #070b2eb3); }
+.page h1:lang(ar) { --letter: .45; font-size: min(30vw, 89vw / var(--letter) / var(--longest)); line-height: 1.15; }
+.page[data-pale] h1 { color: var(--blue); filter: none; }
+
+/* Its sides and its foot are out of sight on a phone */
+.slip { position: relative; margin-inline: -.75rem; padding: 2rem calc(var(--edge) + .75rem) calc(var(--lap) + 2.5rem); }
+.shadow, .sheet { position: absolute; z-index: -1; inset: 0 0 -1rem; }
+.shadow { filter: var(--lift); }
+.sheet { background: #fff; }
+.pink { background: var(--pink); }
+.pink img { opacity: .6; }
+
+@media (min-width: 60rem) {
+  /* The photo stays in sight while a long slip moves over it */
+  .photos > div { position: sticky; inset-block-start: 0; height: 100svh; max-height: 100%; }
+  .shadow, .sheet { inset: 0; }
+  .page { display: grid; grid-template-columns: 1fr minmax(0, 46vw); align-items: start; min-height: calc(100svh - 4.5rem + var(--lap)); padding: 2.5vw var(--edge) calc(var(--lap) + 2.5vw); }
+  .page h1 { position: sticky; inset-block-start: 7rem; min-height: 0; padding: 0; font-size: min(11.5vw, 46vw / var(--letter) / var(--longest)); line-height: .85; }
+  .page h1:lang(ar) { font-size: min(16vw, 46vw / var(--letter) / var(--longest)); line-height: 1.1; }
+  .slip { margin: 0; padding: 2.2vw 2.6vw 2.8vw; }
+}

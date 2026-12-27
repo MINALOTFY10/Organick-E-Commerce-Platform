@@ -14,8 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
-  await pageLang(params);
-  await requireAuth();
+  await requireAuth(`/${await pageLang(params)}/checkout`);
   const [addresses, { products }] = await Promise.all([getAddresses(), getShelf()]);
   // Only what the page shows: the names of the food, and the addresses
   return <Checkout names={Object.fromEntries(products.map(({ slug, name }) => [slug, name]))} addresses={addresses} />;

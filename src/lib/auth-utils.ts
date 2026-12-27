@@ -34,10 +34,10 @@ export const getServerSession = cache(async (): Promise<Session | null> => {
   }
 });
 
-/** Require a signed-in visitor, or send them to the sign-in page. */
-export async function requireAuth(): Promise<Session> {
+/** Require a signed-in visitor, or send them to the sign-in page. After that they come back to `page`, such as /ar/checkout. */
+export async function requireAuth(page?: string): Promise<Session> {
   const session = await getServerSession();
-  if (!session) redirect("/login");
+  if (!session) redirect(page ? `/${page.split("/")[1]}/login?callbackUrl=${encodeURIComponent(page)}` : "/login");
   return session;
 }
 

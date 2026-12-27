@@ -19,14 +19,15 @@ const PRIVATE_PAGES = ["/account", "/admin", "/checkout", "/profile", "/thanks"]
 
 /** Pages from before the new design. They are in English only and have no language in their address. */
 const OLD_PAGES = [
-  "/about", "/account", "/admin", "/blog", "/contact", "/designs", "/forgot-password", "/login", "/profile",
-  "/register", "/reset-password", "/service", "/thankyou", "/unauthorized", "/verify-email",
+  "/about", "/admin", "/blog", "/contact", "/designs", "/profile", "/service", "/thankyou", "/unauthorized",
 ];
 
 const isUnder = (pathname: string, pages: string[]) => pages.some((page) => pathname === page || pathname.startsWith(`${page}/`));
 
+const LANGUAGE = new RegExp(`^/(${routing.locales.join("|")})(?=/|$)`);
+
 /** The same address without its language: /ar/checkout and /checkout are the same page. */
-const withoutLanguage = (pathname: string) => pathname.replace(new RegExp(`^/(${routing.locales.join("|")})(?=/|$)`), "") || "/";
+const withoutLanguage = (pathname: string) => pathname.replace(LANGUAGE, "") || "/";
 
 /** The pages of the new shop. `/robots.txt` and other files have a dot, and `/api` and `/_next` are not pages. */
 const hasLanguage = (pathname: string) => !isUnder(pathname, ["/api", "/_next", ...OLD_PAGES]) && !pathname.includes(".");
@@ -70,7 +71,7 @@ export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   let response: NextResponse;
   if (isUnder(withoutLanguage(pathname), PRIVATE_PAGES) && !request.cookies.has(ACCESS_COOKIE)) {
-    const login = new URL("/login", request.url);
+    const login = new URL(`${LANGUAGE.exec(pathname)?.[0] ?? ""}/login`, request.url);
     login.searchParams.set("callbackUrl", pathname + search);
     response = NextResponse.redirect(login);
   } else if (hasLanguage(pathname)) {

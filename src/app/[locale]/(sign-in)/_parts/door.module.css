@@ -1,0 +1,6 @@
+.door, .door form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+/* Buttons and messages are as wide as their words */
+.door form > button, .door > a { justify-self: start; }
+.door p { text-wrap: pretty; }
+.lead { color: var(--deep); font-size: var(--lead); font-weight: 700; }
+.ways { display: flex; flex-wrap: wrap; gap: .25rem 2rem; }

@@ -10,4 +10,6 @@ export type ActionResult<T = void> = {
   message: string;
   data?: T;
   errors?: Record<string, string[]>;
+  /** What the API answered to a failed call. 0 means that it did not answer. */
+  status?: number;
 };

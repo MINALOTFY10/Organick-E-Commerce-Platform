@@ -36,7 +36,8 @@ async function startSession(tokens: AuthTokens) {
   revalidatePath("/", "layout");
 }
 
-export async function signInAction(email: string, password: string, callbackUrl?: string): Promise<AuthResult> {
+/** `home` is where a customer goes who was not on the way to a page. */
+export async function signInAction(email: string, password: string, callbackUrl?: string, home = "/"): Promise<AuthResult> {
   try {
     const tokens = await post<AuthTokens>("/api/v{version}/auth/login", { email, password });
     await startSession(tokens);
@@ -44,8 +45,8 @@ export async function signInAction(email: string, password: string, callbackUrl?
     await mergeGuestCart(tokens.accessToken).catch((error: Error) =>
       console.error("Cart merge failed:", error.message),
     );
-    const home = tokens.user.roles.includes("Admin") ? "/admin" : "/";
-    return { success: true, message: "Signed in.", redirectTo: safeRedirectPath(callbackUrl) ?? home };
+    const start = tokens.user.roles.includes("Admin") ? "/admin" : home;
+    return { success: true, message: "Signed in.", redirectTo: safeRedirectPath(callbackUrl) ?? start };
   } catch (error) {
     if (error instanceof ApiError && error.code === "email_not_confirmed") {
       return { success: false, message: error.message, redirectTo: `/verify-email?email=${encodeURIComponent(email)}` };
@@ -101,7 +102,7 @@ export async function resetPasswordAction(email: string, token: string, newPassw
 
 export async function changePasswordAction(currentPassword: string, newPassword: string): Promise<ActionResult> {
   const accessToken = (await cookies()).get(ACCESS_COOKIE)?.value;
-  if (!accessToken) return { success: false, message: "Please sign in again." };
+  if (!accessToken) return { success: false, message: "Please sign in again.", status: 401 };
 
   return run(async () => {
     // The API ends every other session and returns a new one for this browser.

@@ -9,7 +9,13 @@ const nextConfig: NextConfig = {
 
   // The home page used to be a design preview. Links to it still work
   async redirects() {
-    return [{ source: "/designs/home", destination: "/", permanent: false }];
+    const parts = ":part(orders|addresses|favourites|change_password)";
+    return [
+      { source: "/designs/home", destination: "/", permanent: false },
+      // The account was four pages. Now it is one
+      { source: `/account/${parts}`, destination: "/account", permanent: false },
+      { source: `/:lang(en|ar)/account/${parts}`, destination: "/:lang/account", permanent: false },
+    ];
   },
 
   // Security headers applied to all routes

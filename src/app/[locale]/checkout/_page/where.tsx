@@ -6,7 +6,7 @@ import { SAY } from "./say";
 import { NEW, type useAddress } from "./use-address";
 import s from "./checkout.module.css";
 
-interface WhereProps { address: ReturnType<typeof useAddress>; /** What is wrong with each answer. */ wrong: Record<string, string> }
+interface WhereProps { address: ReturnType<typeof useAddress>; /** What is wrong with each answer. */ wrong: Record<string, string | undefined> }
 
 /** The questions: a saved address or a new one, and a word for the driver. */
 export function Where({ address: { addresses, chosen, isNew, needsArea, to, mayAdd, choose, setArea }, wrong }: WhereProps) {
